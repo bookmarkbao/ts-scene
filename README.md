@@ -11,6 +11,24 @@ npm run dev
 
 **欢迎一起加单词、模型和场景**，做法见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
+## 效果预览
+
+![把单词放进一个家：291 个单词，点一下就会念](docs/preview/cover.jpg)
+
+双击冰箱就能打开，同时听到 “You open the fridge.”
+
+![双击打开冰箱](docs/preview/open.gif)
+
+手机上：
+
+| 点一下就会念 | 连点两下就打开 | 听到哪个找哪个 |
+| --- | --- | --- |
+| ![单词卡](docs/preview/phone-1.jpg) | ![打开冰箱](docs/preview/phone-2.jpg) | ![听音找物](docs/preview/phone-3.jpg) |
+
+| 照着英语做任务 | 走进去逛 | 加想学的词 |
+| --- | --- | --- |
+| ![情景任务](docs/preview/phone-4.jpg) | ![第一人称走动](docs/preview/phone-5.jpg) | ![添加物件](docs/preview/phone-6.jpg) |
+
 ## 第一次使用
 
 - 左上角切换场景。「在家」默认从客厅开始，点房间名可以直接过去，右上角的房子回到全景。
