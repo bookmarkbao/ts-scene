@@ -22,6 +22,7 @@
 - 在设备上换模型、加单词只记「哪件换成哪个模型」（`src/store/edits.ts`），打开场景时再算大小和位置，不改场景文件；和后台按每条后改的算数合并（`src/store/sync.ts`）。
 - 多语言：译文写在物件、房间、场景、情景任务各自的 `lang` 里，界面的字在 `content/lang/<语言>.json`（以中文原文当名字）。缺哪些、怎么存只有 `scripts/lang.mjs` 一份，MCP 工具是 `scene_lang_read`、`scene_lang_save`。内容缺译文就留空、由 Agent 补（`wantLang`），不拿中文顶替。
 - 学习页和模型中心里给用户看的字都写成 `tr('中文')`，先放在表里、以后再显示的写 `tk('中文')`，参数用 `{0}`；加了或改了就要用 `scene_lang_save` 补上每种语言，`scripts/lang.test.mjs` 会查。只在开发时出现的、场景后台和配音页的不用。页面从 `src/boot.ts` 进，先定语言再载入。
+- 说英语：`src/english.ts` 听懂一句话想干什么（只用规则，读音相近的词会找回来，不引用别的文件，测试直接用），`src/ear.ts` 录音，`src/ear-worker.ts` 在后台线程里识别，`src/talk.ts` 是输入条和跟读。识别用 TinyASR，`npm run ear` 下载到 `.models/ear/`，版本和指纹在 `scripts/ear.mjs`；没下载就只有打字。录音前后要各补半秒安静，不然开头的词会漏掉。
 - 摆放、换模型的计算在 `scripts/place.mjs`，命令行和页面共用，不能读写文件；给页面用的类型写在同名 `.d.mts`。
 - `public/sw.js` 让页面断网也能打开：有网时先问服务器，带版本的直接用存着的。新加的接口放在 `/api/` 下，它就不会去存。
 - 做细节的形状（`loft`、`extrude`、可变粗细的 `tube`、弯曲贴图）在 `src/shapes.ts`；`lib.mjs` 的 `bounds` 和 `checkObject` 要跟它一致。

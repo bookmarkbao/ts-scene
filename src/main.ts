@@ -14,6 +14,7 @@ import { Stage } from './stage'
 import { offline } from './store/offline'
 import { add, swap, type Host } from './store/picker'
 import { syncEdits } from './store/sync'
+import { createTalk, TALK_BAR } from './talk'
 import { createTapPair, switchable } from './taps'
 import type { Area } from './types'
 import { $, aside, closeSheet, esc, FRAME, icon, mean, sheet, toast, trapFocus } from './ui'
@@ -67,8 +68,10 @@ $('#app').innerHTML = `
     <button id="words"><span class="ring-wrap"><svg class="ring" viewBox="0 0 24 24" aria-hidden="true"><circle class="track" cx="12" cy="12" r="9"/><circle class="fill" cx="12" cy="12" r="9" pathLength="100"/></svg><b></b></span><span>${tr('单词本')}</span>${kbd('/')}</button>
     <button id="find">${icon('listen')}<span>${tr('听音找物')}</span>${kbd('2')}</button>
     <button id="tasks" hidden>${icon('flag')}<span>${tr('情景任务')}</span>${kbd('3')}</button>
+    <button id="talk">${icon('mic')}<span>${tr('说英语')}</span>${kbd('4')}</button>
   </nav>
 </div>
+${TALK_BAR()}
 ${FRAME}`
 
 const stage = new Stage($('#stage'), {
@@ -104,9 +107,11 @@ $('#stage').addEventListener('pointerleave', () => { pointed = null; $('.tip').h
   addEventListener('pointercancel', endDrag)
 }
 
+let talk: ReturnType<typeof createTalk> | undefined
 /** 词卡和题卡都占同一块位置，给场景留出可点的中心。 */
 const cardEl = $('.card')
 function layout() {
+  talk?.sync()
   const active = !cardEl.hidden
   $('#app').classList.toggle('carded', active)
   if (active) $('#app').classList.remove('orbiting')
@@ -421,7 +426,7 @@ function actionLabel(t: Thing) {
 }
 const example = ({ def: d }: Thing) => `<button class="ex" data-do="example"><span lang="en">${esc(d.example.en)}</span><small>${mean(d.example.zh)}</small>${icon('speaker')}${kbd('E')}</button>`
 function card(t: Thing | null, note = '') {
-  taps.cancel()
+  taps.cancel(); talk?.hush()
   current = t; cardEl.hidden = !t; cardEl.className = 'card'
   labels.mark(null); syncTools()
   if (!t) { layout(); return }
@@ -434,7 +439,7 @@ function card(t: Thing | null, note = '') {
       ${!g && held !== t ? `<button class="round" data-do="focus" aria-label="${tr('拉近看')}" title="${tr('拉近看')}">${icon('focus')}${kbd('H')}</button>` : ''}
       <button class="round" data-do="close" aria-label="${tr('关闭词卡')}">${icon('close')}</button>
     </div>
-    ${example(t)}
+    <div class="reading">${example(t)}<button data-do="repeat" title="${tr('跟读')}">${icon('mic')}<small>${tr('跟读')}</small>${kbd('R')}</button></div><p class="heard" role="status" hidden></p>
     ${note ? `<button class="note replay" data-do="note" lang="en">${esc(note)} ${icon('speaker')}</button>` : ''}
     ${!g && (d.action || d.lesson) ? `<div class="two">${d.action ? `<button class="act" data-do="action" lang="en">${esc(actionLabel(t))}${kbd('F')}</button>` : ''}${d.lesson ? `<button class="act soft" data-do="lesson">${tr('小课堂')} · ${tr(LESSONS[d.lesson][1])}</button>` : ''}</div>` : ''}
     ${g ? `<div class="two"><button class="act plain" data-do="prev" ${g.index ? '' : 'disabled'}>${kbd('←')}${tr('上一个')}</button><button class="act" data-do="advance">${g.index + 1 === g.items.length ? tr('听音测一测') : tr('下一个')}${kbd(tr('回车'))}</button></div>` : ''}
@@ -446,12 +451,13 @@ cardEl.onclick = e => {
   const what = (e.target as HTMLElement).closest<HTMLElement>('[data-do]')?.dataset.do
   if (!what) return
   if (game) return gameClick(what)
-  if (quest.active) return quest.click(what)
+  if (quest.active) return what === 'talk' ? talk?.open() : quest.click(what)
   const t = current; if (!t) return
   if (what === 'close') dismiss()
   else if (what === 'word') speakWord(t.def)
   else if (what === 'focus') focus(t)
   else if (what === 'example') speak(t.def.example.en)
+  else if (what === 'repeat') void talk?.read(t, cardEl)
   else if (what === 'note') speak($('.replay').textContent!.trim())
   else if (what === 'action') act(t)
   else if (what === 'lesson') lesson(t.def.lesson!)
@@ -492,6 +498,18 @@ const quest = createQuest({
   room: (t) => pack.rooms?.find((r) => r.id === t.item?.room), clear() { putBack(); game = guide = null; stage.select(null); card(null) },
 })
 function tasksButton() { const k = quest.any(); $('#tasks').hidden = !k; $('#tasks span').textContent = k === 'lessons' ? tr('小课堂') : tr('任务与课堂') }
+/* ---------- 说英语 ---------- */
+talk = createTalk({
+  things: words, area: () => area, rooms: () => pack?.rooms ?? [], current: () => current, held: () => held, box, perform, quest, layout, goRoom(r) { dismiss(); enterRoom(r) }, busy: () => !!game || !!guide,
+  present(t, run, closeUp = false) {
+    const sit = !closeUp && t.def.action?.type === 'sit', far = !!box(t) || !!t.item?.room && t.item.room !== area
+    reveal(t); if (t.item?.room) enter(t.item.room); if (!sit && held !== t && (closeUp || far)) focus(t)
+    stage.select(t); learn(t); const say = run(); card(t, say); speak(say)
+    if (sit || held === t) return
+    const p = stage.project(t), r = cardEl.getBoundingClientRect(); if (!p.visible || (p.x < r.right && p.x > r.left && p.y > r.top)) focus(t)
+  },
+})
+$('#talk').onclick = () => talk?.open()
 function lesson(id: string) { import('./lessons').then((m) => m.openLesson(id, () => quest.list('lessons'), () => quest.learned(id))) }
 
 /* ---------- 一组词先跟学，再用相同物件练听力 ---------- */
@@ -703,7 +721,7 @@ $('.popover').onclick = e => {
   else if (what === 'lang') sheet(`<h3>${tr('语言')}</h3><p class="lead">${tr('学的都是英语，这里选用哪种语言来解释。')}</p><div class="menu">${LANGS.map(id => `<button data-lang="${id}" lang="${id}" aria-pressed="${id === lang}"><span><b>${nameOf(id)}</b></span>${id === lang ? icon('check') : ''}</button>`).join('')}</div>`)
   else if (what === 'logs') agent?.logs()
   else if (what === 'gone') sheet(`<h3>已隐藏物件</h3>${gone() || '<p class="empty">暂无隐藏物件</p>'}`)
-  else if (what === 'guide') sheet(`<h3>${tr('怎么玩')}</h3><p class="lead">${tr('单击物件听单词，双击门、冰箱、电灯等物件直接开关。点例句听整句。拖动旋转，双指或滚轮缩放。点房子回到全景。')}</p><p class="lead">${tr('跟学一组词，再听音找物。答错或用过提示的词会放入单词本的「待复习」，独立答对就会移出。')}</p>`)
+  else if (what === 'guide') sheet(`<h3>${tr('怎么玩')}</h3><p class="lead">${tr('单击物件听单词，双击门、冰箱、电灯等物件直接开关。点例句听整句。拖动旋转，双指或滚轮缩放。点房子回到全景。')}</p><p class="lead">${tr('跟学一组词，再听音找物。答错或用过提示的词会放入单词本的「待复习」，独立答对就会移出。')}</p><p class="lead">${tr('点「说英语」，说或打一句 Open the fridge，场景就照着做；问 Where is the sofa，镜头带你过去。词卡上点「跟读」，念例句看哪个词没听清。')}</p>`)
 }
 addEventListener('pointerdown', e => {
   const target = e.target as Element
@@ -855,6 +873,8 @@ function run(c: Command) {
   else if (c === 'example') { if (!clickCard('example')) game ? gameClick('example') : quest.active ? quest.click('example') : t ? speak(t.def.example.en) : point() }
   else if (c === 'detail') { if (!clickCard('zh', 'detail') && free) current ? dismiss() : t ? inspect(t) : point() }
   else if (c === 'act') { if (!clickCard('action')) { if (!t) point(); else if (t.def.action) { learn(t); act(t, false); labels.refresh() } else inspect(t) } }
+  else if (c === 'repeat') clickCard('repeat')
+  else if (c === 'talk') { if (!game && !guide) talk?.open() }
   else if (c === 'hint') clickCard('hint', 'focus')
   // 换下一题后鼠标要再动一下才算指着，免得连按回车把停在鼠标底下的东西当成答案
   else if (c === 'next') { if (clickCard('advance', 'next', 'again', 'list')) pointed = null; else if (!busy) browse(1); else if (!confirm()) toast(tr('鼠标指着它按回车，或者按 H 看提示')) }
@@ -888,6 +908,7 @@ addEventListener('keydown', e => {
   if (!$('.sheet').hidden) { silence(); closeSheet() }
   else if (game) stopPractice()
   else if (quest.active) quest.click('stop')
+  else if (talk?.on && !current) talk.close()
   else dismiss()
 })
 

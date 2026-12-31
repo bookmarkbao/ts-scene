@@ -8,7 +8,7 @@ import { call, loadLines, type DubSet, type Kind, type Line, type Lines, type Ov
 import { bindSources, exportSheet, sources } from '../transfer'
 import { readVoiceFile, talkVoices, type Voice } from './voices'
 
-const KINDS: Record<Kind, string> = { word: '单词', example: '例句', task: '任务', find: '听音找物', action: '动作', lesson: '小课堂' }
+const KINDS: Record<Kind, string> = { word: '单词', example: '例句', task: '任务', find: '听音找物', action: '动作', lesson: '小课堂', talk: '说英语' }
 type State = 'done' | 'old' | 'failed' | 'queued' | 'none'
 let book: Lines = { scenes: {}, lines: [] }, view: Overview = { sets: [], using: 'system', speech: { ok: true } }
 let id = '', have: Progress['have'] = {}, failed: Record<string, string> = {}, queue = new Set<string>(), since = 0

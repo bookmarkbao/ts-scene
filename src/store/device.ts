@@ -1,10 +1,10 @@
 // 存在这台设备上的模型和语音，用浏览器自带的数据库（IndexedDB）。手机用局域网 http 地址打开时也能用。
-//   packs：下载了哪些包（只有清单） · files：模型、缩略图、声音，一个文件一条
+//   packs：下载了哪些包（只有清单） · files：模型、缩略图、声音、语音识别，一个文件一条
 import { tr } from '../i18n.ts'
 import type { Model } from './unpack'
 import { unpack, type Info } from './unpack'
 
-export interface Installed { /** 「model/包」「voice/编号」「mine/编号」 */ key: string; kind: Info['kind']; id: string; name: string; note: string; v: string; bytes: number; count: number; at: number; models?: Model[]; /** 语音包里有哪些句子 */ keys?: string[]; /** 自己导入的，后台存好了没有 */ sent?: boolean }
+export interface Installed { /** 「model/包」「voice/编号」「ear/en」「mine/编号」 */ key: string; kind: Info['kind']; id: string; name: string; note: string; v: string; bytes: number; count: number; at: number; models?: Model[]; /** 语音包里有哪些句子 */ keys?: string[]; /** 自己导入的，后台存好了没有 */ sent?: boolean }
 
 let opening: Promise<IDBDatabase> | null = null
 function db() {
@@ -26,7 +26,7 @@ async function change(f: (packs: IDBObjectStore, files: IDBObjectStore) => void)
   })
 }
 const under = (prefix: string) => IDBKeyRange.bound(prefix, `${prefix}\uffff`)
-const place = (kind: Info['kind'], id: string) => kind === 'voice' ? `v:${id}/` : `m:${id}/`
+const place = (kind: Info['kind'], id: string) => `${kind === 'voice' ? 'v' : kind === 'ear' ? 'e' : 'm'}:${id}/`
 
 export const installed = async () => { try { return await ask<Installed[]>('packs', (s) => s.getAll()) } catch { return [] } }
 export const file = async (key: string) => { try { return await ask<ArrayBuffer | undefined>('files', (s) => s.get(key)) ?? null } catch { return null } }
@@ -41,7 +41,7 @@ export async function download(url: string, progress?: (n: number) => void, sign
   try { for (;;) { const { done, value } = await body.read(); if (done) break; parts.push(value); n += value.length; if (total) progress?.(Math.min(1, n / total)) } } catch (e) { throw (e as Error).name === 'AbortError' ? e : new Error(tr('下载断了，请再试一次')) }
   const all = new Uint8Array(n); let at = 0; for (const p of parts) { all.set(p, at); at += p.length } return all
 }
-export interface Offer { kind: 'model' | 'voice'; id: string; name: string; note: string; v: string; bytes: number; url: string }
+export interface Offer { kind: 'model' | 'voice' | 'ear'; id: string; name: string; note: string; v: string; bytes: number; url: string }
 export async function install(o: Offer, progress?: (n: number) => void, signal?: AbortSignal) {
   const { info, files } = await unpack(await download(o.url, progress, signal)), root = place(o.kind, o.id)
   const entry: Installed = { key: `${o.kind}/${o.id}`, kind: o.kind, id: o.id, name: o.name, note: o.note, v: o.v, bytes: files.reduce((n, [, f]) => n + f.byteLength, 0), count: info.models?.length ?? files.length, at: Date.now(), ...(info.models ? { models: info.models } : { keys: files.map(([k]) => k) }) }

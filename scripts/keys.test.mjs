@@ -14,4 +14,4 @@ test('走动用的键都空着', () => {
   assert.equal(commandOf(e('Enter'), true), 'next')
 })
 test('小课堂的数字键盘', () => { assert.deepEqual(['7', '+', '-', '*', '/', '=', 'Backspace', 'q'].map(padKey), ['7', '+', '−', '×', '÷', '=', 'C', null]) })
-test('说明里没有漏掉的键', () => { for (const k of ['空格', 'E', 'I', 'F', 'H', '回车', '←', '→', '1', '2', '3', '/', 'V', 'Esc', '?']) assert.ok(helpHtml().includes(`>${k}</kbd>`), k) })
+test('说明里没有漏掉的键', () => { for (const k of ['空格', 'E', 'I', 'F', 'H', '回车', '←', '→', '1', '2', '3', '4', 'R', '/', 'V', 'Esc', '?']) assert.ok(helpHtml().includes(`>${k}</kbd>`), k) })

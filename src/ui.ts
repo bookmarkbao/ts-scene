@@ -3,6 +3,7 @@ import { tr } from './i18n.ts'
 const ICON: Record<string, string> = {
   globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.500 6 3.500 9s-.5 6-3.500 9c-3-3-3.500-6-3.500-9S9 6 12 3z"/>',
   keys: '<rect x="2.500" y="6" width="19" height="12.500" rx="2.500"/><path d="M6.500 10h.01M10.200 10h.01M13.800 10h.01M17.500 10h.01M8 14.500h8"/>',
+  send: '<path d="M12 19V5m-6.500 6.500L12 5l6.500 6.500"/>',
   mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>', play: '<path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/>', stop: '<rect x="7" y="7" width="10" height="10" rx="1.500" fill="currentColor"/>', pause: '<path d="M9 6v12M15 6v12" stroke-width="3"/>',
   redo: '<path d="M19.500 12a7.500 7.500 0 1 1-2.400-5.500L20 9M20 4v5h-5"/>', out: '<path d="M12 15V4m-4 4 4-4 4 4M5 14v5h14v-5"/>', into: '<path d="M12 4v11m-4-4 4 4 4-4M5 14v5h14v-5"/>', pen: '<path d="m5 19 1-4L16 5l3 3L9 18z"/>', cloud: '<path d="M7 18.500a4.500 4.500 0 0 1-.5-9 6 6 0 0 1 11.500 1.500 3.800 3.800 0 0 1-.500 7.500z"/>',
   down: '<path d="m6 9 6 6 6-6"/>', next: '<path d="m9 5 7 7-7 7"/>', prev: '<path d="m15 5-7 7 7 7"/>',

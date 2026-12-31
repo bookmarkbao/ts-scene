@@ -12,6 +12,8 @@ export async function voiceOffers(): Promise<VoiceOffer[]> {
   const [shipped, own] = await Promise.all([get<{ id: string; zh: string; about: string; bytes: number; have: string; v: string }[]>('voices/index.json', []), SERVER ? get<{ sets: { id: string; name: string; voice: string; avatar: boolean; rev: number; count: number; bytes: number; v: string }[] }>('api/dub/device', { sets: [] }) : { sets: [] }])
   return [...own.sets.map((s) => ({ id: s.id, name: s.name, note: s.voice, bytes: s.bytes, count: s.count, v: s.v, url: `api/dub/sets/${s.id}/device`, avatar: s.avatar ? `api/dub/sets/${s.id}/avatar?v=${s.rev}` : '' })), ...shipped.map((s) => ({ id: s.id, name: s.zh, note: s.about, bytes: s.bytes, count: s.have.length / 8, v: s.v, url: `voices/${s.id}.pack`, avatar: '' }))]
 }
+/** 语音识别（听你说英语）。没放进来就是空的 */
+export async function earOffer(): Promise<Offer | null> { try { const r = await fetch('ear/index.json'), [e] = r.ok && r.headers.get('content-type')?.includes('json') ? await r.json() as { id: string; name: string; bytes: number; v: string }[] : []; return e ? { kind: 'ear', id: e.id, name: e.name, note: '', v: e.v, bytes: e.bytes, url: `ear/${e.id}.pack` } : null } catch { return null } }
 export const packOffer = (p: PackInfo): Offer => ({ kind: 'model', id: p.id, name: p.zh, note: p.author, v: p.v, bytes: p.bytes, url: `packs/${p.id}.pack` })
 export const voiceOffer = (v: VoiceOffer): Offer => ({ kind: 'voice', id: v.id, name: v.name, note: v.note, v: v.v, bytes: v.bytes, url: v.url })
 

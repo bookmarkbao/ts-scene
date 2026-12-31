@@ -22,6 +22,7 @@
     "lang": "node scripts/cli.mjs lang",
     "shot": "node scripts/shot.mjs",
     "models": "node scripts/models-cli.mjs",
+    "ear": "node scripts/ear-cli.mjs",
     "test": "node --test \"scripts/*.test.mjs\""
   },
   "dependencies": {

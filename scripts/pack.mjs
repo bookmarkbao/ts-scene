@@ -6,6 +6,7 @@ import path from 'node:path'
 import { join } from '../server/bin.mjs'
 import { sendAudio } from '../server/common.mjs'
 import { changed, facing, readScene, sceneDir, sceneIds } from './lib.mjs'
+import { earList, earPack, LICENSE } from './ear.mjs'
 import { listLines } from './lines.mjs'
 import { createPacks } from './packs.mjs'
 
@@ -73,6 +74,11 @@ export const scenesPlugin = (root) => ({
       const url = decodeURIComponent(req.url.split('?')[0]), b = url === '/index.json' ? JSON.stringify(packs.list()) : url.endsWith('.pack') ? packs.data(url.slice(1, -5)) : url.endsWith('.png') ? packs.cover(url.slice(1, -4)) : null
       if (!b) { res.statusCode = 404; return res.end() } res.setHeader('Content-Type', TYPES[path.extname(url)] ?? 'application/octet-stream'); res.setHeader('Content-Length', Buffer.byteLength(b)); res.end(b)
     })
+    // 语音识别
+    server.middlewares.use('/ear', (req, res) => {
+      const url = req.url.split('?')[0], b = url === '/index.json' ? JSON.stringify(earList(root)) : url === '/en.pack' ? earPack(root) : url === '/LICENSE.txt' ? LICENSE(root) : null
+      if (!b) { res.statusCode = 404; return res.end() } res.setHeader('Content-Type', TYPES[path.extname(url)] ?? 'application/octet-stream'); res.setHeader('Content-Length', Buffer.byteLength(b)); res.end(b)
+    })
     // 本地模型库：模型和缩略图
     server.middlewares.use('/models', (req, res) => {
       const m = decodeURIComponent(req.url.split('?')[0]).match(/^\/(lib|thumbs)\/([a-z0-9-]+)\/([a-z0-9\u4e00-\u9fff-]+)\.(glb|png)$/), f = m && path.join(root, '.models', m[1], m[2], `${m[3]}.${m[4]}`); if (!f || !fs.existsSync(f)) { res.statusCode = 404; return res.end() }
@@ -92,6 +98,7 @@ export const scenesPlugin = (root) => ({
     const list = voices(root); this.emitFile({ type: 'asset', fileName: 'voices/index.json', source: JSON.stringify(list) })
     for (const x of list) this.emitFile({ type: 'asset', fileName: `voices/${x.id}.pack`, source: voicePack(root, x) })
     for (const [fileName, source] of createPacks(root).files()) this.emitFile({ type: 'asset', fileName, source })
+    this.emitFile({ type: 'asset', fileName: 'ear/index.json', source: JSON.stringify(earList(root)) }); if (earList(root).length) { this.emitFile({ type: 'asset', fileName: 'ear/en.pack', source: earPack(root) }); this.emitFile({ type: 'asset', fileName: 'ear/LICENSE.txt', source: LICENSE(root) }) }
     for (const { id } of list) for (const f of fs.readdirSync(path.join(voicesDir(root), id))) if (f.endsWith('.mp3')) this.emitFile({ type: 'asset', fileName: `voices/${id}/${f}`, source: fs.readFileSync(path.join(voicesDir(root), id, f)) })
     this.emitFile({ type: 'asset', fileName: 'scenes/lines.json', source: JSON.stringify(sceneLines(root)) })
     this.emitFile({ type: 'asset', fileName: 'scenes/index.json', source: JSON.stringify(Object.fromEntries(Object.entries(catalog(root, (id) => v[id])).filter(([id]) => v[id]))) })

@@ -5,7 +5,7 @@
 .store > .seg { flex: none; width: calc(100% - 28px); margin-top: 12px; margin-bottom: 0; background: #ece5dc; }
 .store > main { flex: 1; min-height: 0; padding: 12px 14px calc(20px + var(--sb)); overflow-y: auto; overscroll-behavior: contain; }
 .store section { margin-top: 18px; } .store h2 { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 16px; }
-.store .hint, .store footer { font-size: 13px; color: var(--soft); } .store footer { margin-top: 22px; } .store .voices + .hint { margin-top: 10px; }
+.store .hint, .store footer { font-size: 13px; color: var(--soft); } .store footer { margin-top: 22px; } .store .voices + .hint { margin-top: 10px; } .store h2 + .hint { margin-bottom: 10px; }
 .link { margin-left: auto; min-height: 32px; padding: 0 4px; color: var(--brand-ink); font-size: 14px; font-weight: 600; line-height: 32px; text-decoration: none; }
 .packs { display: grid; gap: 10px; padding: 0; list-style: none; }
 .packs li { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 10px 12px; border-radius: 18px; background: var(--paper); }

@@ -4,7 +4,7 @@ export interface DubSet { id: string; name: string; voice: VoiceInfo; rev: numbe
 export interface Overview { sets: DubSet[]; using: string; speech: { ok: boolean; message?: string } }
 /** have：句子 → [几秒, 是不是现在的音色, 什么时候配的] */
 export interface Progress { set: DubSet; have: Record<string, [number, 0 | 1, number]>; failed: Record<string, string>; /** 太长时不带，按配好的自己减 */ queue: string[] | null }
-export type Kind = 'word' | 'example' | 'task' | 'find' | 'action' | 'lesson'
+export type Kind = 'word' | 'example' | 'task' | 'find' | 'action' | 'lesson' | 'talk'
 export interface Line { key: string; en: string; zh: string; kind: Kind; scenes: string[] }
 export interface Lines { scenes: Record<string, string>; lines: Line[] }
 
