@@ -55,5 +55,15 @@
   ],
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "帽子",
+      "example": "すてきな帽子ですね。"
+    },
+    "ko": {
+      "word": "모자",
+      "example": "멋진 모자네요."
+    }
   }
 }

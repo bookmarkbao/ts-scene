@@ -27,5 +27,15 @@
   "credit": "Kenney, Kenney Food Kit, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "泡立て器",
+      "example": "泡立て器で卵を混ぜてください。"
+    },
+    "ko": {
+      "word": "거품기",
+      "example": "거품기로 달걀을 저으세요."
+    }
   }
 }

@@ -79,11 +79,14 @@ export interface Action {
   yaw?: number
   pitch?: number
 }
+/** 译文，按语言代码分：ja、ko… 中文是原文，写在 zh 里。缺的由 Agent 补，见 scripts/lang.mjs */
+export type Lang<K extends string> = Record<string, Partial<Record<K, string>>>
 export interface ObjectDef {
   word: string
   zh: string
   ipa: string
   example: { en: string; zh: string }
+  lang?: Lang<'word' | 'example'>
   aliases?: string[]
   scenes?: string[]
   place: { on: string[]; height?: number; turn?: number }
@@ -115,13 +118,14 @@ export interface ObjectDef {
 /** hidden：隐藏，不显示也不进单词表，随时能恢复 */
 export interface SceneItem { object: string; at: Vec3; ry?: number; pin?: boolean; hidden?: boolean; room?: string; plain?: boolean; /** 打包时算出来的正面朝向，只有网格物件需要 */ front?: number }
 /** 大场景里的一个房间：walk 是走进去时站的位置 [x, z, 朝向, 俯仰] */
-export interface Area { id: string; title: string; zh: string; center: [number, number]; size: number; walk: [number, number, number, number]; zones: [number, number, number, number][] }
+export interface Area { id: string; title: string; zh: string; center: [number, number]; size: number; walk: [number, number, number, number]; zones: [number, number, number, number][]; lang?: Lang<'title'> }
 /** 任务的一步：找到 word；do 是要把它打开 / 做动作（on）还是关上（off），不写就是点到为止 */
-export interface Step { word: string; do?: 'on' | 'off'; say: string; zh: string; done: string; doneZh: string }
-export interface Mission { id: string; title: string; zh: string; steps: Step[] }
+export interface Step { word: string; do?: 'on' | 'off'; say: string; zh: string; done: string; doneZh: string; lang?: Lang<'say' | 'done'> }
+export interface Mission { id: string; title: string; zh: string; steps: Step[]; lang?: Lang<'title'> }
 export interface SceneDef {
   title: string
   zh: string
+  lang?: Lang<'title'>
   hidden?: boolean
   /** 新建或复制的时间，用来排序 */
   created?: number

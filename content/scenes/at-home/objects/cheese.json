@@ -27,5 +27,15 @@
   "credit": "Kay Lousberg, KayKit Restaurant Bits, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "チーズ",
+      "example": "サンドイッチにチーズを入れてほしいです。"
+    },
+    "ko": {
+      "word": "치즈",
+      "example": "제 샌드위치에 치즈를 넣어 주세요."
+    }
   }
 }

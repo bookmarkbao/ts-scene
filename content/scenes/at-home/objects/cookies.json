@@ -49,5 +49,15 @@
   "credit": "Isa Lousberg, Tiny Treats Charming Kitchen, CC0；Kenney, Kenney Food Kit, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "クッキー",
+      "example": "クッキーを全部食べたのはだれ？"
+    },
+    "ko": {
+      "word": "쿠키",
+      "example": "누가 쿠키를 다 먹었어요?"
+    }
   }
 }

@@ -4,11 +4,14 @@ import os from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
 import { ROOT, addWords, check, copyScene, editItem, load, removeScene, restoreItems, restoreScene, setScene } from './lib.mjs'
+import { langIds, missing, saveLang } from './lang.mjs'
 import { RUNNERS } from './runner.mjs'
 import { callTool, cancelTask, createTask, prompt, readTask } from './tasks.mjs'
 
 function root() { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'ts-scene-task-')); for (const p of ['content', 'public', '.claude']) fs.cpSync(path.join(ROOT, p), path.join(d, p), { recursive: true }); fs.writeFileSync(path.join(d, 'content/todo.json'), '[]'); return d }
 const ball = (word, zh, more) => ({ word, zh, ipa: '/x/', example: { en: 'x', zh: 'x' }, place: { on: ['floor'] }, parts: [{ shape: 'sphere', size: [0.2, 0.2, 0.2], at: [0, 0, 0], color: '#cc5544' }], ...more })
+/** 把缺的译文补上，不然不能算完成 */
+const translate = (r, scene) => { for (const l of langIds(r)) { const db = load(r), m = missing(db, scene, l); if (m.length) saveLang(db, scene, l, Object.fromEntries(m.map(([k]) => [k, 'x']))) } }
 const setup = (words, options) => { const r = root(); addWords(load(r), words, 'cafe'); const t = createTask(r, { words, scene: 'cafe', options }), ctx = { root: r, client: 'tester' }; return { r, t, call: (n, a) => callTool(ctx, n, { task: t.id, ...a }), now: () => readTask(r, t.id) } }
 
 test('从接手到完成：模型落盘、进场景、移出待做、日志齐全', async () => {
@@ -16,7 +19,7 @@ test('从接手到完成：模型落盘、进场景、移出待做、日志齐�
   assert.match((await call('scene_task_read')).text, /物件格式/); await call('scene_say', { word: '气球球', text: '做个圆的' }); assert.equal(now().words[0].state, 'doing')
   await call('scene_object_save', { word: '气球球', object: ball('test ball', '测试球') }); const db = load(r)
   assert.ok(db.library['test-ball'].aliases.includes('气球球')); assert.ok(db.scenes.cafe.items.some((i) => i.object === 'test-ball')); assert.deepEqual(db.todo, []); assert.deepEqual(check(db), [])
-  await call('scene_done', { message: '好了' }); assert.equal(now().state, 'done'); assert.equal(now().client, 'tester'); assert.deepEqual(now().log.map((l) => l.kind), ['info', 'info', 'info', 'say', 'ok', 'done'])
+  translate(r, 'cafe'); await call('scene_done', { message: '好了' }); assert.equal(now().state, 'done'); assert.equal(now().client, 'tester'); assert.deepEqual(now().log.map((l) => l.kind), ['info', 'info', 'info', 'say', 'ok', 'done'])
 })
 test('写错的模型不落盘，并说明原因', async () => { const { r, call } = setup(['zzz']); await assert.rejects(call('scene_object_save', { word: 'zzz', object: ball('zzz', '', { parts: [{ shape: 'blob' }] }) }), /缺少 zh[\s\S]*shape 只能是/); assert.ok(!load(r).library.zzz) })
 test('再次提交是修改，不会多出一件', async () => { const { r, call } = setup(['zzz']); for (const s of [0.2, 0.5]) await call('scene_object_save', { word: 'zzz', object: ball('zzz', '测试', { parts: [{ shape: 'box', size: [s, s, s], color: '#cc5544' }] }) }); const db = load(r); assert.equal(db.scenes.cafe.items.filter((i) => i.object === 'zzz').length, 1); assert.equal(db.scenes.cafe.objects.zzz.parts[0].size[0], 0.5) })
@@ -48,7 +51,7 @@ test('新建场景：现成的自动摆好，没有的做完才算完成', async
   const r = root(), t = createTask(r, { kind: 'new', name: '办公室' }), ctx = { root: r, client: 'a' }, call = (n, a) => callTool(ctx, n, { task: t.id, ...a }); assert.match(prompt(r, t), /新建一个 3D 场景「办公室」[\s\S]*scene_setup/)
   await assert.rejects(call('scene_done', { message: 'x' }), /先用 scene_setup/); await assert.rejects(call('scene_setup', { title: 'Office', room: { w: 50 } }), /2.5 到 9/)
   assert.match((await call('scene_setup', { title: 'Office', words: ['laptop', 'table', 'printer'] })).text, /还要处理：printer$/); const s = load(r).scenes.office; assert.deepEqual(s.items.map((i) => i.object), ['table', 'laptop'])
-  await call('scene_object_save', { word: 'printer', object: ball('printer', '打印机') }); await call('scene_done', { message: 'ok' }); assert.deepEqual(check(load(r)), [])
+  await call('scene_object_save', { word: 'printer', object: ball('printer', '打印机') }); translate(r, 'office'); await call('scene_done', { message: 'ok' }); assert.deepEqual(check(load(r)), [])
 })
 test('改场景任务能删能移；只加物件的任务不能动别的', async () => {
   const r = root(), t = createTask(r, { kind: 'edit', scene: 'cafe', brief: '去掉蛋糕' }), call = (n, a, id = t.id) => callTool({ root: r, client: 'a' }, n, { task: id, ...a }); await call('scene_item', { object: 'cake', action: 'remove' }); assert.ok(!load(r).scenes.cafe.items.some((i) => i.object === 'cake'))
@@ -63,7 +66,7 @@ test('给描述和图片造场景：Agent 看得到原文和图，能换例句�
   await call('scene_setup', { title: 'My Room', zh: '我的房间', words: ['table', 'laptop'] }); await call('scene_word_edit', { object: 'laptop', en: 'My laptop is by the window.', en_zh: '我的电脑在窗边。' }); const s = () => load(r).scenes['my-room']
   assert.equal(s().objects.laptop.example.en, 'My laptop is by the window.'); assert.notEqual(load(r).library.laptop.example.en, 'My laptop is by the window.'); await assert.rejects(call('scene_done', { message: 'x' }), /情景任务/)
   const step = (word) => ({ word, say: 'Find it.', zh: '找到它。', done: 'Good.', doneZh: '好。' }), m = (...w) => ({ missions: [{ id: 'Do Work', title: 'Work', zh: '工作', steps: w.map(step) }] })
-  await assert.rejects(call('scene_missions_save', m('table', 'dragon')), /没有「dragon」/); await call('scene_missions_save', m('table', 'laptop')); await call('scene_done', { message: 'ok' }); assert.deepEqual(check(load(r)), [])
+  await assert.rejects(call('scene_missions_save', m('table', 'dragon')), /没有「dragon」/); await call('scene_missions_save', m('table', 'laptop')); translate(r, 'my-room'); await call('scene_done', { message: 'ok' }); assert.deepEqual(check(load(r)), [])
 })
 test('直接调起时只给场景工具：没有命令行，不联网，不碰别的', () => {
   const r = root(), t = createTask(r, { kind: 'new', name: '机场' }), text = prompt(r, t, true); assert.match(text, /旁边没有人/); assert.ok(!text.includes('没有 MCP 时'))

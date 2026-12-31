@@ -27,5 +27,15 @@
   "credit": "Kenney, Kenney Food Kit, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "油",
+      "example": "フライパンに油を少し入れてください。"
+    },
+    "ko": {
+      "word": "기름",
+      "example": "팬에 기름을 조금 두르세요."
+    }
   }
 }

@@ -50,7 +50,7 @@ textarea { width: 100%; padding: 12px; border: 1px solid var(--line); border-rad
 .dots { display: flex; gap: 5px; margin-top: 6px; } .dots i { width: 9px; height: 9px; border-radius: 50%; background: #e0d8ce; } .dots .on { background: var(--brand); }
 .task .line { margin-top: 10px; font-size: 19px; line-height: 1.4; font-weight: 550; } .task .zh { margin-top: 3px; color: var(--soft); } .two { display: flex; gap: 8px; } .act.plain { background: #f3eee8; color: var(--ink); } .card .head > div p span { font-weight: 600; color: var(--ink); }
 .seg { display: flex; gap: 4px; margin: 2px 52px 14px 0; padding: 4px; border-radius: 22px; background: #f3eee8; } .seg button { flex: 1; min-height: 40px; border-radius: 18px; font-weight: 600; } .seg [aria-selected="true"] { background: var(--paper); color: var(--brand-ink); box-shadow: 0 1px 5px rgba(80, 58, 42, .12); }
-.panel .lead { margin: 0 0 12px; font-size: 14px; } .today { display: flex; align-items: center; gap: 14px; width: 100%; margin-bottom: 12px; padding: 14px 16px; border-radius: 16px; background: var(--brand); color: #fff; text-align: left; } .today svg { width: 26px; height: 26px; } .today b, .today small { display: block; } .today b { font-size: 18px; } .today small { opacity: .85; }
+.panel .lead { margin: 0 0 12px; font-size: 14px; } .panel .below { margin: 12px 0; font-size: 13px; } .today { display: flex; align-items: center; gap: 14px; width: 100%; margin-bottom: 12px; padding: 14px 16px; border-radius: 16px; background: var(--brand); color: #fff; text-align: left; } .today svg { width: 26px; height: 26px; } .today b, .today small { display: block; } .today b { font-size: 18px; } .today small { opacity: .85; }
 .toast button { margin-left: 12px; padding: 4px 10px; border-radius: 9px; background: rgba(255, 255, 255, .18); font-weight: 600; }
 .credit { margin-top: 8px; font-size: 11px; color: var(--soft); overflow-wrap: anywhere; }
 .panel h4 { margin: 18px 0 8px; font-size: 14px; color: var(--soft); } .words .off { opacity: .6; border-style: dashed; }
@@ -331,3 +331,8 @@ kbd, .keyed.keyed { display: none; }
 }
 @media (min-width: 600px) { .shortcuts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; } .shortcuts h3, .shortcuts .lead { grid-column: 1 / -1; } .shortcuts section:nth-of-type(1) { grid-row: span 2; } .shortcuts h4 { margin-top: 8px; } }
 .shortcuts dl { display: grid; gap: 2px; } .shortcuts dl div { display: flex; align-items: center; gap: 12px; min-height: 34px; } .shortcuts dt { display: flex; flex: none; justify-content: flex-end; gap: 4px; width: 84px; } .shortcuts dd { font-size: 14px; } .shortcuts kbd { display: inline-grid; min-width: 25px; height: 25px; font-size: 12px; opacity: 1; }
+
+/* 别的语言：汉字的写法不一样，字体要跟着换；英文和说明长一些，放不下时换行或收短 */
+html[lang="ja"] body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic", Meiryo, sans-serif; }
+html[lang="ko"] body { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+.todo { font-style: normal; color: var(--soft); opacity: .75; }

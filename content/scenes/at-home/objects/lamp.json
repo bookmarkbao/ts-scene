@@ -44,5 +44,15 @@
       "You turn on the lamp.",
       "You turn off the lamp."
     ]
+  },
+  "lang": {
+    "ja": {
+      "word": "ランプ",
+      "example": "ランプをつけて読みましょう。"
+    },
+    "ko": {
+      "word": "램프",
+      "example": "램프를 켜고 책을 읽으세요."
+    }
   }
 }

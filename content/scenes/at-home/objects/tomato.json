@@ -35,5 +35,15 @@
   "credit": "Kay Lousberg, KayKit Restaurant Bits, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "トマト",
+      "example": "トマトを半分に切ってください。"
+    },
+    "ko": {
+      "word": "토마토",
+      "example": "토마토를 반으로 자르세요."
+    }
   }
 }

@@ -3,15 +3,20 @@ import './scroll.css'
 import './platform'
 import type { Thing } from './build'
 import { forget, loadCatalog, loadScene, type Entry, type Pack } from './content'
+import { lang, tr } from './i18n.ts'
 import { commandOf, helpHtml, kbd, lessonButton, type Command } from './keys'
 import { createLabels } from './labels'
+import { LANGS, nameOf, setLang } from './lang'
 import { distinct, Round, sample, shuffle, wid } from './learning'
 import { createQuest, LESSONS } from './missions'
 import { loadDub, SERVER, silence, speak, speakWord, useDub } from './speak'
 import { Stage } from './stage'
+import { offline } from './store/offline'
+import { add, swap, type Host } from './store/picker'
+import { syncEdits } from './store/sync'
 import { createTapPair, switchable } from './taps'
 import type { Area } from './types'
-import { $, closeSheet, esc, FRAME, icon, sheet, toast, trapFocus } from './ui'
+import { $, aside, closeSheet, esc, FRAME, icon, mean, sheet, toast, trapFocus } from './ui'
 
 let scenes: Record<string, Entry> = await loadCatalog(), pack!: Pack, agent: Awaited<ReturnType<typeof import('./agent').initAgent>> | null = null
 const params = new URLSearchParams(location.search), DEV = import.meta.env.DEV, shot = params.get('shot')
@@ -32,36 +37,36 @@ $('#app').innerHTML = `
   <button id="scenes" aria-haspopup="menu" aria-expanded="false"></button>
   <div class="scene-drop" role="menu" hidden></div>
 </header>
-<aside class="tools" aria-label="视角与选项">
+<aside class="tools" aria-label="${tr('视角与选项')}">
   <button id="walk"></button>
-  <button id="home" class="round" aria-label="回到全景" data-tip="回到全景">${icon('home')}</button>
+  <button id="home" class="round" aria-label="${tr('回到全景')}" data-tip="${tr('回到全景')}">${icon('home')}</button>
   <div class="tools-extra" aria-hidden="true">
-    <button id="tool-tags" class="round" aria-label="场景单词标签" data-tip="隐藏单词标签">${icon('tag')}</button>
-    <button id="tool-highlight" class="round" aria-label="选中边框高亮" data-tip="关闭边框高亮">${icon('frame')}</button>
-    ${SERVER ? `<button id="tool-voices" class="round" aria-label="配音" data-tip="配音">${icon('mic')}</button>` : ''}
-    <button id="tool-keys" class="round keyed" aria-label="快捷键" data-tip="快捷键 (?)">${icon('keys')}</button>
-    ${DEV ? `<button id="tool-edit" class="round" aria-label="编辑物件" data-tip="编辑物件" hidden>${icon('cube')}</button>
-    <button id="tool-add" class="round" aria-label="添加物件" data-tip="添加物件">${icon('plus')}</button>` : ''}
-    <button id="tool-menu" class="round" aria-label="更多菜单" data-tip="更多菜单" aria-haspopup="menu" aria-expanded="false">${icon('more')}</button>
+    <button id="tool-tags" class="round" aria-label="${tr('场景单词标签')}" data-tip="${tr('隐藏单词标签')}">${icon('tag')}</button>
+    <button id="tool-highlight" class="round" aria-label="${tr('选中边框高亮')}" data-tip="${tr('关闭边框高亮')}">${icon('frame')}</button>
+    <button id="tool-voices" class="round" aria-label="${tr('配音')}" data-tip="${tr('配音')}">${icon('mic')}</button>
+    <button id="tool-keys" class="round keyed" aria-label="${tr('快捷键')}" data-tip="${tr('快捷键 (?)')}">${icon('keys')}</button>
+    ${DEV ? `<button id="tool-edit" class="round" aria-label="${tr('编辑物件')}" data-tip="${tr('编辑物件')}" hidden>${icon('cube')}</button>` : ''}
+    <button id="tool-add" class="round" aria-label="${tr('添加物件')}" data-tip="${tr('添加物件')}">${icon('plus')}</button>
+    <button id="tool-menu" class="round" aria-label="${tr('更多菜单')}" data-tip="${tr('更多菜单')}" aria-haspopup="menu" aria-expanded="false">${icon('more')}</button>
   </div>
-  <button id="more" class="round" aria-label="展开工具" aria-expanded="false" data-tip="展开工具">${icon('down')}</button>
+  <button id="more" class="round" aria-label="${tr('展开工具')}" aria-expanded="false" data-tip="${tr('展开工具')}">${icon('down')}</button>
   <div class="popover" role="menu" hidden></div>
 </aside>
-<nav class="rooms" aria-label="选择房间" hidden></nav>
+<nav class="rooms" aria-label="${tr('选择房间')}" hidden></nav>
 <div class="room-tip" hidden aria-hidden="true"></div>
-<div class="room-pop" role="dialog" aria-label="房间学习进度" hidden></div>
+<div class="room-pop" role="dialog" aria-label="${tr('房间学习进度')}" hidden></div>
 <div class="joy"><i></i></div>
 <div class="loading" role="status" hidden></div>
 <div class="tip" hidden></div>
 <button id="held" hidden></button>
 <section class="card" hidden aria-live="polite"></section>
 <div class="dock" hidden>
-  <p id="intro">单击听词，双击开关，拖动看四周<span class="keyed">，按 ? 看快捷键</span></p>
-  <nav class="bar" aria-label="学习">
-    <button id="study">${icon('book')}<span>学 5 个词</span>${kbd('1')}</button>
-    <button id="words"><span class="ring-wrap"><svg class="ring" viewBox="0 0 24 24" aria-hidden="true"><circle class="track" cx="12" cy="12" r="9"/><circle class="fill" cx="12" cy="12" r="9" pathLength="100"/></svg><b></b></span><span>单词本</span>${kbd('/')}</button>
-    <button id="find">${icon('listen')}<span>听音找物</span>${kbd('2')}</button>
-    <button id="tasks" hidden>${icon('flag')}<span>情景任务</span>${kbd('3')}</button>
+  <p id="intro">${tr('单击听词，双击开关，拖动看四周')}<span class="keyed">${tr('，按 ? 看快捷键')}</span></p>
+  <nav class="bar" aria-label="${tr('学习')}">
+    <button id="study">${icon('book')}<span>${tr('学 5 个词')}</span>${kbd('1')}</button>
+    <button id="words"><span class="ring-wrap"><svg class="ring" viewBox="0 0 24 24" aria-hidden="true"><circle class="track" cx="12" cy="12" r="9"/><circle class="fill" cx="12" cy="12" r="9" pathLength="100"/></svg><b></b></span><span>${tr('单词本')}</span>${kbd('/')}</button>
+    <button id="find">${icon('listen')}<span>${tr('听音找物')}</span>${kbd('2')}</button>
+    <button id="tasks" hidden>${icon('flag')}<span>${tr('情景任务')}</span>${kbd('3')}</button>
   </nav>
 </div>
 ${FRAME}`
@@ -114,7 +119,7 @@ function layout() {
   $('#app').style.setProperty('--card-height', cardEl.offsetHeight + 'px')
   const hand = $('#held')
   hand.hidden = !held || !!game || quest.active || held === current
-  if (held) hand.textContent = `放回${held.def.zh}`
+  if (held) hand.textContent = tr('放回{0}', held.def.zh || held.def.word)
   if (!matchMedia('(min-width: 960px)').matches) { closeSceneDrop(); closeRoomPop(); hideRoomTip() }
   else if (!$('.room-pop').hidden) positionRoomPop()
   moveRoomPill()
@@ -127,7 +132,7 @@ async function open(id: string) {
   const n = ++turn, wait = setTimeout(() => $('.loading').hidden = false, 200), { title, zh } = scenes[id]
   // 场景还没下载完就先写上名字，图标转着，不空一块
   $('#scenes').innerHTML = `<i class="spin"></i><span lang="en">${esc(title)}</span><small class="scene-zh">${esc(zh)}</small>${icon('down')}`
-  $('.loading').innerHTML = `<i class="spin"></i>正在打开「${esc(zh)}」`
+  $('.loading').innerHTML = `<i class="spin"></i>${tr('正在打开「{0}」', esc(zh || title))}`
   try {
     const p = await loadScene(id, scenes[id].v); if (n !== turn) return
     closeSheet(); closeSceneDrop(); closePopover(); closeRoomPop(); hideRoomTip(); silence(); quest.stop(); game = guide = null; held = current = null; zoomed = false
@@ -137,10 +142,12 @@ async function open(id: string) {
     stage.load(visible(pack))
     if (room && params.get('shot') !== 'clean') stage.goRoom(room, false)
     renderTabs(); renderRooms(); viewButton(); count(); card(null); tasksButton(); syncTools()
-    $('.dock').hidden = false
-  } catch (e) { if (n === turn) { toast(`场景没打开：${(e as Error).message}`); if (pack) renderTabs(); else $('#scenes .spin').remove() } }
+    $('.dock').hidden = false; fillLang()
+  } catch (e) { if (n === turn) { toast(tr('场景没打开：{0}', (e as Error).message)); if (pack) renderTabs(); else $('#scenes .spin').remove() } }
   finally { clearTimeout(wait); if (n === turn) $('.loading').hidden = true }
 }
+/** 用日语、韩语打开时发现缺译文：开发时交给 Agent 去补，补好一批页面就跟着换上 */
+const fillLang = () => { if (pack?.lack) void agent?.fill(sceneId, lang) }
 const visible = (p: Pack): Pack => ({ ...p, items: p.items.filter((i) => !i.hidden) })
 const place = (t: Thing) => t.id + t.item!.at.join()
 /** 内容文件变了：只重新读变了的场景，原地换上，不刷新页面。视角、打开的卡片和正在玩的游戏都留着，新来的物件拉近给你看 */
@@ -167,14 +174,17 @@ async function update(ids: string[]) {
   if (!guide && added.length === 1) { stage.select(null); card(null); stage.focus(added[0]); stage.flash(added[0]) } else if (cur) { const t = find(cur) ?? stage.things.find((x) => x.id === cur.id) ?? null; stage.select(t); card(t) }
 }
 
+/** 在这台设备上换模型、加单词，见 src/store/ */
+const host: Host = { scene: () => sceneId, pack: () => pack, area: () => area, changed: () => update([sceneId]) }
+
 function roomStats(id: string) {
   const list = distinct(words().filter(t => t.item?.room === id))
   return { done: list.filter(t => seen.has(wid(t))).length, total: list.length }
 }
 function renderTabs() {
   const b = $('#scenes'), room = pack.rooms?.find(r => r.id === area)
-  b.innerHTML = `${icon('layers')}<span lang="en">${esc(pack.title)}</span><small class="scene-zh">${esc(pack.zh)}</small>${room ? `<em class="room-tag">${esc(room.zh)}</em>` : ''}${icon('down')}`
-  b.setAttribute('aria-label', `切换场景与房间，当前是${pack.title} ${pack.zh}${room ? ' ' + room.zh : ''}`)
+  b.innerHTML = `${icon('layers')}<span lang="en">${esc(pack.title)}</span><small class="scene-zh">${esc(pack.zh)}</small>${room ? `<em class="room-tag">${esc(room.zh || room.title)}</em>` : ''}${icon('down')}`
+  b.setAttribute('aria-label', tr('切换场景与房间，当前是{0}', `${pack.title} ${pack.zh}${room ? ' ' + room.zh : ''}`))
 }
 let sceneDropPinned = false, sceneDropOpenTimer = 0, sceneDropCloseTimer = 0
 function openSceneDrop(pinned = false) {
@@ -183,7 +193,7 @@ function openSceneDrop(pinned = false) {
   closePopover(); closeRoomPop(); hideRoomTip()
   sceneDropPinned = pinned
   const drop = $('.scene-drop')
-  drop.innerHTML = shown().map(([id, s]) => `<button role="menuitemradio" aria-checked="${id === sceneId}" data-scene="${esc(id)}" aria-pressed="${id === sceneId}"><span><b lang="en">${esc(s.title)}</b><small>${esc(s.zh)}</small></span>${id === sceneId ? icon('check') : ''}</button>`).join('') + (SERVER ? `<div class="drop-div" role="separator"></div><button class="drop-admin" role="menuitem" data-admin="1">${icon('layers')}<span><b>场景管理</b><small>新建、导入导出、配音</small></span>${icon('next')}</button>` : '')
+  drop.innerHTML = shown().map(([id, s]) => `<button role="menuitemradio" aria-checked="${id === sceneId}" data-scene="${esc(id)}" aria-pressed="${id === sceneId}"><span><b lang="en">${esc(s.title)}</b><small>${esc(s.zh)}</small></span>${id === sceneId ? icon('check') : ''}</button>`).join('') + (SERVER ? `<div class="drop-div" role="separator"></div><button class="drop-admin" role="menuitem" data-admin="1">${icon('layers')}<span><b>${tr('场景管理')}</b><small>${tr('新建、导入导出、配音')}</small></span>${icon('next')}</button>` : '')
   drop.hidden = false
   $('#scenes').setAttribute('aria-expanded', 'true')
 }
@@ -198,7 +208,7 @@ function closeSceneDrop() {
 function roomCardsHtml() {
   return (pack.rooms ?? []).map(a => {
     const st = roomStats(a.id), pct = st.total ? Math.round((st.done / st.total) * 100) : 0, fin = st.total > 0 && st.done === st.total
-    return `<button class="room-card${fin ? ' done' : ''}" data-room="${esc(a.id)}" aria-pressed="${a.id === area}"><span class="rc-top"><b>${esc(a.zh)}</b><small>${st.done}/${st.total}</small></span><span class="rc-en" lang="en">${esc(a.title)}</span><span class="rc-bar"><i style="width:${pct}%"></i></span></button>`
+    return `<button class="room-card${fin ? ' done' : ''}" data-room="${esc(a.id)}" aria-pressed="${a.id === area}"><span class="rc-top"><b>${esc(a.zh || a.title)}</b><small>${st.done}/${st.total}</small></span><span class="rc-en" lang="en">${esc(a.title)}</span><span class="rc-bar"><i style="width:${pct}%"></i></span></button>`
   }).join('')
 }
 let roomPopPinned = false, roomPopOpenTimer = 0, roomPopCloseTimer = 0
@@ -212,7 +222,7 @@ function positionRoomPop() {
 }
 function renderRoomPop() {
   const pop = $('.room-pop'), all = distinct(words()), n = all.filter(t => seen.has(wid(t))).length
-  pop.innerHTML = `<div class="rp-head"><b>${esc(pack.zh)} · 房间进度</b><small>${n}/${all.length} 词</small></div><div class="room-grid">${roomCardsHtml()}</div>`
+  pop.innerHTML = `<div class="rp-head"><b>${esc(pack.zh || pack.title)} · ${tr('房间进度')}</b><small>${tr('{0}/{1} 词', n, all.length)}</small></div><div class="room-grid">${roomCardsHtml()}</div>`
   positionRoomPop()
 }
 function openRoomPop(pinned = false) {
@@ -239,8 +249,8 @@ $('#scenes').onclick = () => {
     return
   }
   const rooms = pack.rooms ?? []
-  const roomCards = rooms.length ? `<h4>${esc(pack.zh)} · 房间导航</h4><div class="room-grid">${roomCardsHtml()}</div>` : ''
-  sheet(`<h3>场景与房间</h3>${roomCards}${rooms.length ? '<h4>切换场景</h4>' : ''}<div class="menu">${shown().map(([id, s]) => `<button data-scene="${esc(id)}" aria-pressed="${id === sceneId}"><span><b lang="en">${esc(s.title)}</b> ${esc(s.zh)}</span>${id === sceneId ? icon('check') : icon('next')}</button>`).join('')}${SERVER ? `<div class="menu-div" role="separator"></div><button data-option="admin">${icon('layers')}<span><b>场景管理</b><small>新建、导入导出、配音</small></span>${icon('next')}</button>` : ''}</div>`)
+  const roomCards = rooms.length ? `<h4>${esc(pack.zh || pack.title)} · ${tr('房间导航')}</h4><div class="room-grid">${roomCardsHtml()}</div>` : ''
+  sheet(`<h3>${tr('场景与房间')}</h3>${roomCards}${rooms.length ? `<h4>${tr('切换场景')}</h4>` : ''}<div class="menu">${shown().map(([id, s]) => `<button data-scene="${esc(id)}" aria-pressed="${id === sceneId}"><span><b lang="en">${esc(s.title)}</b> ${esc(s.zh)}</span>${id === sceneId ? icon('check') : icon('next')}</button>`).join('')}${SERVER ? `<div class="menu-div" role="separator"></div><button data-option="admin">${icon('layers')}<span><b>${tr('场景管理')}</b><small>${tr('新建、导入导出、配音')}</small></span>${icon('next')}</button>` : ''}</div>`)
 }
 $('#scenes').addEventListener('pointerenter', e => {
   if (e.pointerType === 'touch' || !matchMedia('(min-width: 960px)').matches) return
@@ -297,7 +307,7 @@ function renderRooms() {
   const el = $('.rooms'), rooms = pack.rooms ?? []
   el.hidden = !rooms.length
   if (!rooms.length) { closeRoomPop(); hideRoomTip() }
-  el.innerHTML = `<span class="room-pill" aria-hidden="true"></span>` + rooms.map(a => `<button data-room="${esc(a.id)}" aria-pressed="${a.id === area}">${esc(a.zh)}</button>`).join('') + (rooms.length ? `<button class="rooms-more" type="button" aria-label="查看房间学习进度" aria-haspopup="dialog" aria-expanded="false">${icon('down')}</button>` : '')
+  el.innerHTML = `<span class="room-pill" aria-hidden="true"></span>` + rooms.map(a => `<button data-room="${esc(a.id)}" aria-pressed="${a.id === area}">${esc(a.zh || a.title)}</button>`).join('') + (rooms.length ? `<button class="rooms-more" type="button" aria-label="${tr('查看房间学习进度')}" aria-haspopup="dialog" aria-expanded="false">${icon('down')}</button>` : '')
   syncRoomStates()
   labels.refresh()
 }
@@ -310,7 +320,7 @@ function overview() {
   else stage.reset()
 }
 function viewButton() {
-  const walk = stage.mode === 'walk', label = walk ? '切回俯视' : '走进去'
+  const walk = stage.mode === 'walk', label = walk ? tr('切回俯视') : tr('走进去')
   const btn = $('#walk')
   btn.innerHTML = icon(walk ? 'above' : 'feet')
   btn.setAttribute('aria-label', label)
@@ -327,7 +337,7 @@ function setView(m: 'orbit' | 'walk') {
   viewButton()
   if (m === 'walk' && !localStorage.getItem('ts-scene.walked')) {
     localStorage.setItem('ts-scene.walked', '1')
-    toast(matchMedia('(pointer: coarse)').matches ? '左下角摇杆走动，拖动画面转头' : '用 W A S D 或方向键走动，拖动画面转头')
+    toast(matchMedia('(pointer: coarse)').matches ? tr('左下角摇杆走动，拖动画面转头') : tr('用 W A S D 或方向键走动，拖动画面转头'))
   }
 }
 function count() {
@@ -339,7 +349,7 @@ function count() {
   $('#words').classList.toggle('done', all.length > 0 && n === all.length)
   $('#intro').hidden = !!localStorage.getItem('ts-scene.explored') || !all.length
   $('#study').hidden = $('#find').hidden = !all.length
-  $('#study span').textContent = all.length < 5 ? '跟着学' : '学 5 个词'
+  $('#study span').textContent = all.length < 5 ? tr('跟着学') : tr('学 5 个词')
 }
 function learn(t: Thing) {
   seen.add(wid(t))
@@ -385,7 +395,7 @@ function tap(t: Thing | null, event?: PointerEvent) {
   if (quest.active) { if (t) quest.tap(t); return }
   if (guide) {
     if (t && t === current) speakWord(t.def)
-    else if (t) toast('跟学中，关闭词卡可自由探索')
+    else if (t) toast(tr('跟学中，关闭词卡可自由探索'))
     return
   }
   if (t && event && switchable(t)) {
@@ -409,26 +419,26 @@ function actionLabel(t: Thing) {
   if (a.type === 'sit') return t.on ? 'Stand up' : 'Sit down'
   return a.label![t.on ? 1 : 0] ?? a.label![0]
 }
-const example = ({ def: d }: Thing) => `<button class="ex" data-do="example"><span lang="en">${esc(d.example.en)}</span><small>${esc(d.example.zh)}</small>${icon('speaker')}${kbd('E')}</button>`
+const example = ({ def: d }: Thing) => `<button class="ex" data-do="example"><span lang="en">${esc(d.example.en)}</span><small>${mean(d.example.zh)}</small>${icon('speaker')}${kbd('E')}</button>`
 function card(t: Thing | null, note = '') {
   taps.cancel()
   current = t; cardEl.hidden = !t; cardEl.className = 'card'
   labels.mark(null); syncTools()
   if (!t) { layout(); return }
   const d = t.def, g = guide
-  const attribution = d.credit ? `<p class="credit">模型 · ${esc(d.credit)}</p>` : ''
+  const attribution = d.credit ? `<p class="credit">${tr('模型')} · ${esc(d.credit)}</p>` : ''
   cardEl.innerHTML = `
-    ${g ? `<div class="sequence">跟学 · ${g.index + 1} / ${g.items.length}<progress value="${g.index + 1}" max="${g.items.length}"></progress></div>` : ''}
-    <div class="head"><div><h2 lang="en">${esc(d.word)}</h2><p><i>${esc(d.ipa)}</i>${esc(d.zh)}</p></div>
-      <button class="round main" data-do="word" aria-label="听单词" title="听单词">${icon('speaker')}${kbd('空格')}</button>
-      ${!g && held !== t ? `<button class="round" data-do="focus" aria-label="拉近看" title="拉近看">${icon('focus')}${kbd('H')}</button>` : ''}
-      <button class="round" data-do="close" aria-label="关闭词卡">${icon('close')}</button>
+    ${g ? `<div class="sequence">${tr('跟学')} · ${g.index + 1} / ${g.items.length}<progress value="${g.index + 1}" max="${g.items.length}"></progress></div>` : ''}
+    <div class="head"><div><h2 lang="en">${esc(d.word)}</h2><p><i>${esc(d.ipa)}</i>${mean(d.zh)}</p></div>
+      <button class="round main" data-do="word" aria-label="${tr('听单词')}" title="${tr('听单词')}">${icon('speaker')}${kbd(tr('空格'))}</button>
+      ${!g && held !== t ? `<button class="round" data-do="focus" aria-label="${tr('拉近看')}" title="${tr('拉近看')}">${icon('focus')}${kbd('H')}</button>` : ''}
+      <button class="round" data-do="close" aria-label="${tr('关闭词卡')}">${icon('close')}</button>
     </div>
     ${example(t)}
     ${note ? `<button class="note replay" data-do="note" lang="en">${esc(note)} ${icon('speaker')}</button>` : ''}
-    ${!g && (d.action || d.lesson) ? `<div class="two">${d.action ? `<button class="act" data-do="action" lang="en">${esc(actionLabel(t))}${kbd('F')}</button>` : ''}${d.lesson ? `<button class="act soft" data-do="lesson">小课堂 · ${LESSONS[d.lesson][1]}</button>` : ''}</div>` : ''}
-    ${g ? `<div class="two"><button class="act plain" data-do="prev" ${g.index ? '' : 'disabled'}>${kbd('←')}上一个</button><button class="act" data-do="advance">${g.index + 1 === g.items.length ? '听音测一测' : '下一个'}${kbd('回车')}</button></div>` : ''}
-    ${attribution}`
+    ${!g && (d.action || d.lesson) ? `<div class="two">${d.action ? `<button class="act" data-do="action" lang="en">${esc(actionLabel(t))}${kbd('F')}</button>` : ''}${d.lesson ? `<button class="act soft" data-do="lesson">${tr('小课堂')} · ${tr(LESSONS[d.lesson][1])}</button>` : ''}</div>` : ''}
+    ${g ? `<div class="two"><button class="act plain" data-do="prev" ${g.index ? '' : 'disabled'}>${kbd('←')}${tr('上一个')}</button><button class="act" data-do="advance">${g.index + 1 === g.items.length ? tr('听音测一测') : tr('下一个')}${kbd(tr('回车'))}</button></div>` : ''}
+    ${attribution}${!DEV && !g && !d.fixed ? `<button class="swap" data-do="swap">${icon('cube')}${tr('换模型')}</button>` : ''}`
   cardEl.scrollTop = 0
   layout()
 }
@@ -445,6 +455,7 @@ cardEl.onclick = e => {
   else if (what === 'note') speak($('.replay').textContent!.trim())
   else if (what === 'action') act(t)
   else if (what === 'lesson') lesson(t.def.lesson!)
+  else if (what === 'swap') swap(host, t)
   else if (guide && (what === 'prev' || what === 'advance')) {
     guide.index += what === 'prev' ? -1 : 1
     if (guide.index === guide.items.length) startGame(guide.items)
@@ -480,7 +491,7 @@ const quest = createQuest({
   mark: labels.mark, layout,
   room: (t) => pack.rooms?.find((r) => r.id === t.item?.room), clear() { putBack(); game = guide = null; stage.select(null); card(null) },
 })
-function tasksButton() { const k = quest.any(); $('#tasks').hidden = !k; $('#tasks span').textContent = k === 'lessons' ? '小课堂' : '任务与课堂' }
+function tasksButton() { const k = quest.any(); $('#tasks').hidden = !k; $('#tasks span').textContent = k === 'lessons' ? tr('小课堂') : tr('任务与课堂') }
 function lesson(id: string) { import('./lessons').then((m) => m.openLesson(id, () => quest.list('lessons'), () => quest.learned(id))) }
 
 /* ---------- 一组词先跟学，再用相同物件练听力 ---------- */
@@ -495,7 +506,7 @@ function pool(study: boolean) {
     if (visible.length >= 18) break
   }
   const result = sample(distinct(visible).length >= 5 ? visible : items, seen, review, study)
-  if (!result.length) toast('这里暂时没有可练习的物件，换个房间试试')
+  if (!result.length) toast(tr('这里暂时没有可练习的物件，换个房间试试'))
   return result
 }
 $('#study').onclick = () => {
@@ -521,11 +532,11 @@ function ask(note = '', fresh = !note) {
     reveal(t); overview()
   }
   cardEl.hidden = false; cardEl.className = 'card quest'
-  cardEl.innerHTML = `<div class="head"><div><p>听音找物 · ${g.index + 1} / ${g.items.length}</p><h2 lang="en">Find the ${esc(t.def.word)}.</h2></div>
-    <button class="round main" data-do="word" aria-label="再听一遍" title="再听一遍">${icon('speaker')}${kbd('空格')}</button><button class="round" data-do="stop" aria-label="退出练习">${icon('close')}</button></div>
-    ${g.detail ? `<p class="mean"><i>${esc(d.ipa)}</i>${esc(d.zh)}</p>${example(t)}` : ''}
-    <p class="note">${note || '点场景里对应的物件'}</p>
-    <div class="two"><button class="act plain" data-do="detail">${g.detail ? '收起意思' : '看意思'}${kbd('I')}</button><button class="act soft" data-do="hint">${icon('bulb')}${g.hinted ? '再定位' : '提示'}${kbd('H')}</button></div>`
+  cardEl.innerHTML = `<div class="head"><div><p>${tr('听音找物')} · ${g.index + 1} / ${g.items.length}</p><h2 lang="en">Find the ${esc(t.def.word)}.</h2></div>
+    <button class="round main" data-do="word" aria-label="${tr('再听一遍')}" title="${tr('再听一遍')}">${icon('speaker')}${kbd(tr('空格'))}</button><button class="round" data-do="stop" aria-label="${tr('退出练习')}">${icon('close')}</button></div>
+    ${g.detail ? `<p class="mean"><i>${esc(d.ipa)}</i>${mean(d.zh)}</p>${example(t)}` : ''}
+    <p class="note">${note || tr('点场景里对应的物件')}</p>
+    <div class="two"><button class="act plain" data-do="detail">${g.detail ? tr('收起意思') : tr('看意思')}${kbd('I')}</button><button class="act soft" data-do="hint">${icon('bulb')}${g.hinted ? tr('再定位') : tr('提示')}${kbd('H')}</button></div>`
   layout()
   if (fresh) speak(`Find the ${t.def.word}.`)
 }
@@ -539,16 +550,16 @@ function answer(t: Thing) {
   if (correct === undefined) return
   remember(g)
   if (!correct) {
-    ask(`这是 <b lang="en">${esc(t.def.word)}</b>（${esc(t.def.zh)}），再试一次`); speakWord(t.def); return
+    ask(tr('这是 {0}{1}，再试一次', `<b lang="en">${esc(t.def.word)}</b>`, aside(t.def.zh))); speakWord(t.def); return
   }
   labels.mark(null)
   learn(t); stage.flash(t); speak(`Yes! The ${t.def.word}.`)
   const retry = g.retry
   cardEl.className = 'card quest ok'
-  cardEl.innerHTML = `<div class="head"><div><p>${g.last ? '本轮完成' : '找到了'} · ${g.index + 1} / ${g.items.length}</p><h2 lang="en">${esc(t.def.word)}</h2><p><i>${esc(t.def.ipa)}</i>${esc(t.def.zh)}</p></div><button class="round main" data-do="word" aria-label="听单词" title="听单词">${icon('speaker')}${kbd('空格')}</button><button class="round" data-do="stop" aria-label="退出练习">${icon('close')}</button></div>
-    ${g.last ? `<p class="note">独立找到 ${g.items.length - retry.length} 个${retry.length ? '，还有 ' + retry.length + ' 个待复习' : '，全部一次答对'}</p>` : ''}
+  cardEl.innerHTML = `<div class="head"><div><p>${g.last ? tr('本轮完成') : tr('找到了')} · ${g.index + 1} / ${g.items.length}</p><h2 lang="en">${esc(t.def.word)}</h2><p><i>${esc(t.def.ipa)}</i>${mean(t.def.zh)}</p></div><button class="round main" data-do="word" aria-label="${tr('听单词')}" title="${tr('听单词')}">${icon('speaker')}${kbd(tr('空格'))}</button><button class="round" data-do="stop" aria-label="${tr('退出练习')}">${icon('close')}</button></div>
+    ${g.last ? `<p class="note">${retry.length ? tr('独立找到 {0} 个，还有 {1} 个待复习', g.items.length - retry.length, retry.length) : tr('独立找到 {0} 个，全部一次答对', g.items.length)}</p>` : ''}
     ${example(t)}
-    <button class="act" data-do="${g.last ? 'again' : 'next'}">${g.last ? retry.length ? '只练待复习的词' : '再来一轮' : '下一个'}${kbd('回车')}</button>`
+    <button class="act" data-do="${g.last ? 'again' : 'next'}">${g.last ? retry.length ? tr('只练待复习的词') : tr('再来一轮') : tr('下一个')}${kbd(tr('回车'))}</button>`
   layout()
 }
 function gameClick(what: string) {
@@ -563,7 +574,7 @@ function gameClick(what: string) {
   } else if (what === 'hint') {
     g.hinted = true; g.mark(); remember(g)
     focus(g.target); stage.flash(g.target); labels.mark(g.target)
-    ask(`找「${esc(g.target.def.zh)}」，点它<span class="keyed">或按回车</span>`)
+    ask(`${tr('找「{0}」，点它', esc(g.target.def.zh || g.target.def.word))}<span class="keyed">${tr('或按回车')}</span>`)
   } else if (what === 'next' && g.next()) ask()
   else if (what === 'again') startGame(g.retry.length ? g.retry : pool(false))
 }
@@ -578,11 +589,11 @@ function go(id: string) {
 $('#words').onclick = () => {
   const all = words(), total = distinct(all)
   const rooms = [...(pack.rooms ?? [])].sort((a, b) => +(b.id === area) - +(a.id === area))
-  const groups = rooms.map(r => ({ title: `${r.title} · ${r.zh}`, items: all.filter(t => t.item?.room === r.id) }))
-  groups.push({ title: rooms.length ? '其他' : '', items: all.filter(t => !rooms.some(r => r.id === t.item?.room)) })
-  sheet(`<div class="wordhead"><h3>单词本 <small>${esc(pack.zh)} · 看过 ${$('#words b').textContent}</small></h3>
-    <label>${icon('search')}<input type="search" aria-label="搜索单词" placeholder="输入英文或中文找物件"></label>
-    <div class="filters"><button data-filter="all">全部 ${total.length}</button><button data-filter="new">未看 ${total.filter(t => !seen.has(wid(t))).length}</button><button data-filter="review">待复习 ${total.filter(t => review.has(wid(t))).length}</button></div></div>
+  const groups = rooms.map(r => ({ title: [r.title, r.zh].filter(Boolean).join(' · '), items: all.filter(t => t.item?.room === r.id) }))
+  groups.push({ title: rooms.length ? tr('其他') : '', items: all.filter(t => !rooms.some(r => r.id === t.item?.room)) })
+  sheet(`<div class="wordhead"><h3>${tr('单词本')} <small>${esc(pack.zh || pack.title)} · ${tr('看过 {0}', $('#words b').textContent!)}</small></h3>
+    <label>${icon('search')}<input type="search" aria-label="${tr('搜索单词')}" placeholder="${tr('输入英文或中文找物件')}"></label>
+    <div class="filters"><button data-filter="all">${tr('全部')} ${total.length}</button><button data-filter="new">${tr('未看')} ${total.filter(t => !seen.has(wid(t))).length}</button><button data-filter="review">${tr('待复习')} ${total.filter(t => review.has(wid(t))).length}</button></div></div>
     <button class="act" id="practice" hidden></button><div id="results"></div>`, true)
   let filter = 'all'
   const input = $<HTMLInputElement>('.wordhead input')
@@ -598,12 +609,12 @@ $('#words').onclick = () => {
       if (!list.length) return ''
       matches.push(...list)
       return `${group.title ? `<h4>${esc(group.title)}</h4>` : ''}<ul class="words">${list.map(t => `<li><button data-go="${esc(t.id)}" class="${seen.has(wid(t)) ? 'seen' : ''}"><b lang="en">${esc(t.def.word)}</b><span>${esc(t.def.zh)}</span></button></li>`).join('')}</ul>`
-    }).join('') || `<p class="empty">${query ? '没找到这个词，换个写法试试' : filter === 'review' ? '听音找物时，点错或用过提示的词会出现在这里。' : '这个场景的词都看过了。'}</p>`
+    }).join('') || `<p class="empty">${query ? tr('没找到这个词，换个写法试试') : filter === 'review' ? tr('听音找物时，点错或用过提示的词会出现在这里。') : tr('这个场景的词都看过了。')}</p>`
     const practice = $('#practice')
     practice.hidden = filter !== 'review' || !matches.length
     if (!practice.hidden) {
       const queue = shuffle(distinct(matches)).slice(0, 5)
-      practice.textContent = '听音复习 · ' + queue.length + ' 个词'
+      practice.textContent = tr('听音复习 · {0} 个词', queue.length)
       practice.onclick = () => { closeSheet(); startGame(queue) }
     }
     $('.panel').scrollTop = 0
@@ -615,10 +626,10 @@ $('#words').onclick = () => {
 $('#tasks').onclick = () => quest.list()
 /** 换一套配音，或者去配音页管理 */
 async function voices() {
-  const v = await loadDub(); if (!v) { toast('连不上配音服务，请稍后再试'); return }
+  const v = await loadDub(); if (!v) { toast(SERVER ? tr('连不上配音服务，请稍后再试') : tr('还没有放配音，现在用的是系统朗读')); return }
   const row = (id: string, name: string, note: string, face: string) => `<button data-voice="${esc(id)}" aria-pressed="${v.using === id}">${face}<span><b>${esc(name)}</b><small>${esc(note)}</small></span>${v.using === id ? icon('check') : ''}</button>`
-  sheet(`<h3>配音</h3><div class="menu faces">${v.sets.map(s => row(s.id, s.name, s.voice, s.avatar ? `<img src="api/dub/sets/${s.id}/avatar?v=${s.rev}" alt="">` : `<i>${icon('mic')}</i>`)).join('')}${row('system', '系统朗读', '手机或电脑自带的声音', `<i>${icon('speaker')}</i>`)}</div>
-    <a class="act" href="dub.html">${icon('mic')}管理配音</a>`)
+  sheet(`<h3>${tr('配音')}</h3><p class="lead">${tr('点一个就换上，马上念给你听。')}</p><div class="menu faces">${v.builtin.map(s => row(s.id, s.zh, [s.about, s.fit].filter(Boolean).join('。'), `<i>${icon('mic')}</i>`)).join('')}${v.sets.map(s => row(s.id, s.name, s.voice, s.avatar ? `<img src="api/dub/sets/${s.id}/avatar?v=${s.rev}" alt="">` : `<i>${icon('mic')}</i>`)).join('')}${row('system', tr('系统朗读'), tr('手机或电脑自带的声音'), `<i>${icon('speaker')}</i>`)}</div>
+    ${v.builtin.length ? `<p class="lead below">${tr('自带的声音是 AI 合成的。钟点和算式没有录全，会改用系统朗读。')}</p>` : ''}<a class="act plain" href="store.html#voices">${icon('into')}${tr('下载到这台设备')}</a>${SERVER ? `<a class="act" href="dub.html">${icon('mic')}${tr('管理配音')}</a>` : ''}`)
 }
 function closePopover() {
   const pop = $('.popover')
@@ -630,12 +641,12 @@ function syncTools() {
   const tBtn = $('#tool-tags')
   if (tBtn) {
     tBtn.setAttribute('aria-pressed', String(tags))
-    tBtn.dataset.tip = tags ? '隐藏单词标签' : '显示单词标签'
+    tBtn.dataset.tip = tags ? tr('隐藏单词标签') : tr('显示单词标签')
   }
   const hBtn = $('#tool-highlight')
   if (hBtn) {
     hBtn.setAttribute('aria-pressed', String(highlight))
-    hBtn.dataset.tip = highlight ? '关闭边框高亮' : '开启边框高亮'
+    hBtn.dataset.tip = highlight ? tr('关闭边框高亮') : tr('开启边框高亮')
   }
   const eBtn = document.querySelector<HTMLElement>('#tool-edit')
   if (eBtn) {
@@ -649,25 +660,25 @@ $('#more').onclick = () => {
   rail.classList.toggle('open', open)
   $('.tools-extra').setAttribute('aria-hidden', String(!open))
   $('#more').setAttribute('aria-expanded', String(open))
-  $('#more').setAttribute('aria-label', open ? '收起工具' : '展开工具')
-  $('#more').dataset.tip = open ? '收起工具' : '展开工具'
+  $('#more').setAttribute('aria-label', open ? tr('收起工具') : tr('展开工具'))
+  $('#more').dataset.tip = open ? tr('收起工具') : tr('展开工具')
   if (!open) closePopover()
   else syncTools()
 }
 $('#tool-tags').onclick = () => {
   tags = !tags; localStorage.setItem('ts-scene.tags', tags ? 'on' : 'off')
   labels.refresh(); syncTools()
-  toast(tags ? '已显示场景单词标签' : '已隐藏场景单词标签')
+  toast(tags ? tr('已显示场景单词标签') : tr('已隐藏场景单词标签'))
 }
 $('#tool-highlight').onclick = () => {
   highlight = !highlight; localStorage.setItem('ts-scene.highlight', highlight ? 'on' : 'off')
   stage.setHighlight(highlight); syncTools()
-  toast(highlight ? '已开启选中边框高亮' : '已关闭选中边框高亮')
+  toast(highlight ? tr('已开启选中边框高亮') : tr('已关闭选中边框高亮'))
 }
-document.querySelector<HTMLElement>('#tool-voices')?.addEventListener('click', () => { closePopover(); void voices() })
+$('#tool-voices').onclick = () => { closePopover(); void voices() }
 $('#tool-keys').onclick = () => { closePopover(); sheet(helpHtml()) }
 document.querySelector<HTMLElement>('#tool-edit')?.addEventListener('click', () => { closePopover(); if (current) edit(current) })
-document.querySelector<HTMLElement>('#tool-add')?.addEventListener('click', () => { closePopover(); agent?.handoff() })
+$('#tool-add').onclick = () => { closePopover(); if (DEV) agent?.handoff(); else if (!game && !quest.active) add(host) }
 $('#tool-menu').onclick = e => {
   e.stopPropagation()
   const pop = $('.popover')
@@ -677,7 +688,9 @@ $('#tool-menu').onclick = e => {
   pop.innerHTML = `
     ${DEV && agent?.hasLogs() ? `<button role="menuitem" data-pop="logs">${icon('log')}<span><b>Agent 日志</b></span></button>` : ''}
     ${hiddenCount ? `<button role="menuitem" data-pop="gone">${icon('eyeoff')}<span><b>已隐藏物件</b><small>${hiddenCount} 个可恢复</small></span></button>` : ''}
-    <button role="menuitem" data-pop="guide">${icon('bulb')}<span><b>怎么玩</b><small>交互与练习说明</small></span></button>`
+    <button role="menuitem" data-pop="store">${icon('cube')}<span><b>${tr('模型中心')}</b><small>${tr('下载 3D 模型和语音')}</small></span></button>
+    <button role="menuitem" data-pop="lang">${icon('globe')}<span><b>${lang === 'zh' ? '语言 Language' : `${tr('语言')} Language`}</b><small>${nameOf(lang)}</small></span></button>
+    <button role="menuitem" data-pop="guide">${icon('bulb')}<span><b>${tr('怎么玩')}</b><small>${tr('交互与练习说明')}</small></span></button>`
   pop.hidden = false
   $('#tool-menu').setAttribute('aria-expanded', 'true')
 }
@@ -686,9 +699,11 @@ $('.popover').onclick = e => {
   if (!what) return
   closePopover()
   if (what === 'admin') location.href = `admin.html#${sceneId}`
+  else if (what === 'store') location.href = 'store.html'
+  else if (what === 'lang') sheet(`<h3>${tr('语言')}</h3><p class="lead">${tr('学的都是英语，这里选用哪种语言来解释。')}</p><div class="menu">${LANGS.map(id => `<button data-lang="${id}" lang="${id}" aria-pressed="${id === lang}"><span><b>${nameOf(id)}</b></span>${id === lang ? icon('check') : ''}</button>`).join('')}</div>`)
   else if (what === 'logs') agent?.logs()
   else if (what === 'gone') sheet(`<h3>已隐藏物件</h3>${gone() || '<p class="empty">暂无隐藏物件</p>'}`)
-  else if (what === 'guide') sheet(`<h3>怎么玩</h3><p class="lead">单击物件听单词，双击门、冰箱、电灯等物件直接开关。点例句听整句。拖动旋转，双指或滚轮缩放。点房子回到全景。</p><p class="lead">跟学一组词，再听音找物。答错或用过提示的词会放入单词本的「待复习」，独立答对就会移出。</p>`)
+  else if (what === 'guide') sheet(`<h3>${tr('怎么玩')}</h3><p class="lead">${tr('单击物件听单词，双击门、冰箱、电灯等物件直接开关。点例句听整句。拖动旋转，双指或滚轮缩放。点房子回到全景。')}</p><p class="lead">${tr('跟学一组词，再听音找物。答错或用过提示的词会放入单词本的「待复习」，独立答对就会移出。')}</p>`)
 }
 addEventListener('pointerdown', e => {
   const target = e.target as Element
@@ -698,7 +713,7 @@ addEventListener('pointerdown', e => {
 })
 function edit(t: Thing) {
   sheet(`<h3>编辑 · ${esc(t.def.word)}</h3><div class="menu">
-    <button data-option="swap">${icon('cube')}换模型</button>
+    <button data-option="swap">${icon('cube')}换模型</button><button data-option="swap-here">${icon('cube')}用下载的模型换，只改这台设备</button>
     ${pack.old?.includes(t.id) ? '<button data-option="revert">换回上一版</button>' : ''}
     ${t.def.parts.some(p => p.shape === 'model') ? '<button data-option="turn">转 90°</button><button data-option="bigger">大一点</button><button data-option="smaller">小一点</button>' : ''}
     <button data-option="hide">${icon('eyeoff')}隐藏</button><button class="danger" data-option="remove">${icon('trash')}删除</button></div>`)
@@ -712,7 +727,8 @@ $('.sheet').onclick = e => {
   if (d.scene) { closeSheet(); if (d.scene !== sceneId) open(d.scene); return }
   if (d.back) { closeSheet(); agent?.item({ id: d.back }, 'show'); return }
   if (d.go) { closeSheet(); go(d.go); return }
-  if (d.voice) { closeSheet(); useDub(d.voice).then(() => { speak(current?.def.word ?? 'Hello! Nice to meet you.') }, e => toast(e.message)); return }
+  if (d.lang) { closeSheet(); if (d.lang !== lang) setLang(d.lang); return }
+  if (d.voice) { closeSheet(); useDub(d.voice).then(() => { speak(current?.def.word ?? stage.things[0]?.def.word ?? 'Hello! Nice to meet you.') }, e => toast(e.message)); return }
   const what = d.option
   if (!what) return
   closeSheet()
@@ -727,6 +743,7 @@ $('.sheet').onclick = e => {
     if (what === 'edit') edit(t)
     else if (what === 'hide' || what === 'remove') { dismiss(); agent?.item(t, what) }
     else if (what === 'swap') agent?.swap(t)
+    else if (what === 'swap-here') swap(host, t)
     else if (what === 'revert' || what === 'turn' || what === 'bigger' || what === 'smaller') agent?.tune(t, what)
   }
 }
@@ -819,7 +836,7 @@ function clickCard(...names: string[]) {
 }
 /** 自由看时，挨个看这个房间的词；从没看过的开始。关着的柜子里的不算 */
 function browse(step: 1 | -1) {
-  const list = distinct(nearby().filter(t => stage.shown(t) && !t.def.far && !box(t))); if (!list.length) { toast('这里没有可以看的物件，换个房间试试'); return }
+  const list = distinct(nearby().filter(t => stage.shown(t) && !t.def.far && !box(t))); if (!list.length) { toast(tr('这里没有可以看的物件，换个房间试试')); return }
   const at = current ? list.findIndex(t => wid(t) === wid(current!)) : -1, fresh = Math.max(0, list.findIndex(t => !seen.has(wid(t))))
   showWord(list[at < 0 ? step > 0 ? fresh : list.length - 1 : (at + step + list.length) % list.length], true)
 }
@@ -833,14 +850,14 @@ function confirm() {
 }
 function run(c: Command) {
   const busy = !!game || quest.active, free = !busy && !guide, t = free && !current && pointed && stage.things.includes(pointed) ? pointed : null
-  const point = () => { if (free && !current) toast('鼠标指着一个物件再按，或者按回车挨个看') }
+  const point = () => { if (free && !current) toast(tr('鼠标指着一个物件再按，或者按回车挨个看')) }
   if (c === 'hear') { if (!clickCard('word')) t ? speakWord(t.def) : point() }
   else if (c === 'example') { if (!clickCard('example')) game ? gameClick('example') : quest.active ? quest.click('example') : t ? speak(t.def.example.en) : point() }
   else if (c === 'detail') { if (!clickCard('zh', 'detail') && free) current ? dismiss() : t ? inspect(t) : point() }
   else if (c === 'act') { if (!clickCard('action')) { if (!t) point(); else if (t.def.action) { learn(t); act(t, false); labels.refresh() } else inspect(t) } }
   else if (c === 'hint') clickCard('hint', 'focus')
   // 换下一题后鼠标要再动一下才算指着，免得连按回车把停在鼠标底下的东西当成答案
-  else if (c === 'next') { if (clickCard('advance', 'next', 'again', 'list')) pointed = null; else if (!busy) browse(1); else if (!confirm()) toast('鼠标指着它按回车，或者按 H 看提示') }
+  else if (c === 'next') { if (clickCard('advance', 'next', 'again', 'list')) pointed = null; else if (!busy) browse(1); else if (!confirm()) toast(tr('鼠标指着它按回车，或者按 H 看提示')) }
   else if (c === 'prev') { if (!clickCard('prev') && free) browse(-1) }
   else if (c === 'view') $('#walk').click()
   else if (c === 'help') sheet(helpHtml())
@@ -877,6 +894,9 @@ addEventListener('keydown', e => {
 void loadDub()
 viewButton()
 await open(sceneId)
+// 别的设备上换过的模型、加的单词
+if (!shot) void syncEdits().then(yes => { if (yes) void update([sceneId]) })
+offline()
 // 截图用：?shot=ui&scene=cafe&focus=cake；shot=clean 不显示界面
 if (shot === 'clean') document.body.classList.add('clean')
 const f = stage.things.find((t) => t.id === params.get('focus')); if (f) { if (shot === 'clean') stage.portrait(f); else { focus(f); stage.select(f); card(f) } }
@@ -884,6 +904,6 @@ if (DEV) {
   Object.assign(window, { __stage: stage })
   // 一次只处理一批变化，后来的合并到下一批
   let queue: string[] = [], busy = false
-  import.meta.hot?.on('ts-scene:content', async ({ scenes: ids }: { scenes: string[] }) => { queue.push(...ids); if (busy) return; busy = true; try { while (queue.length) { const q = [...new Set(queue)]; queue = []; await update(q); agent?.contentChanged() } } catch (e) { console.error(e) } finally { busy = false } })
-  if (!shot) import('./agent').then((m) => m.initAgent({ scene: () => sceneId, scenes: () => scenes, open, show: go, layout: () => { stage.resize(); if (!current && !quest.active && !game) overview() }, home: () => { if (!current && !game && !quest.active) overview() }, near: (id) => { const r = stage.things.find((t) => t.id === id)?.item?.room; return [...new Map(words().filter((t) => !t.def.far && (!r || t.item?.room === r)).map((t) => [t.id, t.def])).entries()] }, label: (id) => pack.objects[id]?.word ?? id })).then((a) => { agent = a })
+  import.meta.hot?.on('ts-scene:content', async ({ scenes: ids }: { scenes: string[] }) => { queue.push(...ids); if (busy) return; busy = true; try { while (queue.length) { const q = [...new Set(queue)]; queue = []; await update(q); agent?.contentChanged(); fillLang() } } catch (e) { console.error(e) } finally { busy = false } })
+  if (!shot) import('./agent').then((m) => m.initAgent({ scene: () => sceneId, scenes: () => scenes, open, show: go, layout: () => { stage.resize(); if (!current && !quest.active && !game) overview() }, home: () => { if (!current && !game && !quest.active) overview() }, near: (id) => { const r = stage.things.find((t) => t.id === id)?.item?.room; return [...new Map(words().filter((t) => !t.def.far && (!r || t.item?.room === r)).map((t) => [t.id, t.def])).entries()] }, label: (id) => pack.objects[id]?.word ?? id })).then((a) => { agent = a; fillLang() })
 }

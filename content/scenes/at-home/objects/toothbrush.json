@@ -28,5 +28,15 @@
   "credit": "Isa Lousberg, Tiny Treats Bubbly Bathroom, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "歯ブラシ",
+      "example": "新しい歯ブラシが必要です。"
+    },
+    "ko": {
+      "word": "칫솔",
+      "example": "새 칫솔이 필요해요."
+    }
   }
 }

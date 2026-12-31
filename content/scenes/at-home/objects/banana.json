@@ -37,5 +37,15 @@
   "credit": "Kenney, Kenney Food Kit, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "バナナ",
+      "example": "サルはバナナが好きです。"
+    },
+    "ko": {
+      "word": "바나나",
+      "example": "원숭이는 바나나를 좋아해요."
+    }
   }
 }

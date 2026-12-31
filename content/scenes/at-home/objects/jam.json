@@ -35,5 +35,15 @@
   "credit": "Kay Lousberg, KayKit Restaurant Bits, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "ジャム",
+      "example": "いちごジャムが好きです。"
+    },
+    "ko": {
+      "word": "잼",
+      "example": "저는 딸기잼을 좋아해요."
+    }
   }
 }

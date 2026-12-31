@@ -53,5 +53,15 @@
   "credit": "Kay Lousberg, KayKit Restaurant Bits, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "じゃがいも",
+      "example": "じゃがいもを洗ってください。"
+    },
+    "ko": {
+      "word": "감자",
+      "example": "감자를 씻으세요."
+    }
   }
 }

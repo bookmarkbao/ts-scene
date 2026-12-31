@@ -24,5 +24,15 @@
   "credit": "Isa Lousberg, Tiny Treats Bubbly Bathroom, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "スリッパ",
+      "example": "スリッパをはいてください。"
+    },
+    "ko": {
+      "word": "슬리퍼",
+      "example": "슬리퍼를 신으세요."
+    }
   }
 }

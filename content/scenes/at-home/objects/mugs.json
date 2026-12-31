@@ -40,5 +40,15 @@
   "credit": "Isa Lousberg, Tiny Treats Charming Kitchen, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "マグカップ（複数）",
+      "example": "マグカップは棚の上にあります。"
+    },
+    "ko": {
+      "word": "머그잔들",
+      "example": "머그잔들은 선반 위에 있어요."
+    }
   }
 }

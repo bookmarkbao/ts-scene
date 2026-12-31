@@ -28,5 +28,15 @@
   "credit": "Kay Lousberg, KayKit Restaurant Bits, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "片手鍋",
+      "example": "片手鍋でスープを温めてください。"
+    },
+    "ko": {
+      "word": "작은 냄비",
+      "example": "작은 냄비에 수프를 데우세요."
+    }
   }
 }

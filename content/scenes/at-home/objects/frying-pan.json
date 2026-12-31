@@ -28,5 +28,15 @@
   "credit": "Kay Lousberg, KayKit Restaurant Bits, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "フライパン",
+      "example": "フライパンで卵を焼いてください。"
+    },
+    "ko": {
+      "word": "프라이팬",
+      "example": "프라이팬에 달걀을 부치세요."
+    }
   }
 }

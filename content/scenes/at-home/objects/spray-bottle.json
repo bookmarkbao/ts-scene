@@ -73,5 +73,15 @@
   ],
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "霧吹き",
+      "example": "霧吹きは空です。"
+    },
+    "ko": {
+      "word": "분무기",
+      "example": "분무기가 비었어요."
+    }
   }
 }

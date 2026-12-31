@@ -18,6 +18,12 @@
 - 任务在 `content/scenes/<id>/missions.json`（可以没有），玩法在 `src/missions.ts`。小课堂在 `src/lessons.ts`，点开才加载；物件写 `"lesson": "time"` 就能从它进入，可用的见 `scripts/lib.mjs` 的 `LESSONS`。
 - **所有物件先找现成的 3D 模型，不得已才自己做。** 本地模型库在 `.models/`（不进版本库），`npm run models` 下载和重建，`npm run models -- search <英文>` 搜索；来源清单和近义词在 `scripts/models.mjs`，加新的模型包就在 `SOURCES` 里加一条。场景里用到的模型会复制到场景的 `models/`。
 - 换模型：`replaceObject`、`importModel`、`revertObject` 都在 `scripts/lib.mjs`，旧版本留在 `.agent/history/<场景>/<物件>/`。`scripts/glb.mjs` 读 `.glb` 的尺寸，`src/models.ts` 负责显示，用到才加载。
+- 模型中心：页面是 `store.html` 和 `src/store/`，后台是 `server/models.mjs`。模型包由 `scripts/packs.mjs` 从 `.models/` 打，语音包由 `server/dub.mjs` 的 `device` 打，都是 `server/bin.mjs` 的 `.pack` 格式。下载的存在浏览器的 IndexedDB（`src/store/device.ts`）。
+- 在设备上换模型、加单词只记「哪件换成哪个模型」（`src/store/edits.ts`），打开场景时再算大小和位置，不改场景文件；和后台按每条后改的算数合并（`src/store/sync.ts`）。
+- 多语言：译文写在物件、房间、场景、情景任务各自的 `lang` 里，界面的字在 `content/lang/<语言>.json`（以中文原文当名字）。缺哪些、怎么存只有 `scripts/lang.mjs` 一份，MCP 工具是 `scene_lang_read`、`scene_lang_save`。内容缺译文就留空、由 Agent 补（`wantLang`），不拿中文顶替。
+- 学习页和模型中心里给用户看的字都写成 `tr('中文')`，先放在表里、以后再显示的写 `tk('中文')`，参数用 `{0}`；加了或改了就要用 `scene_lang_save` 补上每种语言，`scripts/lang.test.mjs` 会查。只在开发时出现的、场景后台和配音页的不用。页面从 `src/boot.ts` 进，先定语言再载入。
+- 摆放、换模型的计算在 `scripts/place.mjs`，命令行和页面共用，不能读写文件；给页面用的类型写在同名 `.d.mts`。
+- `public/sw.js` 让页面断网也能打开：有网时先问服务器，带版本的直接用存着的。新加的接口放在 `/api/` 下，它就不会去存。
 - 做细节的形状（`loft`、`extrude`、可变粗细的 `tube`、弯曲贴图）在 `src/shapes.ts`；`lib.mjs` 的 `bounds` 和 `checkObject` 要跟它一致。
 - `src/stage.ts` 是舞台，有俯视和第一人称走动两种看法（相机、触控、点选、按需渲染），`src/build.ts` 把数据变成模型，`src/main.ts` 是界面。
 
@@ -36,5 +42,6 @@
 - 画面通到屏幕边缘：新写的贴顶、贴底、贴边的东西用 `--st`、`--sb`、`--sl`、`--sr` 让位，靠右上角的再让出 `--cr`（有的客户端在那里浮着按钮），不要直接写 `env(safe-area-inset-*)`。新加的页面也要引入 `src/platform.ts`。
 - 快捷键在 `src/keys.ts`，`src/main.ts` 的 `run` 按 `data-do` 去点词卡上的按钮，所以新加的按钮沿用这些名字就自动有快捷键。同一个键在各个模式里意思要一样，W A S D 和方向键留给走动。
 - 发音都走 `src/speak.ts`：先用选中的配音，再用物件的 `audio`，最后才用系统朗读。
+- 自带的配音在 `content/voices/<编号>/`（一句一个 mp3，`voice.json` 是音色说明，`order` 最小的是默认），打包和开发都由 `scripts/pack.mjs` 发，页面直接取，后台只记谁选了哪套。用 `npm run voice` 从配音包换上。只放能公开的音色，不放原声。
 - 配音：页面是 `dub.html` 和 `src/dub/`，后台是 `server/dub.mjs`（文件夹、队列、导入导出）和 `server/speech.mjs`（Qwen3-TTS，地址是 `.env` 的 `TTS_URL`）。开发时由 `scripts/dub-dev.mjs` 挂在 vite 上，打包后是 `server/index.mjs`。
-- 页面里新加了会朗读的话，`scripts/lines.mjs` 也要加上，配音页才列得出来；小课堂的英语写在 `src/lesson-text.ts`。`server/text.mjs` 决定一句话对应哪个声音文件，改了它，以前配好的就都对不上了。
+- 页面里新加了会朗读的话，`scripts/lines.mjs` 也要加上，配音页才列得出来；小课堂的英语写在 `src/lesson-text.ts`。`server/text.mjs` 决定一句话对应哪个声音文件（页面用的是 `src/key.ts`，两边要一样），改了它，以前配好的就都对不上了。

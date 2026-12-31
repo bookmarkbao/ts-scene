@@ -24,5 +24,15 @@
       "size": [0.24, 0.1857, 0.24]
     }
   ],
-  "credit": "Isa Lousberg, Tiny Treats Bubbly Bathroom, CC0"
+  "credit": "Isa Lousberg, Tiny Treats Bubbly Bathroom, CC0",
+  "lang": {
+    "ja": {
+      "word": "植物",
+      "example": "この植物は水が必要です。"
+    },
+    "ko": {
+      "word": "식물",
+      "example": "이 식물은 물이 필요해요."
+    }
+  }
 }

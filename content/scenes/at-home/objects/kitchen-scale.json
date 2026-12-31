@@ -75,5 +75,15 @@
       "You turn on the kitchen scale.",
       "You turn off the kitchen scale."
     ]
+  },
+  "lang": {
+    "ja": {
+      "word": "キッチンスケール",
+      "example": "キッチンスケールで小麦粉をはかって。"
+    },
+    "ko": {
+      "word": "주방 저울",
+      "example": "주방 저울로 밀가루를 재세요."
+    }
   }
 }

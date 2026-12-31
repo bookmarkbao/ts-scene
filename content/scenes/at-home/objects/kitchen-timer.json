@@ -78,5 +78,15 @@
       "You turn on the kitchen timer.",
       "You turn off the kitchen timer."
     ]
+  },
+  "lang": {
+    "ja": {
+      "word": "キッチンタイマー",
+      "example": "キッチンタイマーを10分にセットして。"
+    },
+    "ko": {
+      "word": "주방 타이머",
+      "example": "주방 타이머를 10분으로 맞추세요."
+    }
   }
 }

@@ -216,5 +216,15 @@
       "You turn on the shower.",
       "You turn off the shower."
     ]
+  },
+  "lang": {
+    "ja": {
+      "word": "シャワー",
+      "example": "毎晩シャワーを浴びます。"
+    },
+    "ko": {
+      "word": "샤워기",
+      "example": "저는 매일 밤 샤워를 해요."
+    }
   }
 }

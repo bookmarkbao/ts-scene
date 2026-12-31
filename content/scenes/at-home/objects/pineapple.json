@@ -27,5 +27,15 @@
   "credit": "Kenney, Kenney Food Kit, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "パイナップル",
+      "example": "このパイナップルは熟しています。"
+    },
+    "ko": {
+      "word": "파인애플",
+      "example": "이 파인애플은 잘 익었어요."
+    }
   }
 }

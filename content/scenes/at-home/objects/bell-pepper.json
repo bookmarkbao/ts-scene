@@ -27,5 +27,15 @@
   "credit": "Kenney, Kenney Food Kit, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "パプリカ",
+      "example": "このパプリカは赤いです。"
+    },
+    "ko": {
+      "word": "파프리카",
+      "example": "이 파프리카는 빨간색이에요."
+    }
   }
 }

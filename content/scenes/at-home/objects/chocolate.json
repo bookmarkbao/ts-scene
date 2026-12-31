@@ -28,5 +28,15 @@
   "credit": "Kenney, Kenney Food Kit, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "チョコレート",
+      "example": "このチョコレートはビターです。"
+    },
+    "ko": {
+      "word": "초콜릿",
+      "example": "이 초콜릿은 다크 초콜릿이에요."
+    }
   }
 }

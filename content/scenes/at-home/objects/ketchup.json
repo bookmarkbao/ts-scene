@@ -27,5 +27,15 @@
   "credit": "Kay Lousberg, KayKit Restaurant Bits, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "ケチャップ",
+      "example": "フライドポテトにケチャップをかけますか？"
+    },
+    "ko": {
+      "word": "케첩",
+      "example": "감자튀김에 케첩을 뿌릴까요?"
+    }
   }
 }

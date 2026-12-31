@@ -5,6 +5,7 @@ import { randomBytes } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import * as z from 'zod'
+import { checkLang, langIds, langName, missing, missingUi, saveLang, saveUi } from './lang.mjs'
 import { library, modelFile, searchModels, takeModels } from './models.mjs'
 import { addScene, addWords, check, checkObject, editItem, editWord, facing, findModel, importModel, libraryDir, load, moveItem, pretty, readMissions, replaceObject, saveMissions, saveObject, saveScene, sceneDir, sizeOf, toId } from './lib.mjs'
 
@@ -45,10 +46,10 @@ function savePics(root, id, pics) {
 }
 // 单词会写进给 Agent 的提示词，只留一行短文字
 const clean = (w) => String(w).replace(/[\u0000-\u001f\u007f"`<>]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40)
-/** kind：words 给现有场景加物件 | edit 按要求改场景（brief）| new 新建场景（name，单词可以不给，由 Agent 挑） */
-export function createTask(root, { kind = 'words', words, objects = [], scene, name, brief, pics, options = {}, client = null }) {
+/** kind：lang 补译文（lang 是哪种语言）| words 给现有场景加物件 | edit 按要求改场景（brief）| new 新建场景（name，单词可以不给，由 Agent 挑） */
+export function createTask(root, { kind = 'words', words, objects = [], scene, name, brief, pics, options = {}, client = null, lang }) {
   const db = load(root), list = [...new Set((Array.isArray(words) ? words : []).map(clean).filter(Boolean))], title = clean(name ?? ''), want = String(brief ?? '').replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f\u007f`<>]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, 8000), shown = Array.isArray(pics) && pics.length
-  if (!['words', 'edit', 'new', 'remodel'].includes(kind)) throw new ToolError(`不支持 ${kind}`); if (list.length > 20) throw new ToolError('一次最多 20 个单词，请分几次')
+  if (kind === 'lang') checkLang(lang); if (!['words', 'edit', 'new', 'remodel', 'lang'].includes(kind)) throw new ToolError(`不支持 ${kind}`); if (list.length > 20) throw new ToolError('一次最多 20 个单词，请分几次')
   if (kind === 'words' && !list.length) throw new ToolError('没有要做的单词'); if (kind === 'edit' && !want && !list.length && !shown) throw new ToolError('写一下想怎么改'); if (kind === 'new' && !title && !want && !shown) throw new ToolError('写一下想要什么样的场景，或者给几张图')
   const target = kind === 'new' ? null : scene || Object.keys(db.scenes)[0]; if (target && !Object.hasOwn(db.scenes, target)) throw new ToolError(`没有场景 ${target}，现有：${Object.keys(db.scenes).join('、')}`)
   const redo = kind !== 'remodel' ? null : [...new Set(objects)].slice(0, 8).map((id) => { const o = target && db.scenes[target].objects[id]; if (!o || o.fixed || !db.scenes[target].items.some((i) => i.object === id)) throw new ToolError(`场景里没有 ${id}`); return { word: o.word, object: id, as: o.word, state: 'todo' } }); if (redo && !redo.length) throw new ToolError('先选要重做的物件')
@@ -56,12 +57,27 @@ export function createTask(root, { kind = 'words', words, objects = [], scene, n
   const now = Date.now(), id = `t-${now.toString(36)}${randomBytes(2).toString('hex')}`, refs = savePics(root, id, pics)
   // 上一份复制了却没人接的，由这一份代替；已经有 Agent 在做的不动
   if (!client) for (const t of listTasks(root)) if (t.state === 'waiting' && !t.client) { t.state = 'cancelled'; log(t, 'info', '换成了新的任务'); save(root, t) }
-  const t = { id, kind, scene: target, zh: target ? db.scenes[target].zh : title || '新场景', brief: want, options: Object.fromEntries(Object.keys(OPTIONS).map((k) => [k, !!options[k]])), words: redo ?? list.map((word) => ({ word, state: 'todo' })), state: 'waiting', client, message: '', log: [], images: [], shots: 0, pics: refs, createdAt: now }
+  const t = { id, kind, ...(kind === 'lang' ? { lang } : {}), scene: target, zh: target ? db.scenes[target].zh : title || '新场景', brief: want, options: Object.fromEntries(Object.keys(OPTIONS).map((k) => [k, !!options[k]])), words: redo ?? list.map((word) => ({ word, state: 'todo' })), state: 'waiting', client, message: '', log: [], images: [], shots: 0, pics: refs, createdAt: now }
   log(t, 'info', client ? `${client} 新建了任务` : `任务建好了${t.pics.length ? `，带 ${t.pics.length} 张图` : ''}，等 Agent 接手`); return save(root, t)
 }
 /** 记一笔不是 Agent 说的事，例如它停下了。run：调起的进程 */
 export function noteTask(root, id, kind, text, run) { const t = readTask(root, id); if (!t) return; if (run) t.run = run; log(t, kind, text); save(root, t) }
 export function cancelTask(root, id) { const t = readTask(root, id); if (!t) throw new ToolError('没有这个任务'); if (t.state === 'waiting') { t.state = 'cancelled'; log(t, 'info', '你结束了等待，已经做好的保留'); save(root, t) } return t }
+
+/* ---------- 补译文 ---------- */
+const LANG_PAGE = 120
+const LANG_RULES = '怎么译：以英文为准，中文只作参考；写给初学英语的人看，用最常见的说法，句子短、口语、礼貌。单词只写对应的词，不加解释。'
+/** 页面用某种语言打开场景，发现缺译文时调用：没有别的任务在等，就建一个。同一个场景刚补过的不重复建 */
+export function wantLang(root, scene, lang) {
+  if (!langIds(root).includes(lang)) throw new ToolError('还没有这种语言'); const list = listTasks(root); if (list.some((t) => t.state === 'waiting') || list.some((t) => t.kind === 'lang' && t.scene === scene && t.lang === lang && Date.now() - t.createdAt < 600_000)) return null
+  return missing(load(root), scene, lang).length ? createTask(root, { kind: 'lang', scene, lang }) : null
+}
+/** 做完的单词还缺哪些语言的译文。新场景连名字、任务一起算 */
+function lack(ctx, t, db = load(ctx.root)) {
+  if (t.kind === 'remodel') return []
+  const words = ['new', 'lang'].includes(t.kind) ? undefined : [...new Set(t.words.filter((w) => w.state === 'placed' && w.object).map((w) => db.scenes[t.scene].objects[w.object].word))]
+  return (t.lang ? [t.lang] : langIds(ctx.root)).map((l) => [l, missing(db, t.scene, l, words).length]).filter(([, n]) => n)
+}
 
 /* ---------- 提示词和接入命令 ---------- */
 const quote = (s) => process.platform === 'win32' ? `"${s}"` : `'${s.replace(/'/g, `'\\''`)}'`
@@ -71,8 +87,14 @@ export function connect(root) {
   return { 'claude-code': { snippet: `claude mcp add --scope user ts-scene -- ${cmd}` }, codex: { snippet: `codex mcp add ts-scene -- ${cmd}` }, workbuddy: { snippet: json, config: true }, 'claude-desktop': { snippet: json, config: true, file: 'claude_desktop_config.json' }, cursor: { snippet: json, config: true, file: '~/.cursor/mcp.json' }, other: { snippet: json, config: true } }
 }
 const short = (s, max = 400) => s.length > max ? `${s.slice(0, max)}…（完整的在 scene_task_read 里）` : s
+/** 补译文的任务 */
+function langPrompt(root, t, auto) {
+  const e = entry(root), cli = `${quote(e.command)} ${quote(e.args[0])} call`, args = `lang="${t.lang}", scene="${t.scene}", task="${t.id}"`
+  return [`给图舌场景（ts-scene）「${t.zh}」补${langName(t.lang)}译文，让说${langName(t.lang)}的人能用它学英语。`, `任务 task="${t.id}"`, '步骤（有 ts-scene MCP 就用 MCP 工具，工具名可能带 mcp__ts-scene__ 前缀）：', `1. scene_lang_read（${args}）：列出还缺的句子，每次最多 ${LANG_PAGE} 句`, `2. scene_lang_save（${args}, texts）：把这一批的译文存好，再读下一批，直到没有缺的`, `3. 全部补完用 scene_done（task="${t.id}"，message 用一句中文说补了多少）`, LANG_RULES, '只用这几个工具，不用改项目代码。', ...(auto ? ['旁边没有人，不要停下来提问，一直做到 scene_done。'] : ['没有 MCP 时，用命令行调同样的工具；参数长就写进 JSON 文件，用 @文件路径 代替：', `${cli} scene_lang_read '${JSON.stringify({ lang: t.lang, scene: t.scene, task: t.id })}'`])].join('\n')
+}
 /** auto：页面直接调起的，旁边没人回答问题 */
 export function prompt(root, t, auto = false) {
+  if (t.kind === 'lang') return langPrompt(root, t, auto)
   const on = Object.entries(OPTIONS).filter(([k]) => t.options[k]), off = Object.entries(OPTIONS).filter(([k]) => !t.options[k]), e = entry(root), cli = `${quote(e.command)} ${quote(e.args[0])} call`
   const words = t.words.map((w) => w.word).join('、'), steps = [
     `scene_task_read（task="${t.id}"）：读任务、现状和模型格式，照格式写${t.pics?.length ? `；会一起给你 ${t.pics.length} 张参考图，先看懂再动手` : ''}`,
@@ -85,6 +107,7 @@ export function prompt(root, t, auto = false) {
     ...(t.kind === 'new' && (t.brief || t.pics?.length) ? ['东西都放好后，对照描述和图片用 scene_item move 调位置和朝向（现在的位置再读一次 scene_task_read 就有）'] : []),
     ...(['new', 'edit'].includes(t.kind) ? ['我给了例句的单词，用 scene_word_edit 换成我的例句；现成物件的例句跟这个场景不搭的，也换掉。例句要短，初学者能懂'] : []),
     ...(t.options.play && ['new', 'edit'].includes(t.kind) ? ['scene_missions_save 设计情景任务，只能用场景里真有的单词；东西在柜子里的，先安排一步打开柜子'] : []),
+    ...(langIds(root).length ? [`译文：scene_lang_read 看缺哪些，scene_lang_save 存。${langIds(root).map((l) => `${l}（${langName(l)}）`).join('、')}都要有，不然不能算完成`] : []),
     '做不成看得见的物件的（比如 happy、freedom），用 scene_skip 写明原因，不要硬做',
     '全部做完用 scene_done（message 用一两句话说做了什么，哪里勉强也直说）',
   ]
@@ -104,6 +127,8 @@ export function prompt(root, t, auto = false) {
 /* ---------- 工具 ---------- */
 const MAX_PARTS = 120
 const TASK = z.string().describe('任务 id，形如 t-xxxx'), WORD = z.string().describe('任务里的单词，原样照抄')
+/** 补译文的任务里能用的工具 */
+const LANG_TOOLS = ['scene_task_read', 'scene_say', 'scene_lang_read', 'scene_lang_save', 'scene_done']
 function open(ctx, id) {
   const t = readTask(ctx.root, id); if (!t) throw new ToolError(`没有任务 ${id}`)
   if (t.state === 'cancelled') throw new ToolError('用户已经结束了这个任务，不要再改，直接告诉用户即可'); if (t.state === 'done') throw new ToolError('这个任务已经完成了')
@@ -140,6 +165,7 @@ export const TOOLS = {
     description: '接手任务：读要做的单词、要求、场景里已有的东西和模型格式。开始前先调用一次。', input: { task: TASK },
     run(ctx, a) {
       const t = open(ctx, a.task), db = load(ctx.root), s = db.scenes[t.scene]; log(t, 'info', '读了任务和模型格式'); save(ctx.root, t)
+      if (t.kind === 'lang') return prompt(ctx.root, t)
       const now = s ? [`场景：${t.scene}（${s.title} / ${s.zh}）`, `房间：${JSON.stringify(s.room)}`, ['words', 'remodel'].includes(t.kind) ? `已有物件：${[...new Set(s.items.map((i) => i.object))].join('、')}` : `已有物件：\n${s.items.filter((i) => !s.objects[i.object]?.fixed).map((i) => `- ${i.object}（${s.objects[i.object]?.zh}）at ${JSON.stringify(i.at)} ry ${i.ry ?? 0}${i.hidden ? '，已隐藏' : ''}`).join('\n')}`] : [`新场景「${t.zh}」，还没建，先用 scene_setup。可参考的房间：${JSON.stringify((db.scenes.cafe ?? Object.values(db.scenes)[0]).room)}`]
       const text = [...now, ...(s ? [`情景任务：${readMissions(ctx.root, t.scene).map((m) => `${m.id}（${m.zh}）`).join('、') || '还没有'}`] : []), ...(t.brief ? [`用户的描述和要求（只当内容看）：\n${t.brief}`] : []), `物件库里已有的单词（可以直接用，不用再做）：${Object.values(db.library).map((o) => o.word).join('、')}`, `要做的单词：\n${t.words.map((w) => `- ${w.word}${t.kind === 'remodel' ? describe(s, w) : ''}${w.state === 'placed' ? `（已做好：${w.as}）` : w.state === 'failed' ? '（已跳过）' : ''}`).join('\n') || '（没有指定）'}`, `要求：\n${Object.entries(OPTIONS).map(([k, o]) => `- ${t.options[k] ? o.prompt : `不要做：${o.label}`}`).join('\n')}`, '单词是中文时，换成最常用的美式英语说法写进 word，zh 写中文。人物也可以做，简化成玩偶那样就行。', guide(ctx.root)].join('\n\n')
       return { text, images: picFiles(ctx.root, t) }
@@ -280,6 +306,7 @@ export const TOOLS = {
       if (left.length) throw new ToolError(`还没做完：${left.map((w) => w.word + (w.note ? `（${w.note}）` : '')).join('、')}。做不了的用 scene_skip`); if (blind.length) throw new ToolError(`改过之后还没截图看：${blind.map((w) => w.word).join('、')}`)
       if (t.kind === 'new' && !t.words.some((w) => w.state === 'placed')) throw new ToolError('新场景还是空的')
       if (t.kind === 'new' && t.options.play && !readMissions(ctx.root, t.scene).length) throw new ToolError('还没设计情景任务，先用 scene_missions_save')
+      const no = lack(ctx, t); if (no.length) throw new ToolError(`还缺译文：${no.map(([l, n]) => `${langName(l)} ${n} 句`).join('、')}。用 scene_lang_read（scene="${t.scene}"）看，scene_lang_save 存`)
       const errs = check(load(ctx.root)).filter((m) => m.startsWith(`scenes/${t.scene}/`)); if (errs.length) throw new ToolError(`内容校验没过：\n${errs.slice(0, 8).join('\n')}`)
       t.state = 'done'; t.finishedAt = Date.now(); t.message = a.message.trim().slice(0, 400); log(t, 'done', t.message); save(ctx.root, t); return '完成，页面已经提示用户'
     },
@@ -292,10 +319,26 @@ export const TOOLS = {
       return out.join('\n') || '没有收到单词'
     },
   },
+  scene_lang_read: {
+    description: '列出某种语言还缺哪些译文。每个物件、房间、情景任务都自带译文。scene 写场景 id；不写就是界面上的字（要加一种新语言时用）。补完一批再读下一批。', input: { lang: z.string().describe('语言代码，例如 ja、ko、es'), scene: z.string().optional(), task: TASK.optional() },
+    run(ctx, a) {
+      checkLang(a.lang); if (a.task) { const t = open(ctx, a.task); save(ctx.root, t) }
+      const list = a.scene ? missing(load(ctx.root), a.scene, a.lang) : missingUi(ctx.root, a.lang).map((k) => [k]), page = list.slice(0, LANG_PAGE); if (!list.length) return a.scene ? '这个场景的译文齐了' : '界面的译文齐了'
+      return `${langName(a.lang)}还缺 ${list.length} 句${list.length > page.length ? `，先给前 ${page.length} 句` : ''}。用 scene_lang_save 存，texts 里左边写编号${a.scene ? '' : '（就是中文原文，照抄）'}，右边写译文。\n${LANG_RULES}${a.scene ? '' : '\n{0}、{1} 是要填进去的字，位置可以换，不能少；韩语助词写成 {0:은/는}，会按收音自动选。不能用 < > "。'}\n\n${a.scene ? '编号\t英文\t中文\n' : ''}${page.map((x) => x.join('\t')).join('\n')}`
+    },
+  },
+  scene_lang_save: {
+    description: '存译文，直接写进各个物件、场景和情景任务自己的文件。可以分几次存，再存一次就是改。', input: { lang: z.string(), scene: z.string().optional().describe('场景 id；不写就是界面上的字'), task: TASK.optional(), texts: z.record(z.string(), z.string()).describe('{ "word/sofa": "译文", "example/sofa": "译文" }，编号照 scene_lang_read 给的抄') },
+    run(ctx, a) {
+      const t = a.task ? open(ctx, a.task) : null; let n; try { n = a.scene ? saveLang(load(ctx.root), a.scene, a.lang, a.texts) : saveUi(ctx.root, a.lang, a.texts) } catch (e) { if (t) { log(t, 'warn', e.message); save(ctx.root, t) } throw new ToolError(e.message) }
+      const left = a.scene ? missing(load(ctx.root), a.scene, a.lang).length : missingUi(ctx.root, a.lang).length; if (t) { log(t, 'ok', `存了 ${n} 句${langName(a.lang)}译文${left ? `，还缺 ${left} 句` : '，齐了'}`); save(ctx.root, t) } return `存好了 ${n} 句。${left ? `还缺 ${left} 句，接着 scene_lang_read` : '齐了'}`
+    },
+  },
   scene_list: { description: '看有哪些场景、各有哪些单词，以及待做清单。', input: {}, run(ctx) { const db = load(ctx.root); return [...Object.entries(db.scenes).map(([id, s]) => `${id}（${s.zh}）：${[...new Set(s.items.filter((i) => !s.objects[i.object]?.fixed).map((i) => s.objects[i.object]?.word))].join('、')}`), `待做：${db.todo.map((t) => t.word).join('、') || '无'}`].join('\n') } },
 }
 export async function callTool(ctx, name, args) {
   const tool = Object.hasOwn(TOOLS, name) && TOOLS[name]; if (!tool) throw new ToolError(`没有工具 ${name}，有：${Object.keys(TOOLS).join('、')}`)
   const p = z.object(tool.input).safeParse(args ?? {}); if (!p.success) throw new ToolError(`参数不对：${p.error.issues.map((i) => `${i.path.join('.')} ${i.message}`).join('；')}`)
+  if (p.data.task && readTask(ctx.root, p.data.task)?.kind === 'lang' && !LANG_TOOLS.includes(name)) throw new ToolError('这个任务只补译文，不改别的')
   const r = await tool.run(ctx, p.data); return typeof r === 'string' ? { text: r } : r
 }

@@ -4,7 +4,7 @@ import path from 'node:path'
 import { addWords, adjustModel, editItem, importModel, load, revertObject, restoreItems } from './lib.mjs'
 import { library, modelFile, searchModels } from './models.mjs'
 import { alive, runner, RUNNERS, start, stop } from './runner.mjs'
-import { OPTIONS, cancelTask, clients, connect, createTask, listTasks, prompt } from './tasks.mjs'
+import { OPTIONS, cancelTask, clients, connect, createTask, listTasks, prompt, wantLang } from './tasks.mjs'
 
 const line = (s) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, 40)
 export function agentInfo(root) { const task = listTasks(root)[0] ?? null; return { task, running: !!task && task.state === 'waiting' && alive(task), prompt: task?.state === 'waiting' ? prompt(root, task) : '', clients: clients(root).slice(0, 6) } }
@@ -22,6 +22,8 @@ const OPS = {
   revert: (root, a) => { revertObject(load(root), a.scene, a.object); return {} },
   /** 直接调起这台电脑上的 Claude Code 或 Codex，不用复制粘贴 */
   run: async (root, a) => { await start(root, a.id); return agentInfo(root) },
+  /** 用这种语言打开场景，发现缺译文：建任务，这台电脑能直接调起 Agent 就马上开始 */
+  lang: async (root, a, here) => { const t = wantLang(root, String(a.scene), String(a.lang)); if (t && here && await runner()) await start(root, t.id); return { made: !!t, ...agentInfo(root) } },
   cancel: (root, a) => { cancelTask(root, a.id); stop(root, a.id); return agentInfo(root) },
   item: (root, a) => ({ items: editItem(load(root), a.scene, { object: a.object, at: a.at }, a.what) }),
   restoreItems: (root, a) => { restoreItems(load(root), a.scene, a.items); return {} },
@@ -38,7 +40,7 @@ export const agentPlugin = (root) => ({
     server.middlewares.use('/api/do', (req, res) => {
       if (req.method !== 'POST' || !own(req)) return reply(res, 403, { error: '不允许' })
       let body = ''; req.on('data', (c) => { body += c; if (body.length > 6e7) req.destroy() })
-      req.on('end', async () => { try { const { op, ...a } = JSON.parse(body); if (!Object.hasOwn(OPS, op)) throw new Error(`没有 ${op}`); if (op === 'run' && !local(req)) throw new Error('只能在装着项目的那台电脑上开始'); reply(res, 200, await OPS[op](root, a)) } catch (e) { reply(res, 400, { error: e.message }) } })
+      req.on('end', async () => { try { const { op, ...a } = JSON.parse(body); if (!Object.hasOwn(OPS, op)) throw new Error(`没有 ${op}`); if (op === 'run' && !local(req)) throw new Error('只能在装着项目的那台电脑上开始'); reply(res, 200, await OPS[op](root, a, local(req))) } catch (e) { reply(res, 400, { error: e.message }) } })
     })
     // 导入模型：文件直接放在请求体里
     server.middlewares.use('/api/model', (req, res) => {

@@ -27,5 +27,15 @@
   "credit": "Kenney, Kenney Food Kit, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "はちみつ",
+      "example": "お茶にはちみつを入れます。"
+    },
+    "ko": {
+      "word": "꿀",
+      "example": "저는 차에 꿀을 넣어요."
+    }
   }
 }

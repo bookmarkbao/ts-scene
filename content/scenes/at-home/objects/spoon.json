@@ -27,5 +27,15 @@
   "credit": "Quaternius, Quaternius Ultimate Food Pack, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "スプーン",
+      "example": "スプーンでスープを飲んでください。"
+    },
+    "ko": {
+      "word": "숟가락",
+      "example": "숟가락으로 수프를 드세요."
+    }
   }
 }

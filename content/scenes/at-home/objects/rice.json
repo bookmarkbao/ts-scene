@@ -35,5 +35,15 @@
   "credit": "Kenney, Kenney Food Kit, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "米",
+      "example": "お米を20分炊いてください。"
+    },
+    "ko": {
+      "word": "쌀",
+      "example": "쌀을 20분 동안 익히세요."
+    }
   }
 }

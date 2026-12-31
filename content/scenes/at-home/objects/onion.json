@@ -41,5 +41,15 @@
   "credit": "Kay Lousberg, KayKit Restaurant Bits, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "玉ねぎ",
+      "example": "玉ねぎを切ると涙が出ます。"
+    },
+    "ko": {
+      "word": "양파",
+      "example": "양파 때문에 눈물이 나요."
+    }
   }
 }

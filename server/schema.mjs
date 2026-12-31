@@ -7,6 +7,8 @@ const vec = z.tuple([small, small, small]), pair = z.tuple([small, small]), four
 const text = (max) => z.string().max(max), name = text(80), say = text(300), color = z.string().regex(/^#[0-9a-f]{6}$/i), flag = z.boolean()
 const list = (t, max) => z.array(t).max(max), opt = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v.optional()]))
 const key = z.string().regex(/^[a-z0-9\u4e00-\u9fff-]{1,80}$/i).refine((v) => v !== 'constructor')
+/** 译文：{ ja: { word, example } } */
+const lang = (...keys) => z.record(z.string().regex(/^[a-z]{2,3}$/), z.object(opt(Object.fromEntries(keys.map((k) => [k, say])))))
 const show = z.enum(['walk', 'over']), points = list(z.array(small).min(2).max(6), 600)
 const move = z.object({ part: name, ...opt({ pivot: vec, rot: vec, slide: vec, spin: vec, with: name }) })
 
@@ -21,7 +23,7 @@ const part = z.object({
 export const OBJECT = z.object({
   word: name.min(1), zh: name.min(1), ipa: name, example: z.object({ en: say, zh: say }), place: z.object({ on: list(name, 8), ...opt({ height: small, turn: small }) }), parts: list(part, 600).min(1),
   ...opt({
-    aliases: list(name, 20), scenes: list(name, 50), surfaces: list(z.object({ kind: name, y: small, x: pair, z: pair, clear: small.optional() }), 60),
+    lang: lang('word', 'example'), aliases: list(name, 20), scenes: list(name, 50), surfaces: list(z.object({ kind: name, y: small, x: pair, z: pair, clear: small.optional() }), 60),
     action: z.object({ type: z.enum(['toggle', 'open', 'pick', 'do', 'sit']), ...opt({ label: list(name, 2), say: list(say, 2), move: list(move, 60), start: flag, need: name, eye: vec, yaw: small, pitch: small }) }),
     lesson: name, mesh: z.object({ v: whole, i: whole, scale: n }), moves: list(move, 60), fixed: flag, far: flag, show, thru: flag, holds: flag,
     home: z.object({ at: vec, ...opt({ ry: small, on: key, part: name }) }), face: four, credit: text(1000),
@@ -32,9 +34,9 @@ export const SCENE = z.object({
   title: text(40).min(1), zh: text(40).min(1),
   room: z.object({ w: small, d: small, h: small, ...opt({ floor: z.enum(['wood', 'tile']), wall: color, wainscot: color, shell: flag, sun: small, zones, walls: list(z.tuple([small, small, small, small, small]), 200), windows: list(z.object({ wall: z.enum(['left', 'back']), at: small, w: small, h: small, y: small }), 40) }) }),
   items: list(z.object({ object: key, at: vec, ...opt({ ry: small, pin: flag, hidden: flag, room: key, plain: flag }) }), 3000),
-  ...opt({ rooms: list(z.object({ id: key, title: name, zh: name, center: pair, size: small, walk: four, zones }), 40), view: z.object({ dir: vec, target: vec, fit: small }) }),
+  ...opt({ lang: lang('title'), rooms: list(z.object({ id: key, title: name, zh: name, center: pair, size: small, walk: four, zones, lang: lang('title').optional() }), 40), view: z.object({ dir: vec, target: vec, fit: small }) }),
 })
-export const MISSIONS = list(z.object({ id: key, title: name, zh: name, steps: list(z.object({ word: name, do: z.enum(['on', 'off']).optional(), say, zh: say, done: say, doneZh: say }), 40) }), 300)
+export const MISSIONS = list(z.object({ id: key, title: name, zh: name, lang: lang('title').optional(), steps: list(z.object({ word: name, do: z.enum(['on', 'off']).optional(), say, zh: say, done: say, doneZh: say, lang: lang('say', 'done').optional() }), 40) }), 300)
 
 /** 按规矩读一份；不合规矩时说清楚是哪个文件的哪一处 */
 export function read(schema, buf, where) {

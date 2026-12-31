@@ -15,3 +15,13 @@ export const parse = async (req, limit) => { try { return JSON.parse((await body
 /** 只认本页面发来的修改，别的网站不能借浏览器改 */
 export const own = (req) => { try { return !!req.headers.origin && new URL(req.headers.origin).host === (req.headers['x-forwarded-host'] ?? req.headers.host) } catch { return false } }
 export const sendZip = (res, name, data) => res.writeHead(200, { 'Content-Type': 'application/zip', 'Content-Length': data.length, 'Content-Disposition': `attachment; filename="pack.zip"; filename*=UTF-8''${encodeURIComponent(name)}`, 'Cache-Control': 'no-store' }).end(data)
+/** 发一段 mp3。Safari 播放声音必须能只取一段 */
+export function sendAudio(req, res, data, tag) {
+  const etag = `"${tag ?? data.length.toString(36)}"`, head = { 'Content-Type': 'audio/mpeg', 'Accept-Ranges': 'bytes', 'Cache-Control': 'no-cache', ETag: etag }
+  if (req.headers['if-none-match'] === etag) return res.writeHead(304, head).end()
+  const m = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range ?? '')
+  if (!m) return res.writeHead(200, { ...head, 'Content-Length': data.length }).end(req.method === 'HEAD' ? undefined : data)
+  const from = +m[1], to = Math.min(m[2] ? +m[2] : Infinity, data.length - 1)
+  if (from > to) return res.writeHead(416, { 'Content-Range': `bytes */${data.length}` }).end()
+  res.writeHead(206, { ...head, 'Content-Range': `bytes ${from}-${to}/${data.length}`, 'Content-Length': to - from + 1 }).end(data.subarray(from, to + 1))
+}

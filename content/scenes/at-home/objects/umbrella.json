@@ -28,5 +28,15 @@
   "credit": "CreativeTrio, Household Props 001, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "傘",
+      "example": "傘を持っていって。雨が降っています。"
+    },
+    "ko": {
+      "word": "우산",
+      "example": "우산을 가져가세요. 비가 와요."
+    }
   }
 }

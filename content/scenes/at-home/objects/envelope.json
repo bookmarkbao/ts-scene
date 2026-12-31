@@ -30,5 +30,15 @@
   "credit": "Isa Lousberg, Tiny Treats Homely House, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "封筒",
+      "example": "手紙を封筒に入れてください。"
+    },
+    "ko": {
+      "word": "봉투",
+      "example": "편지를 봉투에 넣으세요."
+    }
   }
 }

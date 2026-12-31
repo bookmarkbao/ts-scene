@@ -2,17 +2,89 @@
   "word": "laptop",
   "zh": "笔记本电脑",
   "ipa": "/ˈlæptɑːp/",
-  "example": { "en": "She is working on her laptop.", "zh": "她正在用笔记本电脑工作。" },
-  "aliases": ["computer"],
-  "scenes": ["cafe"],
-  "place": { "on": ["table", "counter"] },
-  "action": { "type": "toggle", "label": ["Turn on", "Turn off"], "say": ["You turn on the laptop.", "You turn off the laptop."] },
+  "example": {
+    "en": "She is working on her laptop.",
+    "zh": "她正在用笔记本电脑工作。"
+  },
+  "aliases": [
+    "computer"
+  ],
+  "scenes": [
+    "cafe"
+  ],
+  "place": {
+    "on": [
+      "table",
+      "counter"
+    ]
+  },
+  "action": {
+    "type": "toggle",
+    "label": [
+      "Turn on",
+      "Turn off"
+    ],
+    "say": [
+      "You turn on the laptop.",
+      "You turn off the laptop."
+    ]
+  },
   "parts": [
-    { "shape": "rbox", "size": [0.34, 0.016, 0.24], "at": [0, 0, 0.02], "color": "#c3c9ce", "r": 0.007, "metal": 0.3 },
-    { "shape": "box", "size": [0.29, 0.002, 0.1], "at": [0, 0.016, -0.01], "color": "#3b4147" },
-    { "shape": "box", "size": [0.1, 0.002, 0.06], "at": [0, 0.016, 0.09], "color": "#aeb5bb" },
-    { "shape": "rbox", "size": [0.34, 0.22, 0.012], "at": [0, 0.01, -0.135], "rot": [-15, 0, 0], "color": "#c3c9ce", "r": 0.005, "metal": 0.3 },
-    { "shape": "box", "size": [0.31, 0.19, 0.002], "at": [0, 0.027, -0.1275], "rot": [-15, 0, 0], "color": "#2a2f35", "when": "off" },
-    { "shape": "box", "size": [0.31, 0.19, 0.002], "at": [0, 0.027, -0.1275], "rot": [-15, 0, 0], "color": "#7fb8e6", "glow": 0.6, "when": "on" }
-  ]
+    {
+      "shape": "rbox",
+      "size": [0.34, 0.016, 0.24],
+      "at": [0, 0, 0.02],
+      "color": "#c3c9ce",
+      "r": 0.007,
+      "metal": 0.3
+    },
+    {
+      "shape": "box",
+      "size": [0.29, 0.002, 0.1],
+      "at": [0, 0.016, -0.01],
+      "color": "#3b4147"
+    },
+    {
+      "shape": "box",
+      "size": [0.1, 0.002, 0.06],
+      "at": [0, 0.016, 0.09],
+      "color": "#aeb5bb"
+    },
+    {
+      "shape": "rbox",
+      "size": [0.34, 0.22, 0.012],
+      "at": [0, 0.01, -0.135],
+      "rot": [-15, 0, 0],
+      "color": "#c3c9ce",
+      "r": 0.005,
+      "metal": 0.3
+    },
+    {
+      "shape": "box",
+      "size": [0.31, 0.19, 0.002],
+      "at": [0, 0.027, -0.1275],
+      "rot": [-15, 0, 0],
+      "color": "#2a2f35",
+      "when": "off"
+    },
+    {
+      "shape": "box",
+      "size": [0.31, 0.19, 0.002],
+      "at": [0, 0.027, -0.1275],
+      "rot": [-15, 0, 0],
+      "color": "#7fb8e6",
+      "glow": 0.6,
+      "when": "on"
+    }
+  ],
+  "lang": {
+    "ja": {
+      "word": "ノートパソコン",
+      "example": "彼女はノートパソコンで仕事をしています。"
+    },
+    "ko": {
+      "word": "노트북",
+      "example": "그녀는 노트북으로 일하고 있어요."
+    }
+  }
 }

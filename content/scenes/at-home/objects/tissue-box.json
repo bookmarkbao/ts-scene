@@ -27,5 +27,15 @@
       "turn": 90
     }
   ],
-  "credit": "CreativeTrio, Household Props 001, CC0"
+  "credit": "CreativeTrio, Household Props 001, CC0",
+  "lang": {
+    "ja": {
+      "word": "ティッシュ箱",
+      "example": "ティッシュ箱は空です。"
+    },
+    "ko": {
+      "word": "티슈 상자",
+      "example": "티슈 상자가 비었어요."
+    }
+  }
 }

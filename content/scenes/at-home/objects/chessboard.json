@@ -541,5 +541,15 @@
     "say": [
       "You move a chess piece."
     ]
+  },
+  "lang": {
+    "ja": {
+      "word": "チェス盤",
+      "example": "チェス盤の準備ができました。"
+    },
+    "ko": {
+      "word": "체스판",
+      "example": "체스판이 준비됐어요."
+    }
   }
 }

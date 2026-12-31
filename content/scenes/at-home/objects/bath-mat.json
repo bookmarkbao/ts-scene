@@ -23,5 +23,15 @@
       "turn": 90
     }
   ],
-  "credit": "Isa Lousberg, Tiny Treats Bubbly Bathroom, CC0"
+  "credit": "Isa Lousberg, Tiny Treats Bubbly Bathroom, CC0",
+  "lang": {
+    "ja": {
+      "word": "バスマット",
+      "example": "バスマットの上に立ってください。"
+    },
+    "ko": {
+      "word": "욕실 매트",
+      "example": "욕실 매트 위로 올라서세요."
+    }
+  }
 }

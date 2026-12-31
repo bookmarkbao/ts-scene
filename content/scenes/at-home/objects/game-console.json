@@ -58,5 +58,15 @@
       "You turn on the game console.",
       "You turn off the game console."
     ]
+  },
+  "lang": {
+    "ja": {
+      "word": "ゲーム機",
+      "example": "彼は新しいゲーム機を買いました。"
+    },
+    "ko": {
+      "word": "게임기",
+      "example": "그는 새 게임기를 샀어요."
+    }
   }
 }

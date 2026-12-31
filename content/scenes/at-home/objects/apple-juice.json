@@ -33,5 +33,15 @@
   "credit": "Kenney, Kenney Food Kit, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "りんごジュース",
+      "example": "りんごジュースはいかがですか？"
+    },
+    "ko": {
+      "word": "사과 주스",
+      "example": "사과 주스 드시겠어요?"
+    }
   }
 }

@@ -35,5 +35,15 @@
       "metal": 0.25
     }
   ],
-  "credit": "Quaternius, Quaternius Ultimate House Interior Pack, CC0"
+  "credit": "Quaternius, Quaternius Ultimate House Interior Pack, CC0",
+  "lang": {
+    "ja": {
+      "word": "鏡",
+      "example": "彼女は鏡を見ています。"
+    },
+    "ko": {
+      "word": "거울",
+      "example": "그녀는 거울을 보고 있어요."
+    }
+  }
 }

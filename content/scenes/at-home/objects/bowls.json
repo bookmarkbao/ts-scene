@@ -40,5 +40,15 @@
   "credit": "Kay Lousberg, KayKit Restaurant Bits, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "ボウル（複数）",
+      "example": "ボウルはきれいです。"
+    },
+    "ko": {
+      "word": "그릇들",
+      "example": "그릇들이 깨끗해요."
+    }
   }
 }

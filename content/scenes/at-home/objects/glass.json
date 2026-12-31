@@ -25,5 +25,15 @@
       "size": [0.0702, 0.125, 0.0807]
     }
   ],
-  "credit": "Kenney, Kenney Food Kit, CC0"
+  "credit": "Kenney, Kenney Food Kit, CC0",
+  "lang": {
+    "ja": {
+      "word": "グラス",
+      "example": "水を1杯もらえますか？"
+    },
+    "ko": {
+      "word": "유리컵",
+      "example": "물 한 잔 주시겠어요?"
+    }
+  }
 }

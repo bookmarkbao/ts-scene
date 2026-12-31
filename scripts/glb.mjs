@@ -1,4 +1,4 @@
-// 读 .glb：不解出网格，只看清单，算出尺寸、面数，提前发现页面打不开的文件。
+// 读 .glb：不解出网格，只看清单，算出尺寸、面数，提前发现页面打不开的文件。命令行和页面都用，所以只用 Uint8Array 有的方法。
 export class GlbError extends Error {}
 const mul = (a, b) => Array.from({ length: 16 }, (_, n) => { const i = n >> 2, j = n & 3; return a[j] * b[i * 4] + a[4 + j] * b[i * 4 + 1] + a[8 + j] * b[i * 4 + 2] + a[12 + j] * b[i * 4 + 3] })
 function local(n) {
@@ -7,8 +7,8 @@ function local(n) {
   return [(1 - 2 * (y * y + z * z)) * a, 2 * (x * y + z * w) * a, 2 * (x * z - y * w) * a, 0, 2 * (x * y - z * w) * b, (1 - 2 * (x * x + z * z)) * b, 2 * (y * z + x * w) * b, 0, 2 * (x * z + y * w) * c, 2 * (y * z - x * w) * c, (1 - 2 * (x * x + y * y)) * c, 0, p, q, r, 1]
 }
 export function readGlb(buf) {
-  if (buf.length < 20 || buf.toString('latin1', 0, 4) !== 'glTF') throw new GlbError('这不是 .glb 文件。下载时请选 GLB 格式；.skp、.max、.fbx、.obj 要先转成 .glb')
-  if (buf.readUInt32LE(4) !== 2) throw new GlbError('这个 .glb 版本太旧，要 glTF 2.0'); const len = buf.readUInt32LE(12); let j; try { j = JSON.parse(buf.toString('utf8', 20, 20 + len)) } catch { throw new GlbError('文件不完整，请重新下载') }
+  if (buf.length < 20 || String.fromCharCode(...buf.subarray(0, 4)) !== 'glTF') throw new GlbError('这不是 .glb 文件。下载时请选 GLB 格式；.skp、.max、.fbx、.obj 要先转成 .glb')
+  const view = new DataView(buf.buffer, buf.byteOffset, buf.byteLength); if (view.getUint32(4, true) !== 2) throw new GlbError('这个 .glb 版本太旧，要 glTF 2.0'); const len = view.getUint32(12, true); let j; try { j = JSON.parse(new TextDecoder().decode(buf.subarray(20, 20 + len))) } catch { throw new GlbError('文件不完整，请重新下载') }
   const need = j.extensionsRequired ?? []; if (need.includes('KHR_draco_mesh_compression')) throw new GlbError('这个文件用了 Draco 压缩，暂时打不开。请下载没压缩的版本，或用 gltf.report 重新导出')
   if (need.includes('KHR_texture_basisu')) throw new GlbError('这个文件的贴图是 KTX2 格式，暂时打不开。请换一个版本')
   if ([...(j.buffers ?? []), ...(j.images ?? [])].some((x) => x.uri && !x.uri.startsWith('data:'))) throw new GlbError('这个文件还依赖别的文件，请下载单个的 .glb')

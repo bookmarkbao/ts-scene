@@ -35,5 +35,15 @@
   "credit": "Kenney, Kenney Food Kit, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "小麦粉",
+      "example": "ケーキには小麦粉が必要です。"
+    },
+    "ko": {
+      "word": "밀가루",
+      "example": "케이크를 만들려면 밀가루가 필요해요."
+    }
   }
 }

@@ -127,5 +127,15 @@
       "You turn on the hair dryer.",
       "You turn off the hair dryer."
     ]
+  },
+  "lang": {
+    "ja": {
+      "word": "ドライヤー",
+      "example": "ドライヤーを借りてもいいですか？"
+    },
+    "ko": {
+      "word": "헤어드라이어",
+      "example": "헤어드라이어를 써도 돼요?"
+    }
   }
 }

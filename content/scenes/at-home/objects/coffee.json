@@ -35,5 +35,15 @@
   "credit": "Kay Lousberg, KayKit Restaurant Bits, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "コーヒー",
+      "example": "コーヒーが1杯飲みたいです。"
+    },
+    "ko": {
+      "word": "커피",
+      "example": "커피 한 잔이 필요해요."
+    }
   }
 }

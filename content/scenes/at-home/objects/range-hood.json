@@ -51,5 +51,15 @@
       "You turn on the range hood.",
       "You turn off the range hood."
     ]
+  },
+  "lang": {
+    "ja": {
+      "word": "換気扇",
+      "example": "料理をするときは換気扇をつけて。"
+    },
+    "ko": {
+      "word": "레인지 후드",
+      "example": "요리할 때 레인지 후드를 켜세요."
+    }
   }
 }

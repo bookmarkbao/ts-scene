@@ -36,5 +36,15 @@
       "You turn on the blender.",
       "You turn off the blender."
     ]
+  },
+  "lang": {
+    "ja": {
+      "word": "ミキサー",
+      "example": "ミキサーでスムージーを作ってください。"
+    },
+    "ko": {
+      "word": "믹서",
+      "example": "믹서로 스무디를 만드세요."
+    }
   }
 }

@@ -97,5 +97,15 @@
       "You turn on the iron.",
       "You turn off the iron."
     ]
+  },
+  "lang": {
+    "ja": {
+      "word": "アイロン",
+      "example": "アイロンはとても熱いです。"
+    },
+    "ko": {
+      "word": "다리미",
+      "example": "다리미가 아주 뜨거워요."
+    }
   }
 }

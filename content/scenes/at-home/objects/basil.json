@@ -34,5 +34,15 @@
     "say": [
       "You smell the basil."
     ]
+  },
+  "lang": {
+    "ja": {
+      "word": "バジル",
+      "example": "新鮮なバジルを加えてください。"
+    },
+    "ko": {
+      "word": "바질",
+      "example": "신선한 바질을 넣으세요."
+    }
   }
 }

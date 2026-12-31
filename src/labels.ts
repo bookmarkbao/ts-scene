@@ -1,5 +1,6 @@
 import type { Thing } from './build'
 import type { Stage } from './stage'
+import { tr } from './i18n.ts'
 import { esc, icon } from './ui'
 
 /** 视角停稳后再放标注。先投影再做遮挡检测，避免给柜子里、墙后面的东西贴标签。 */
@@ -25,7 +26,7 @@ export function createLabels(stage: Stage, layer: HTMLElement, candidates: () =>
       b.className = hint ? 'pin hint' : 'pin'
       b.style.left = x + 'px'; b.style.top = y + 'px'
       b.innerHTML = hint ? icon('focus') : icon('speaker') + '<span lang="en">' + esc(t.def.word) + '</span>'
-      b.setAttribute('aria-label', hint ? '点选提示的物件' : '听 ' + t.def.word)
+      b.setAttribute('aria-label', hint ? tr('点选提示的物件') : tr('听 {0}', t.def.word))
       b.onclick = () => tap(t)
       layer.append(b)
       spots.push({ x, y, width })

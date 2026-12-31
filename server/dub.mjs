@@ -5,7 +5,8 @@
 import { randomBytes } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
-import { body, json, line, Missing, own, parse, safe, sendZip, write } from './common.mjs'
+import { join } from './bin.mjs'
+import { body, json, line, Missing, own, parse, safe, sendAudio, sendZip, write } from './common.mjs'
 import { platform } from './platform.mjs'
 import { clone, Offline, speak, status } from './speech.mjs'
 import { keyOf, spoken } from './text.mjs'
@@ -18,8 +19,8 @@ const base64 = (v) => typeof v === 'string' && v ? Buffer.from(v, 'base64') : nu
 const isJpg = (b) => b && b.length > 100 && b.length < 2_000_000 && b.readUIntBE(0, 3) === 0xffd8ff
 const isWav = (b) => b && b.length > 1000 && b.toString('latin1', 0, 4) === 'RIFF' && b.toString('latin1', 8, 12) === 'WAVE'
 
-/** lines：返回要配音的全部句子；synth 测试时换掉 */
-export function createDub(dir, lines, { synth = { speak, clone, status }, save = platform.save } = {}) {
+/** lines：返回要配音的全部句子；builtin：自带的配音有哪几套（编号），声音由页面直接取，这里只记谁选了它；synth 测试时换掉 */
+export function createDub(dir, lines, { builtin = () => [], synth = { speak, clone, status }, save = platform.save } = {}) {
   const root = path.join(dir, 'dub'), folder = path.join(root, 'sets'), sets = new Map(), inflight = new Map()
   const file = (id, ...f) => path.join(folder, id, ...f), all = () => new Map(lines().lines.map((l) => [l.key, l]))
   if (fs.existsSync(folder)) for (const id of fs.readdirSync(folder)) {
@@ -132,32 +133,28 @@ export function createDub(dir, lines, { synth = { speak, clone, status }, save =
     } catch (e) { if (!had) drop(s.id); throw e }
     return { set: s, added }
   }
+  /* ---------- 下载到设备：整套声音一个文件，不带原声 ---------- */
+  const heard = (s) => Object.entries(s.index).map(([key, v]) => ({ key, at: v.at, f: file(s.id, 'audio', `${key}.mp3`) })).map((x) => ({ ...x, bytes: fs.statSync(x.f, { throwIfNoEntry: false })?.size ?? 0 })).filter((x) => x.bytes)
+  function offer(s, list = heard(s)) { return { id: s.id, name: s.name, voice: s.voice.zh || s.voice.name, avatar: fs.existsSync(file(s.id, 'avatar.jpg')), rev: s.rev, count: list.length, bytes: list.reduce((n, x) => n + x.bytes, 0), v: [s.rev, list.length, Math.max(0, ...list.map((x) => x.at)).toString(36)].join('-') } }
+  function device(s) { const list = heard(s); return join({ kind: 'voice', ...offer(s, list) }, list.map((x) => [x.key, fs.readFileSync(x.f)])) }
   function drop(id) { sets.delete(id); fs.rmSync(file(id), { recursive: true, force: true }) }
   function saveToDrive(s, account) { if (!save) throw new Error('这里没有网盘，请下载到这台设备'); const p = pack(s); return { ...save({ account, folder: FOLDER, name: p.name, data: p.data }), count: p.count } }
 
   /* ---------- 用哪一套 ---------- */
   const using = read(path.join(root, 'using.json'), {})
-  /** 没选过就用最早建的那套，配过至少一句的 */
-  const usingOf = (account) => { const v = using[account]; return v === 'system' || sets.has(v) ? v : order().find((s) => Object.keys(s.index).length)?.id ?? 'system' }
+  /** 没选过就用最早建的那套，配过至少一句的；一套都没有就用自带的 */
+  const usingOf = (account) => { const v = using[account]; return v === 'system' || sets.has(v) || builtin().includes(v) ? v : order().find((s) => Object.keys(s.index).length)?.id ?? builtin()[0] ?? 'system' }
 
   /* ---------- 接口 ---------- */
-  /** Safari 播放声音必须能只取一段 */
-  function audio(req, res, f, tag) {
-    const etag = `"${tag}"`, head = { 'Content-Type': 'audio/mpeg', 'Accept-Ranges': 'bytes', 'Cache-Control': 'no-cache', ETag: etag }
-    if (req.headers['if-none-match'] === etag) return res.writeHead(304, head).end()
-    const data = fs.readFileSync(f), m = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range ?? '')
-    if (!m) return res.writeHead(200, { ...head, 'Content-Length': data.length }).end(data)
-    const from = +m[1], to = Math.min(m[2] ? +m[2] : Infinity, data.length - 1)
-    if (from > to) return res.writeHead(416, { 'Content-Range': `bytes */${data.length}` }).end()
-    res.writeHead(206, { ...head, 'Content-Range': `bytes ${from}-${to}/${data.length}`, 'Content-Length': to - from + 1 }).end(data.subarray(from, to + 1))
-  }
   async function route(req, res, account) {
     const url = new URL(req.url, 'http://x'), [, , , what = '', id = '', sub = ''] = url.pathname.split('/').map(decodeURIComponent), name = `${req.method} ${[what, sub].filter(Boolean).join('/')}`
     if (req.method !== 'GET' && !own(req)) return json(res, { error: '不允许' }, 403)
     switch (name) {
       case 'GET ': { const keys = [...all().keys()]; return json(res, { sets: order().map((s) => summary(s, keys)), using: usingOf(account), speech: await synth.status() }) }
       case 'GET using': return json(res, { using: usingOf(account), sets: order().map((s) => ({ id: s.id, name: s.name, voice: s.voice.zh || s.voice.name, avatar: fs.existsSync(file(s.id, 'avatar.jpg')), rev: s.rev })) })
-      case 'POST using': { const { id: want } = await parse(req); if (want !== 'system') get(want); using[account] = want; write(path.join(root, 'using.json'), using); return json(res, { using: want }) }
+      case 'GET device': return json(res, { sets: order().map((s) => offer(s)).filter((s) => s.count) })
+      case 'GET sets/device': { const b = device(get(id)); return res.writeHead(200, { 'Content-Type': 'application/octet-stream', 'Content-Length': b.length, 'Cache-Control': 'no-store' }).end(b) }
+      case 'POST using': { const { id: want } = await parse(req); if (want !== 'system' && !builtin().includes(want)) get(want); using[account] = want; write(path.join(root, 'using.json'), using); return json(res, { using: want }) }
       case 'POST sets': { const v = await parse(req, LIMIT.voice); return json(res, summary(create(v.name, readVoice(v.voice)))) }
       case 'PUT sets': {
         const s = get(id), v = await parse(req, LIMIT.voice), sound = v.voice && readVoice(v.voice)
@@ -174,7 +171,7 @@ export function createDub(dir, lines, { synth = { speak, clone, status }, save =
         const f = file(id, 'audio', `${key}.mp3`)
         // 没配过的（算式、钟点这些列不全的，或者新加的单词）现配，配完留着。旧音色的先用着
         if (!s.index[key] || !fs.existsSync(f)) await make(s, text)
-        return audio(req, res, f, s.index[key]?.at)
+        return sendAudio(req, res, fs.readFileSync(f), s.index[key]?.at)
       }
       case 'POST sets/queue': { const s = get(id), v = await parse(req, 2_000_000); enqueue(s, Array.isArray(v.keys) ? v.keys.map(String) : null, !!v.again); return json(res, summary(s)) }
       case 'DELETE sets/queue': { const s = get(id); s.queue.clear(); s.error = ''; touch(s); return json(res, summary(s)) }

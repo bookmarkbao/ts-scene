@@ -45,5 +45,15 @@
       "You turn on the desk lamp.",
       "You turn off the desk lamp."
     ]
+  },
+  "lang": {
+    "ja": {
+      "word": "デスクライト",
+      "example": "デスクライトを消してください。"
+    },
+    "ko": {
+      "word": "책상 스탠드",
+      "example": "책상 스탠드를 끄세요."
+    }
   }
 }

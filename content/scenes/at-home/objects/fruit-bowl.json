@@ -26,5 +26,15 @@
       "stretch": true
     }
   ],
-  "credit": "Kay Lousberg, KayKit Restaurant Bits, CC0"
+  "credit": "Kay Lousberg, KayKit Restaurant Bits, CC0",
+  "lang": {
+    "ja": {
+      "word": "果物かご",
+      "example": "果物かごからりんごを1つ取って。"
+    },
+    "ko": {
+      "word": "과일 그릇",
+      "example": "과일 그릇에서 사과를 하나 꺼내세요."
+    }
+  }
 }

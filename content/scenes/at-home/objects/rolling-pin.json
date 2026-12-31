@@ -27,5 +27,15 @@
   "credit": "Kenney, Kenney Food Kit, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "めん棒",
+      "example": "めん棒で生地をのばしてください。"
+    },
+    "ko": {
+      "word": "밀대",
+      "example": "밀대로 반죽을 미세요."
+    }
   }
 }

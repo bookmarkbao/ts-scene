@@ -28,5 +28,15 @@
   "credit": "Kay Lousberg, KayKit Restaurant Bits, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "にんじん",
+      "example": "うさぎはにんじんが大好きです。"
+    },
+    "ko": {
+      "word": "당근",
+      "example": "토끼는 당근을 아주 좋아해요."
+    }
   }
 }

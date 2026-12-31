@@ -43,5 +43,15 @@
       "You turn on the kettle.",
       "You turn off the kettle."
     ]
+  },
+  "lang": {
+    "ja": {
+      "word": "やかん",
+      "example": "やかんのお湯がわいています。"
+    },
+    "ko": {
+      "word": "주전자",
+      "example": "주전자 물이 끓고 있어요."
+    }
   }
 }

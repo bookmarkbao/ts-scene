@@ -29,5 +29,15 @@
   "credit": "CreativeTrio, Household Props 001, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "ドライバー",
+      "example": "小さいドライバーが必要です。"
+    },
+    "ko": {
+      "word": "드라이버",
+      "example": "작은 드라이버가 필요해요."
+    }
   }
 }

@@ -145,5 +145,15 @@
       "You turn on the coffee machine.",
       "You turn off the coffee machine."
     ]
+  },
+  "lang": {
+    "ja": {
+      "word": "コーヒーメーカー",
+      "example": "コーヒーメーカーが壊れています。"
+    },
+    "ko": {
+      "word": "커피 머신",
+      "example": "커피 머신이 고장 났어요."
+    }
   }
 }

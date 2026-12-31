@@ -27,5 +27,15 @@
   "credit": "Kay Lousberg, KayKit Restaurant Bits, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "レタス",
+      "example": "まずレタスを洗ってください。"
+    },
+    "ko": {
+      "word": "상추",
+      "example": "먼저 상추를 씻으세요."
+    }
   }
 }

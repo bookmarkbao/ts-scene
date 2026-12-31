@@ -110,5 +110,15 @@
       "You turn on the ceiling light.",
       "You turn off the ceiling light."
     ]
+  },
+  "lang": {
+    "ja": {
+      "word": "シーリングライト",
+      "example": "シーリングライトをつけてください。"
+    },
+    "ko": {
+      "word": "천장등",
+      "example": "천장등을 켜세요."
+    }
   }
 }

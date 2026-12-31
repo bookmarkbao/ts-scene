@@ -42,5 +42,15 @@
     "say": [
       "You fluff the pillow. It is nice and plump."
     ]
+  },
+  "lang": {
+    "ja": {
+      "word": "枕",
+      "example": "私の枕は硬すぎます。"
+    },
+    "ko": {
+      "word": "베개",
+      "example": "제 베개는 너무 딱딱해요."
+    }
   }
 }

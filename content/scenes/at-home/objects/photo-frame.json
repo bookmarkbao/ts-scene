@@ -34,5 +34,15 @@
   "credit": "Kay Lousberg, KayKit Furniture Bits, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "写真立て",
+      "example": "私たちの写真は写真立ての中です。"
+    },
+    "ko": {
+      "word": "사진 액자",
+      "example": "우리 사진은 사진 액자 안에 있어요."
+    }
   }
 }

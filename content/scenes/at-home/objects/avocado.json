@@ -29,5 +29,15 @@
   "credit": "Quaternius, Quaternius Ultimate Food Pack, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "アボカド",
+      "example": "アボカドをのせたトーストが好きです。"
+    },
+    "ko": {
+      "word": "아보카도",
+      "example": "저는 토스트에 아보카도를 올린 것을 좋아해요."
+    }
   }
 }

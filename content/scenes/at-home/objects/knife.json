@@ -27,5 +27,15 @@
   "credit": "Kenney, Kenney Food Kit, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "包丁",
+      "example": "包丁に気をつけて。"
+    },
+    "ko": {
+      "word": "칼",
+      "example": "칼 조심하세요."
+    }
   }
 }

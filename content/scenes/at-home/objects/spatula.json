@@ -27,5 +27,15 @@
   "credit": "Isa Lousberg, Tiny Treats Charming Kitchen, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "フライ返し",
+      "example": "フライ返しでパンケーキを裏返して。"
+    },
+    "ko": {
+      "word": "뒤집개",
+      "example": "뒤집개로 팬케이크를 뒤집으세요."
+    }
   }
 }

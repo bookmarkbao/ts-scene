@@ -27,5 +27,15 @@
   "credit": "Kenney, Kenney Food Kit, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "洋なし",
+      "example": "この洋なしは柔らかくて甘いです。"
+    },
+    "ko": {
+      "word": "서양배",
+      "example": "이 서양배는 부드럽고 달아요."
+    }
   }
 }

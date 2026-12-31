@@ -35,5 +35,15 @@
   "credit": "Quaternius, Quaternius Ultimate Food Pack, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "酢",
+      "example": "サラダに油と酢を入れてください。"
+    },
+    "ko": {
+      "word": "식초",
+      "example": "샐러드에 기름과 식초를 넣으세요."
+    }
   }
 }

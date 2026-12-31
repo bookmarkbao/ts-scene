@@ -63,5 +63,15 @@
       "You turn on the light.",
       "You turn off the light."
     ]
+  },
+  "lang": {
+    "ja": {
+      "word": "電気のスイッチ",
+      "example": "電気のスイッチはドアのそばです。"
+    },
+    "ko": {
+      "word": "전등 스위치",
+      "example": "전등 스위치는 문 옆에 있어요."
+    }
   }
 }

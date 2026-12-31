@@ -102,5 +102,15 @@
     "say": [
       "You roll the die."
     ]
+  },
+  "lang": {
+    "ja": {
+      "word": "サイコロ",
+      "example": "サイコロを振ってください。"
+    },
+    "ko": {
+      "word": "주사위",
+      "example": "주사위를 굴리세요."
+    }
   }
 }

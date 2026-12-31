@@ -75,5 +75,15 @@
   "credit": "Kay Lousberg, KayKit Furniture Bits, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "マンガ",
+      "example": "彼はマンガを読んでいます。"
+    },
+    "ko": {
+      "word": "만화책",
+      "example": "그는 만화책을 읽고 있어요."
+    }
   }
 }

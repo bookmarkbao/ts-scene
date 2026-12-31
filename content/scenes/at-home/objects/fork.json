@@ -27,5 +27,15 @@
   "credit": "Quaternius, Quaternius Ultimate Food Pack, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "フォーク",
+      "example": "フォークは左に置きます。"
+    },
+    "ko": {
+      "word": "포크",
+      "example": "포크는 왼쪽에 놓아요."
+    }
   }
 }

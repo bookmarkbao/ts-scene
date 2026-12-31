@@ -29,5 +29,15 @@
   "credit": "CreativeTrio, Household Props 001, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "金づち",
+      "example": "金づちでくぎを打ってください。"
+    },
+    "ko": {
+      "word": "망치",
+      "example": "망치로 못을 박으세요."
+    }
   }
 }

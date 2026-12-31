@@ -28,5 +28,15 @@
   "credit": "Kenney, Kenney Food Kit, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "パン",
+      "example": "焼きたてのパンを買いました。"
+    },
+    "ko": {
+      "word": "빵",
+      "example": "갓 구운 빵을 샀어요."
+    }
   }
 }

@@ -25,5 +25,15 @@
       "stretch": true
     }
   ],
-  "credit": "Quaternius, Quaternius Ultimate House Interior Pack, CC0"
+  "credit": "Quaternius, Quaternius Ultimate House Interior Pack, CC0",
+  "lang": {
+    "ja": {
+      "word": "シーリングライト",
+      "example": "シーリングライトをつけてください。"
+    },
+    "ko": {
+      "word": "천장등",
+      "example": "천장등을 켜세요."
+    }
+  }
 }

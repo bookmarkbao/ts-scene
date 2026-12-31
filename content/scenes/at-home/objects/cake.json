@@ -27,5 +27,15 @@
   "credit": "Kenney, Kenney Food Kit, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "ケーキ",
+      "example": "彼女はケーキを切っています。"
+    },
+    "ko": {
+      "word": "케이크",
+      "example": "그녀는 케이크를 자르고 있어요."
+    }
   }
 }

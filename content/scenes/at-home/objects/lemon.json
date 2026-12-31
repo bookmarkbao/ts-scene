@@ -27,5 +27,15 @@
   "credit": "Kenney, Kenney Food Kit, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "レモン",
+      "example": "レモンはすっぱいです。"
+    },
+    "ko": {
+      "word": "레몬",
+      "example": "레몬은 셔요."
+    }
   }
 }

@@ -33,5 +33,15 @@
   "credit": "Isa Lousberg, Tiny Treats Charming Kitchen, CC0；Kenney, Kenney Food Kit, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "ローストチキン",
+      "example": "ローストチキンはいいにおいです。"
+    },
+    "ko": {
+      "word": "통닭구이",
+      "example": "통닭구이 냄새가 정말 좋아요."
+    }
   }
 }

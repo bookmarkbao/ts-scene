@@ -34,5 +34,15 @@
   "credit": "Quaternius, Quaternius Ultimate Food Pack, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "トマトソース",
+      "example": "トマトソースのパスタが好きです。"
+    },
+    "ko": {
+      "word": "토마토소스",
+      "example": "저는 토마토소스 파스타를 좋아해요."
+    }
   }
 }

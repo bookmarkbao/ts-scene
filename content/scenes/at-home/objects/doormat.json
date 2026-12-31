@@ -22,5 +22,15 @@
       "stretch": true
     }
   ],
-  "credit": "Isa Lousberg, Tiny Treats Homely House, CC0"
+  "credit": "Isa Lousberg, Tiny Treats Homely House, CC0",
+  "lang": {
+    "ja": {
+      "word": "玄関マット",
+      "example": "玄関マットで足をふいてください。"
+    },
+    "ko": {
+      "word": "현관 매트",
+      "example": "현관 매트에 발을 닦으세요."
+    }
+  }
 }

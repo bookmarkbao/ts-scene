@@ -48,5 +48,15 @@
   "credit": "Kenney, Kenney Food Kit, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "いちご",
+      "example": "このいちごは甘いです。"
+    },
+    "ko": {
+      "word": "딸기",
+      "example": "이 딸기는 달아요."
+    }
   }
 }

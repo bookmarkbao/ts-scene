@@ -259,5 +259,15 @@
     "say": [
       "You play a chord on the guitar."
     ]
+  },
+  "lang": {
+    "ja": {
+      "word": "ギター",
+      "example": "彼女はギターを弾きます。"
+    },
+    "ko": {
+      "word": "기타",
+      "example": "그녀는 기타를 쳐요."
+    }
   }
 }

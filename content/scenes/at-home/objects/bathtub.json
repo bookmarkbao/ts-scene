@@ -151,5 +151,15 @@
       "You run a bath.",
       "You empty the bath."
     ]
+  },
+  "lang": {
+    "ja": {
+      "word": "浴槽",
+      "example": "浴槽は水でいっぱいです。"
+    },
+    "ko": {
+      "word": "욕조",
+      "example": "욕조에 물이 가득해요."
+    }
   }
 }

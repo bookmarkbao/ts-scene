@@ -358,5 +358,15 @@
     "say": [
       "You water the geraniums."
     ]
+  },
+  "lang": {
+    "ja": {
+      "word": "ゼラニウム",
+      "example": "ゼラニウムは赤とピンクです。"
+    },
+    "ko": {
+      "word": "제라늄",
+      "example": "제라늄은 빨간색과 분홍색이에요."
+    }
   }
 }

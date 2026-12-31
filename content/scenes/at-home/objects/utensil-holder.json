@@ -25,5 +25,15 @@
       "size": [0.155, 0.2, 0.0962]
     }
   ],
-  "credit": "Isa Lousberg, Tiny Treats Charming Kitchen, CC0"
+  "credit": "Isa Lousberg, Tiny Treats Charming Kitchen, CC0",
+  "lang": {
+    "ja": {
+      "word": "調理道具立て",
+      "example": "フライ返しは調理道具立ての中です。"
+    },
+    "ko": {
+      "word": "조리 도구 통",
+      "example": "뒤집개는 조리 도구 통에 있어요."
+    }
+  }
 }

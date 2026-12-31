@@ -34,5 +34,15 @@
   "credit": "Quaternius, Quaternius Ultimate Food Pack, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "ビール",
+      "example": "ビールが1本残っています。"
+    },
+    "ko": {
+      "word": "맥주",
+      "example": "맥주가 하나 남았어요."
+    }
   }
 }

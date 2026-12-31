@@ -28,5 +28,15 @@
   "credit": "Kenney, Kenney Food Kit, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "バゲット",
+      "example": "このバゲットはまだ温かいです。"
+    },
+    "ko": {
+      "word": "바게트",
+      "example": "이 바게트는 아직 따뜻해요."
+    }
   }
 }

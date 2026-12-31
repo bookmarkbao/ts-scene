@@ -457,5 +457,15 @@
       "You turn on the computer.",
       "You turn off the computer."
     ]
+  },
+  "lang": {
+    "ja": {
+      "word": "コンピューター",
+      "example": "私はコンピューターで仕事をします。"
+    },
+    "ko": {
+      "word": "컴퓨터",
+      "example": "저는 컴퓨터로 일해요."
+    }
   }
 }

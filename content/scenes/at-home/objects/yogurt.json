@@ -64,5 +64,15 @@
   "credit": "Kenney, Kenney Food Kit, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "ヨーグルト",
+      "example": "私は果物といっしょにヨーグルトを食べます。"
+    },
+    "ko": {
+      "word": "요구르트",
+      "example": "저는 요구르트를 과일과 함께 먹어요."
+    }
   }
 }

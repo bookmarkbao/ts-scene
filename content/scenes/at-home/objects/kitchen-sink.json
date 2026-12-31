@@ -122,5 +122,15 @@
       "You turn on the water.",
       "You turn off the water."
     ]
+  },
+  "lang": {
+    "ja": {
+      "word": "キッチンの流し",
+      "example": "食器はキッチンの流しにあります。"
+    },
+    "ko": {
+      "word": "주방 싱크대",
+      "example": "설거지할 그릇이 주방 싱크대에 있어요."
+    }
   }
 }

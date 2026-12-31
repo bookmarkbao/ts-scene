@@ -35,5 +35,15 @@
   "credit": "Isa Lousberg, Tiny Treats Charming Kitchen, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "砂糖",
+      "example": "コーヒーに砂糖は入れないでください。"
+    },
+    "ko": {
+      "word": "설탕",
+      "example": "제 커피에는 설탕을 넣지 마세요."
+    }
   }
 }

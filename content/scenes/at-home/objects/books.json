@@ -97,5 +97,15 @@
       "rot": [0, 0, 14]
     }
   ],
-  "credit": "Kay Lousberg, KayKit Furniture Bits, CC0"
+  "credit": "Kay Lousberg, KayKit Furniture Bits, CC0",
+  "lang": {
+    "ja": {
+      "word": "本（複数）",
+      "example": "これらの本は私のです。"
+    },
+    "ko": {
+      "word": "책들",
+      "example": "이 책들은 제 것이에요."
+    }
+  }
 }

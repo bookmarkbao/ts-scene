@@ -24,5 +24,15 @@
       "stretch": true
     }
   ],
-  "credit": "Kay Lousberg, KayKit Restaurant Bits, CC0"
+  "credit": "Kay Lousberg, KayKit Restaurant Bits, CC0",
+  "lang": {
+    "ja": {
+      "word": "木箱",
+      "example": "じゃがいもは木箱の中にあります。"
+    },
+    "ko": {
+      "word": "나무 상자",
+      "example": "감자는 나무 상자 안에 있어요."
+    }
+  }
 }

@@ -27,5 +27,15 @@
   "credit": "Isa Lousberg, Tiny Treats Charming Kitchen, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "ふた",
+      "example": "鍋にふたをしてください。"
+    },
+    "ko": {
+      "word": "뚜껑",
+      "example": "냄비에 뚜껑을 덮으세요."
+    }
   }
 }

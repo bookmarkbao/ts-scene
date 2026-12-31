@@ -52,5 +52,15 @@
   "credit": "Isa Lousberg, Tiny Treats Charming Kitchen, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "お皿（複数）",
+      "example": "お皿が4枚必要です。"
+    },
+    "ko": {
+      "word": "접시들",
+      "example": "접시가 네 개 필요해요."
+    }
   }
 }

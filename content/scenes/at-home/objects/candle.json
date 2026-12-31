@@ -45,5 +45,15 @@
       "You light the candle.",
       "You blow out the candle."
     ]
+  },
+  "lang": {
+    "ja": {
+      "word": "ろうそく",
+      "example": "ろうそくに火をつけてください。"
+    },
+    "ko": {
+      "word": "양초",
+      "example": "양초를 켜 주세요."
+    }
   }
 }

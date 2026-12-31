@@ -35,5 +35,15 @@
   "credit": "Isa Lousberg, Tiny Treats Charming Kitchen, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "お茶",
+      "example": "お茶はいかがですか？"
+    },
+    "ko": {
+      "word": "차",
+      "example": "차 드시겠어요?"
+    }
   }
 }

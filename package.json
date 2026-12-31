@@ -13,11 +13,13 @@
     "build": "npm run check && tsc --noEmit && vite build",
     "preview": "vite preview",
     "start": "node --env-file-if-exists=.env server/index.mjs",
+    "voice": "node scripts/voices.mjs",
     "add": "node scripts/cli.mjs add",
     "scene": "node scripts/cli.mjs scene",
     "layout": "node scripts/cli.mjs layout",
     "check": "node scripts/cli.mjs check",
     "list": "node scripts/cli.mjs list",
+    "lang": "node scripts/cli.mjs lang",
     "shot": "node scripts/shot.mjs",
     "models": "node scripts/models-cli.mjs",
     "test": "node --test \"scripts/*.test.mjs\""

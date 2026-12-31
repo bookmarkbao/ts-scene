@@ -1,4 +1,7 @@
+import { tr } from './i18n.ts'
+
 const ICON: Record<string, string> = {
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.500 6 3.500 9s-.5 6-3.500 9c-3-3-3.500-6-3.500-9S9 6 12 3z"/>',
   keys: '<rect x="2.500" y="6" width="19" height="12.500" rx="2.500"/><path d="M6.500 10h.01M10.200 10h.01M13.800 10h.01M17.500 10h.01M8 14.500h8"/>',
   mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>', play: '<path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/>', stop: '<rect x="7" y="7" width="10" height="10" rx="1.500" fill="currentColor"/>', pause: '<path d="M9 6v12M15 6v12" stroke-width="3"/>',
   redo: '<path d="M19.500 12a7.500 7.500 0 1 1-2.400-5.500L20 9M20 4v5h-5"/>', out: '<path d="M12 15V4m-4 4 4-4 4 4M5 14v5h14v-5"/>', into: '<path d="M12 4v11m-4-4 4 4 4-4M5 14v5h14v-5"/>', pen: '<path d="m5 19 1-4L16 5l3 3L9 18z"/>', cloud: '<path d="M7 18.500a4.500 4.500 0 0 1-.5-9 6 6 0 0 1 11.500 1.500 3.800 3.800 0 0 1-.500 7.500z"/>',
@@ -15,15 +18,20 @@ export const icon = (n: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">
 export const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector<T>(s)!
 export const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!)
 
+/** 单词、例句的译文；还没有的写明待补，不拿别的语言顶替 */
+export const mean = (zh: string) => zh ? esc(zh) : `<em class="todo">${tr('译文待补')}</em>`
+/** 跟在英文后面的（译文），没有就不写 */
+export const aside = (zh: string) => zh ? tr('（{0}）', esc(zh)) : ''
+
 /** 弹层和提示的外壳，每个页面放一份：头部固定，中间滚动 */
-export const FRAME = `<div class="sheet" hidden><div class="dialog" role="dialog" tabindex="-1" aria-modal="true"><header class="sheet-head"><div class="sheet-title"></div><button class="round x" data-close aria-label="关闭">${icon('close')}</button></header><div class="sheet-sub" hidden></div><div class="panel"></div></div></div>
+export const FRAME = `<div class="sheet" hidden><div class="dialog" role="dialog" tabindex="-1" aria-modal="true"><header class="sheet-head"><div class="sheet-title"></div><button class="round x" data-close aria-label="${tr('关闭')}">${icon('close')}</button></header><div class="sheet-sub" hidden></div><div class="panel"></div></div></div>
 <div class="toast" role="status" hidden></div>`
 
 let timer = 0
 /** 浮层提示；给了 undo 就带「撤销」 */
 export function toast(s: string, undo?: () => void) {
   const el = $('.toast'); el.textContent = s; el.hidden = false; clearTimeout(timer); timer = window.setTimeout(() => { el.hidden = true }, undo ? 8000 : 4500)
-  if (undo) { const b = document.createElement('button'); b.textContent = '撤销'; b.onclick = () => { el.hidden = true; undo() }; el.append(b) }
+  if (undo) { const b = document.createElement('button'); b.textContent = tr('撤销'); b.onclick = () => { el.hidden = true; undo() }; el.append(b) }
 }
 let opener: HTMLElement | null = null
 /** side：电脑上从右边滑出的抽屉，手机上和别的一样是底部弹层 */
@@ -47,7 +55,7 @@ export function sheet(html: string, side = false) {
   }
   $('.sheet').hidden = false
   panel.scrollTop = 0
-  dialog.setAttribute('aria-label', title.querySelector('h3, [aria-selected=true]')?.textContent ?? '详情')
+  dialog.setAttribute('aria-label', title.querySelector('h3, [aria-selected=true]')?.textContent ?? tr('详情'))
   dialog.focus({ preventScroll: true })
 }
 /** Tab 键只在弹层里转 */

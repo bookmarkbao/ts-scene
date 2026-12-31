@@ -27,5 +27,15 @@
   "credit": "Kenney, Kenney Food Kit, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "牛乳",
+      "example": "私は毎朝牛乳を飲みます。"
+    },
+    "ko": {
+      "word": "우유",
+      "example": "저는 매일 아침 우유를 마셔요."
+    }
   }
 }

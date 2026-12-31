@@ -27,5 +27,15 @@
   "credit": "Kay Lousberg, KayKit Restaurant Bits, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "マスタード",
+      "example": "マスタードは黄色いです。"
+    },
+    "ko": {
+      "word": "머스터드",
+      "example": "머스터드는 노란색이에요."
+    }
   }
 }

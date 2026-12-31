@@ -6,6 +6,8 @@ import type { Part } from './types'
 
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
 export async function loadModel(url: string): Promise<THREE.Group> { return (await loader.loadAsync(url)).scene }
+/** 存在本地的模型 */
+export async function parseModel(data: ArrayBuffer): Promise<THREE.Group> { return (await loader.parseAsync(data, '')).scene }
 /** 摆正：转到 turn，等比缩放到 size，底面中心放在原点 */
 export function fitModel(src: THREE.Group, p: Part): THREE.Group {
   const inner = src.clone(true); inner.rotation.y += (p.turn ?? 0) * Math.PI / 180; inner.updateMatrixWorld(true)

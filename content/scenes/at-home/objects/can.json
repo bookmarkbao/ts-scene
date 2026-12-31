@@ -28,5 +28,15 @@
   "credit": "Kenney, Kenney Food Kit, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "缶詰",
+      "example": "豆の缶詰を開けてください。"
+    },
+    "ko": {
+      "word": "통조림",
+      "example": "콩 통조림을 하나 따세요."
+    }
   }
 }

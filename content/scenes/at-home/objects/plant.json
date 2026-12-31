@@ -33,5 +33,15 @@
       "You water the plant."
     ],
     "need": "watering can"
+  },
+  "lang": {
+    "ja": {
+      "word": "植物",
+      "example": "この植物は水が必要です。"
+    },
+    "ko": {
+      "word": "식물",
+      "example": "이 식물은 물이 필요해요."
+    }
   }
 }

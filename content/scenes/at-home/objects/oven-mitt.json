@@ -28,5 +28,15 @@
   "credit": "Isa Lousberg, Tiny Treats Charming Kitchen, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "オーブンミトン",
+      "example": "オーブンミトンをつけてください。"
+    },
+    "ko": {
+      "word": "오븐 장갑",
+      "example": "오븐 장갑을 끼세요."
+    }
   }
 }

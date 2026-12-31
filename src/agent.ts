@@ -20,7 +20,7 @@ export async function initAgent(host: Host) {
   /* ---------- 交给 Agent ---------- */
   function handoff(kind: Kind = 'words', object = '') {
     if (info.task?.state === 'waiting' && info.task.client) { drawer(true); toast('上一批还在做，等它做完，或先结束等待'); return }
-    const scene = host.scenes()[host.scene()], draft: Record<Kind, string> = { words: info.todo.filter((t) => !t.scene || t.scene === host.scene()).map((t) => t.word).join('、'), edit: '', new: '', remodel: '' }
+    const scene = host.scenes()[host.scene()], draft: Record<Kind, string> = { words: info.todo.filter((t) => !t.scene || t.scene === host.scene()).map((t) => t.word).join('、'), edit: '', new: '', remodel: '', lang: '' }
     const picked = new Set(object ? [object] : []), redo = kind === 'remodel', near = redo ? host.near(object) : []; let extra = '', saved: Record<string, boolean> = {}; try { saved = JSON.parse(localStorage.getItem('ts-scene.handoff2') || '{}') } catch { /* 用默认 */ }
     const on: Record<string, boolean> = { action: true, check: true, art: true, detail: false, web: true, ...saved, ...(redo ? { detail: true, check: true } : {}) }
     const shapes = Array.from({ length: 13 }, (_, i) => { const x = i * 34 + 17, h = 16 + Math.round(Math.abs(Math.sin(i * 1.9)) * 20), y = 52 - h, hot = [3, 4, 9].includes(i) ? ' class="hot"' : ''; return i % 3 === 0 ? `<g${hot}><path d="M${x - 10} ${y + 5}l10-5 10 5-10 5z"/><path d="M${x - 10} ${y + 5}v${h - 10}l10 5V${y + 10}z" opacity=".75"/><path d="M${x + 10} ${y + 5}v${h - 10}l-10 5V${y + 10}z" opacity=".5"/></g>` : i % 3 === 1 ? `<g${hot}><path d="M${x - 9} ${y + 4}v${h - 8}a9 4 0 0 0 18 0V${y + 4}z" opacity=".65"/><ellipse cx="${x}" cy="${y + 4}" rx="9" ry="4"/></g>` : `<circle${hot} cx="${x}" cy="42" r="9" opacity=".8"/>` }).join('')
@@ -123,5 +123,7 @@ export async function initAgent(host: Host) {
 
   if (info.task?.state !== 'waiting') shut = true // 旧任务的日志不自己弹出来，从更多菜单查看
   render(); if (!box.hidden) host.layout(); follow()
-  return { logs: () => drawer(true), hasLogs: () => !!info.task, handoff: async () => { info = { ...info, ...(await getInfo()) }; handoff() }, item, swap, tune, contentChanged: follow }
+  return { logs: () => drawer(true), hasLogs: () => !!info.task, handoff: async () => { info = { ...info, ...(await getInfo()) }; handoff() }, item, swap, tune, contentChanged: follow,
+    /** 这个场景缺译文：交给 Agent 补 */
+    async fill(scene: string, lang: string) { const r = await post<Info & { made: boolean }>('lang', { scene, lang }); if (r?.made) { info = { ...info, ...r }; shut = false; render(); host.layout() } } }
 }

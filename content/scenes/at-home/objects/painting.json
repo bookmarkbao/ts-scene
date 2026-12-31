@@ -30,5 +30,15 @@
       "at": [0, 0.085, 0.03]
     }
   ],
-  "credit": "Kay Lousberg, KayKit Furniture Bits, CC0"
+  "credit": "Kay Lousberg, KayKit Furniture Bits, CC0",
+  "lang": {
+    "ja": {
+      "word": "絵画",
+      "example": "この絵画が好きです。"
+    },
+    "ko": {
+      "word": "그림",
+      "example": "저는 이 그림이 좋아요."
+    }
+  }
 }

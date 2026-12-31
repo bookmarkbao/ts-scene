@@ -123,5 +123,15 @@
       "You play the record.",
       "You stop the record."
     ]
+  },
+  "lang": {
+    "ja": {
+      "word": "レコードプレーヤー",
+      "example": "このレコードプレーヤーはまだ動きます。"
+    },
+    "ko": {
+      "word": "레코드플레이어",
+      "example": "이 레코드플레이어는 아직 작동해요."
+    }
   }
 }

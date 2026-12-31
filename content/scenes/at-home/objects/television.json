@@ -80,5 +80,15 @@
       "You turn on the television.",
       "You turn off the television."
     ]
+  },
+  "lang": {
+    "ja": {
+      "word": "テレビ",
+      "example": "夕食のあとにテレビを見ます。"
+    },
+    "ko": {
+      "word": "텔레비전",
+      "example": "우리는 저녁을 먹고 텔레비전을 봐요."
+    }
   }
 }

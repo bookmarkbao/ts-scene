@@ -27,5 +27,15 @@
   "credit": "Kenney, Kenney Food Kit, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "ブロッコリー",
+      "example": "ブロッコリーを食べなさい。"
+    },
+    "ko": {
+      "word": "브로콜리",
+      "example": "브로콜리를 먹으렴."
+    }
   }
 }

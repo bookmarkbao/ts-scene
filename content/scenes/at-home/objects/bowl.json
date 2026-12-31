@@ -27,5 +27,15 @@
   "credit": "Kay Lousberg, KayKit Restaurant Bits, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "ボウル",
+      "example": "ご飯を1杯食べました。"
+    },
+    "ko": {
+      "word": "그릇",
+      "example": "밥을 한 그릇 먹었어요."
+    }
   }
 }

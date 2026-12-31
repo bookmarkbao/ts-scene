@@ -27,5 +27,15 @@
   "credit": "Kenney, Kenney Food Kit, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "オレンジ",
+      "example": "私は毎日オレンジを食べます。"
+    },
+    "ko": {
+      "word": "오렌지",
+      "example": "저는 매일 오렌지를 하나 먹어요."
+    }
   }
 }

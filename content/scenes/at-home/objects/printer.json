@@ -93,5 +93,15 @@
       "You turn on the printer.",
       "You turn off the printer."
     ]
+  },
+  "lang": {
+    "ja": {
+      "word": "プリンター",
+      "example": "プリンターの紙が切れました。"
+    },
+    "ko": {
+      "word": "프린터",
+      "example": "프린터에 종이가 떨어졌어요."
+    }
   }
 }

@@ -60,5 +60,15 @@
     "say": [
       "You make the bed. The blanket is smooth."
     ]
+  },
+  "lang": {
+    "ja": {
+      "word": "毛布",
+      "example": "毛布がもう1枚必要です。"
+    },
+    "ko": {
+      "word": "담요",
+      "example": "담요가 하나 더 필요해요."
+    }
   }
 }

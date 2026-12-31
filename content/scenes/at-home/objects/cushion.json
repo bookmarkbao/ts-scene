@@ -36,5 +36,15 @@
   "credit": "Kay Lousberg, KayKit Furniture Bits, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "クッション",
+      "example": "このクッションはとても柔らかいです。"
+    },
+    "ko": {
+      "word": "쿠션",
+      "example": "이 쿠션은 아주 푹신해요."
+    }
   }
 }

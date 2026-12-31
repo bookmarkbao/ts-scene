@@ -52,5 +52,15 @@
       "You turn on the toaster.",
       "You turn off the toaster."
     ]
+  },
+  "lang": {
+    "ja": {
+      "word": "トースター",
+      "example": "パンをトースターに入れてください。"
+    },
+    "ko": {
+      "word": "토스터",
+      "example": "빵을 토스터에 넣으세요."
+    }
   }
 }

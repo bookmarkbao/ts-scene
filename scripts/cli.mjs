@@ -1,3 +1,4 @@
+import { langIds, langName, missing, missingUi } from './lang.mjs'
 import { addScene, addWords, check, load, relayout, toId } from './lib.mjs'
 
 const [cmd, ...args] = process.argv.slice(2), db = load()
@@ -23,6 +24,9 @@ if (cmd === 'add') {
 } else if (cmd === 'list') {
   for (const [id, s] of Object.entries(db.scenes)) console.log(`${id}（${s.zh}）：${[...new Set(s.items.filter((i) => !s.objects[i.object].fixed).map((i) => s.objects[i.object].word))].join(', ')}`)
   console.log(`\n物件库 ${Object.keys(db.library).length} 个；待做：${db.todo.map((t) => t.word).join(', ') || '无'}`)
+} else if (cmd === 'lang') {
+  // 每种语言还缺多少译文。补的办法：在 Claude Code 里说「把日语译文补齐」，它会用 scene_lang_read / scene_lang_save
+  for (const l of args.length ? args : langIds(db.root)) { const ui = missingUi(db.root, l); console.log(`${langName(l)}（${l}）：界面缺 ${ui.length} 句${ui.length ? `（${ui.slice(0, 5).join('、')}…）` : ''}；${Object.keys(db.scenes).map((id) => { const m = missing(db, id, l); return `${id} 缺 ${m.length} 句${m.length ? `（${m.slice(0, 3).map(([k]) => k).join('、')}…）` : ''}` }).join('；')}`) }
 } else if (cmd === 'check') {
   const errs = check(db); if (errs.length) { console.log(errs.join('\n')); process.exit(1) } console.log(`内容没问题：物件库 ${Object.keys(db.library).length} 个，${Object.keys(db.scenes).length} 个场景`)
-} else console.log('命令：add | scene | layout | list | check')
+} else console.log('命令：add | scene | layout | list | lang | check')

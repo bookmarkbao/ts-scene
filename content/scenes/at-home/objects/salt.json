@@ -27,5 +27,15 @@
   "credit": "Kenney, Kenney Food Kit, CC0",
   "action": {
     "type": "pick"
+  },
+  "lang": {
+    "ja": {
+      "word": "塩",
+      "example": "塩を取ってください。"
+    },
+    "ko": {
+      "word": "소금",
+      "example": "소금 좀 건네주세요."
+    }
   }
 }

@@ -111,5 +111,15 @@
       "You turn on the vacuum cleaner.",
       "You turn off the vacuum cleaner."
     ]
+  },
+  "lang": {
+    "ja": {
+      "word": "掃除機",
+      "example": "掃除機はうるさいです。"
+    },
+    "ko": {
+      "word": "청소기",
+      "example": "청소기가 시끄러워요."
+    }
   }
 }
