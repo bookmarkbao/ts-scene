@@ -1,0 +1,42 @@
+{
+  "word": "apple",
+  "zh": "苹果",
+  "ipa": "/ˈæpəl/",
+  "example": {
+    "en": "An apple a day keeps the doctor away.",
+    "zh": "一天一苹果，医生远离我。"
+  },
+  "scenes": [
+    "kitchen"
+  ],
+  "place": {
+    "on": [
+      "table",
+      "counter"
+    ]
+  },
+  "action": {
+    "type": "pick"
+  },
+  "parts": [
+    {
+      "shape": "sphere",
+      "size": [0.085, 0.078, 0.085],
+      "at": [0, 0, 0],
+      "color": "#c93a34"
+    },
+    {
+      "shape": "cyl",
+      "size": [0.008, 0.03, 0.008],
+      "at": [0, 0.07, 0],
+      "color": "#5a3a24"
+    },
+    {
+      "shape": "sphere",
+      "size": [0.035, 0.006, 0.018],
+      "at": [0.018, 0.09, 0],
+      "color": "#5c9a45",
+      "rot": [0, 0, 20]
+    }
+  ]
+}

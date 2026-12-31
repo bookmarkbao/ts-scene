@@ -1,0 +1,139 @@
+{
+  "title": "Café",
+  "zh": "咖啡馆",
+  "room": {
+    "w": 5,
+    "d": 4,
+    "h": 2.6,
+    "floor": "wood",
+    "wall": "#efe4d2",
+    "wainscot": "#b98d6a",
+    "windows": [
+      {
+        "wall": "left",
+        "at": 2.2,
+        "w": 1.7,
+        "h": 1.35,
+        "y": 0.95
+      }
+    ]
+  },
+  "items": [
+    {
+      "object": "counter",
+      "at": [2.9, 0, 0.95],
+      "ry": 0,
+      "pin": true
+    },
+    {
+      "object": "shelf",
+      "at": [1.2, 1.45, 0.15],
+      "ry": 0,
+      "pin": true
+    },
+    {
+      "object": "table",
+      "at": [1.6, 0, 2.75],
+      "ry": 0,
+      "pin": true
+    },
+    {
+      "object": "chair",
+      "at": [1.25, 0, 2.12],
+      "ry": 0,
+      "pin": true
+    },
+    {
+      "object": "chair",
+      "at": [1.95, 0, 3.4],
+      "ry": 180,
+      "pin": true
+    },
+    {
+      "object": "chair",
+      "at": [3.9, 0, 2.6],
+      "ry": -90,
+      "pin": true
+    },
+    {
+      "object": "coffee-machine",
+      "at": [1.84, 0.91, 0.81],
+      "ry": 0
+    },
+    {
+      "object": "cake",
+      "at": [2.28, 0.91, 1.13],
+      "ry": 0
+    },
+    {
+      "object": "milk",
+      "at": [2.24, 0.91, 0.73],
+      "ry": 0
+    },
+    {
+      "object": "mug",
+      "at": [1.01, 0.75, 3.06],
+      "ry": 0
+    },
+    {
+      "object": "lamp",
+      "at": [0.69, 1.65, 0.15],
+      "ry": 0
+    },
+    {
+      "object": "book",
+      "at": [1.05, 1.65, 0.15],
+      "ry": 0
+    },
+    {
+      "object": "menu",
+      "at": [2.55, 1.35, 0.02],
+      "ry": 0
+    },
+    {
+      "object": "painting",
+      "at": [3.65, 1.37, 0.02],
+      "ry": 0
+    },
+    {
+      "object": "plant",
+      "at": [0.95, 0, 0.45],
+      "ry": 0
+    },
+    {
+      "object": "bread",
+      "at": [2.72, 0.91, 1.17],
+      "ry": 0
+    },
+    {
+      "object": "plate",
+      "at": [1.41, 0.75, 2.98],
+      "ry": 0
+    },
+    {
+      "object": "umbrella",
+      "at": [2.95, 0, 1.85],
+      "ry": 0
+    },
+    {
+      "object": "laptop",
+      "at": [1.81, 0.75, 2.58],
+      "ry": 0
+    },
+    {
+      "object": "charging-cable",
+      "at": [1.81, 0.75, 3.02],
+      "ry": 0
+    },
+    {
+      "object": "outlet",
+      "at": [0.005, 0.372, 1.85],
+      "ry": 90
+    },
+    {
+      "object": "waiter",
+      "at": [3.05, 0, 3.35],
+      "ry": 0
+    }
+  ]
+}

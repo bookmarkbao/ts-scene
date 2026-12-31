@@ -1,0 +1,10 @@
+node_modules
+dist
+shots
+.DS_Store
+.agent
+.models
+artifacts
+.env
+.env.*
+.data

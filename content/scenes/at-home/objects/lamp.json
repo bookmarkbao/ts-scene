@@ -1,0 +1,48 @@
+{
+  "word": "lamp",
+  "zh": "灯",
+  "ipa": "/læmp/",
+  "example": {
+    "en": "Turn on the lamp and read.",
+    "zh": "打开灯看书。"
+  },
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "home": {
+    "at": [2.2, 0, 4.979]
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/quaternius-house-light-stand1.glb",
+      "size": [0.4157, 1.61, 0.4372]
+    },
+    {
+      "shape": "loft",
+      "color": "#ffe9a8",
+      "open": true,
+      "rings": [
+        [1.28, 0.43, 0.43],
+        [1.6, 0.33, 0.33]
+      ],
+      "opacity": 0.55,
+      "glow": 1,
+      "when": "on"
+    }
+  ],
+  "credit": "Quaternius, Quaternius Ultimate House Interior Pack, CC0",
+  "action": {
+    "type": "toggle",
+    "label": [
+      "Turn on",
+      "Turn off"
+    ],
+    "say": [
+      "You turn on the lamp.",
+      "You turn off the lamp."
+    ]
+  }
+}

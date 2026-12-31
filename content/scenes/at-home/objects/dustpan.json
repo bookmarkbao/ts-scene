@@ -1,0 +1,36 @@
+{
+  "word": "dustpan",
+  "zh": "簸箕",
+  "ipa": "/ˈdʌstpæn/",
+  "example": {
+    "en": "Hold the dustpan for me.",
+    "zh": "帮我拿着簸箕。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "action": {
+    "type": "pick"
+  },
+  "mesh": {
+    "v": 48,
+    "i": 72,
+    "scale": 0.000012207403790398877
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 48],
+      "i": [0, 72],
+      "size": [0.3, 0.4, 0.04],
+      "at": [0, 0, 0]
+    }
+  ],
+  "home": {
+    "at": [9.5, 0.62, 4.49]
+  }
+}

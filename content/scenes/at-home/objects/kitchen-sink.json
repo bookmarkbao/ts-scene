@@ -1,0 +1,126 @@
+{
+  "word": "kitchen sink",
+  "zh": "厨房水槽",
+  "ipa": "/ˌkɪtʃɪn ˈsɪŋk/",
+  "example": {
+    "en": "The dishes are in the kitchen sink.",
+    "zh": "碗在厨房水槽里。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [11.639, 0.89, 6.29],
+    "on": "countertop",
+    "ry": -90
+  },
+  "parts": [
+    {
+      "shape": "loft",
+      "color": "#a3abb0",
+      "wall": 0.012,
+      "smooth": false,
+      "rings": [
+        [0.02, 0.34, 0.28, 0, 0.03, 0.25],
+        [0.05, 0.38, 0.32, 0, 0.03, 0.25],
+        [0.075, 0.44, 0.36, 0, 0.03, 0.22]
+      ],
+      "metal": 0.55,
+      "gloss": 0.55
+    },
+    {
+      "shape": "loft",
+      "color": "#b4bbc0",
+      "wall": 0.03,
+      "open": true,
+      "rings": [
+        [0.055, 0.52, 0.44, 0, 0.03, 0.2],
+        [0.075, 0.53, 0.45, 0, 0.03, 0.2]
+      ],
+      "metal": 0.55,
+      "gloss": 0.55
+    },
+    {
+      "shape": "cyl",
+      "color": "#6b7276",
+      "size": [0.06, 0.004, 0.06],
+      "at": [0, 0.034, 0.03]
+    },
+    {
+      "shape": "cyl",
+      "color": "#a3abb0",
+      "size": [0.05, 0.03, 0.05],
+      "at": [0, 0.075, -0.2],
+      "metal": 0.55,
+      "gloss": 0.55
+    },
+    {
+      "shape": "tube",
+      "color": "#a3abb0",
+      "points": [
+        [0, 0.09, -0.2],
+        [0, 0.24, -0.2],
+        [0, 0.33, -0.17],
+        [0, 0.355, -0.1],
+        [0, 0.33, -0.04],
+        [0, 0.28, -0.03]
+      ],
+      "thick": [0.026, 0.024, 0.022, 0.022, 0.022, 0.026],
+      "metal": 0.55,
+      "gloss": 0.55
+    },
+    {
+      "shape": "tube",
+      "color": "#a3abb0",
+      "points": [
+        [0, 0.12, -0.2],
+        [0.05, 0.13, -0.2],
+        [0.09, 0.15, -0.2]
+      ],
+      "thick": [0.016, 0.014, 0.018],
+      "metal": 0.55,
+      "gloss": 0.55
+    },
+    {
+      "shape": "cyl",
+      "color": "#aeb4b8",
+      "size": [0.03, 0.02, 0.03],
+      "at": [0, 0.262, -0.03],
+      "metal": 0.55,
+      "gloss": 0.55
+    },
+    {
+      "shape": "cyl",
+      "color": "#a9dcf0",
+      "size": [0.016, 0.225, 0.016],
+      "at": [0, 0.04, -0.03],
+      "opacity": 0.8,
+      "when": "on"
+    },
+    {
+      "shape": "loft",
+      "color": "#8cc7dc",
+      "rings": [
+        [0.036, 0.33, 0.27, 0, 0.03, 0.25],
+        [0.04, 0.33, 0.27, 0, 0.03, 0.25]
+      ],
+      "gloss": 0.9,
+      "when": "on"
+    }
+  ],
+  "action": {
+    "type": "toggle",
+    "label": [
+      "Turn on the water",
+      "Turn off the water"
+    ],
+    "say": [
+      "You turn on the water.",
+      "You turn off the water."
+    ]
+  }
+}

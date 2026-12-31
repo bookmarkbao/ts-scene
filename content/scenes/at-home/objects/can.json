@@ -1,0 +1,32 @@
+{
+  "word": "can",
+  "zh": "罐头",
+  "ipa": "/kæn/",
+  "example": {
+    "en": "Open a can of beans.",
+    "zh": "开一罐豆子。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [7.196, 0.525, 9.84],
+    "on": "pantry",
+    "ry": 90
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kenney-food-can.glb",
+      "size": [0.1219, 0.13, 0.1219]
+    }
+  ],
+  "credit": "Kenney, Kenney Food Kit, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

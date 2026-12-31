@@ -1,0 +1,39 @@
+{
+  "word": "mirror",
+  "zh": "镜子",
+  "ipa": "/ˈmɪrər/",
+  "example": {
+    "en": "She is looking in the mirror.",
+    "zh": "她在照镜子。"
+  },
+  "show": "walk",
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [7.675, 0.35, 2.85],
+    "ry": -90
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/quaternius-house-bathroom-mirror1.glb",
+      "size": [0.7, 1.6, 0.06],
+      "stretch": true
+    },
+    {
+      "shape": "rbox",
+      "color": "#c9dde4",
+      "size": [0.56, 1.35, 0.03],
+      "at": [0, 0.135, 0.012],
+      "r": 0.002,
+      "gloss": 0.95,
+      "metal": 0.25
+    }
+  ],
+  "credit": "Quaternius, Quaternius Ultimate House Interior Pack, CC0"
+}

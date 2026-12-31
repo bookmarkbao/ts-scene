@@ -1,0 +1,129 @@
+{
+  "word": "toolbox",
+  "zh": "工具箱",
+  "ipa": "/ˈtuːlbɑːks/",
+  "example": {
+    "en": "The hammer is in the toolbox.",
+    "zh": "锤子在工具箱里。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "holds": true,
+  "home": {
+    "at": [8.06, 0.7, 2.735],
+    "on": "cabinet-2",
+    "ry": 90
+  },
+  "parts": [
+    {
+      "shape": "loft",
+      "color": "#cf3f36",
+      "smooth": false,
+      "gloss": 0.35,
+      "rings": [
+        [0, 0.52, 0.24, 0, 0, 0.12],
+        [0.135, 0.55, 0.27, 0, 0, 0.12]
+      ]
+    },
+    {
+      "shape": "rbox",
+      "color": "#33373b",
+      "size": [0.515, 0.008, 0.235],
+      "at": [0, 0.13, 0],
+      "r": 0.002
+    },
+    {
+      "shape": "rbox",
+      "color": "#c5cacd",
+      "size": [0.05, 0.06, 0.018],
+      "at": [-0.15, 0.075, 0.128],
+      "r": 0.004,
+      "metal": 0.55,
+      "gloss": 0.55
+    },
+    {
+      "shape": "rbox",
+      "color": "#c5cacd",
+      "size": [0.05, 0.06, 0.018],
+      "at": [0.15, 0.075, 0.128],
+      "r": 0.004,
+      "metal": 0.55,
+      "gloss": 0.55
+    },
+    {
+      "shape": "loft",
+      "color": "#cf3f36",
+      "smooth": false,
+      "gloss": 0.35,
+      "rings": [
+        [0.142, 0.555, 0.275, 0, 0, 0.12],
+        [0.2, 0.555, 0.275, 0, 0, 0.12],
+        [0.24, 0.46, 0.17, 0, 0, 0.12]
+      ],
+      "name": "lid"
+    },
+    {
+      "shape": "rbox",
+      "color": "#a8322b",
+      "size": [0.56, 0.012, 0.28],
+      "at": [0, 0.146, 0],
+      "r": 0.003,
+      "name": "lid"
+    },
+    {
+      "shape": "rbox",
+      "color": "#c5cacd",
+      "size": [0.05, 0.04, 0.012],
+      "at": [-0.15, 0.15, 0.136],
+      "r": 0.003,
+      "name": "lid",
+      "metal": 0.55,
+      "gloss": 0.55
+    },
+    {
+      "shape": "rbox",
+      "color": "#c5cacd",
+      "size": [0.05, 0.04, 0.012],
+      "at": [0.15, 0.15, 0.136],
+      "r": 0.003,
+      "name": "lid",
+      "metal": 0.55,
+      "gloss": 0.55
+    },
+    {
+      "shape": "tube",
+      "color": "#2b2e33",
+      "points": [
+        [-0.1, 0.235, 0],
+        [-0.09, 0.262, 0],
+        [0.09, 0.262, 0],
+        [0.1, 0.235, 0]
+      ],
+      "thick": 0.022,
+      "name": "lid"
+    }
+  ],
+  "action": {
+    "type": "open",
+    "label": [
+      "Open",
+      "Close"
+    ],
+    "say": [
+      "You open the toolbox.",
+      "You close the toolbox."
+    ],
+    "move": [
+      {
+        "part": "lid",
+        "pivot": [0, 0.142, -0.135],
+        "rot": [-98, 0, 0]
+      }
+    ]
+  }
+}

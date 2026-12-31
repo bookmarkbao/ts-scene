@@ -1,0 +1,37 @@
+{
+  "word": "fabric softener",
+  "zh": "柔顺剂",
+  "ipa": "/ˈfæbrɪk ˌsɔːfnər/",
+  "example": {
+    "en": "Add some fabric softener.",
+    "zh": "加点柔顺剂。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "action": {
+    "type": "pick"
+  },
+  "mesh": {
+    "v": 190,
+    "i": 552,
+    "scale": 0.00000915555284279916
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 190],
+      "i": [0, 552],
+      "size": [0.144, 0.3, 0.144],
+      "at": [0, 0, 0]
+    }
+  ],
+  "home": {
+    "at": [8.2, 0.1, 1.18],
+    "on": "cabinet"
+  }
+}

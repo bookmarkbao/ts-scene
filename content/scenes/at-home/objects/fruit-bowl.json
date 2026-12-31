@@ -1,0 +1,30 @@
+{
+  "word": "fruit bowl",
+  "zh": "水果碗",
+  "ipa": "/ˈfruːt boʊl/",
+  "example": {
+    "en": "Take an apple from the fruit bowl.",
+    "zh": "从水果碗里拿个苹果。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "holds": true,
+  "home": {
+    "at": [9.84, 0.91, 6.86],
+    "on": "kitchen-island"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kaykit-restaurant-bowl.glb",
+      "size": [0.4, 0.1, 0.4],
+      "stretch": true
+    }
+  ],
+  "credit": "Kay Lousberg, KayKit Restaurant Bits, CC0"
+}

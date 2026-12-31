@@ -1,0 +1,31 @@
+{
+  "word": "milk",
+  "zh": "牛奶",
+  "ipa": "/mɪlk/",
+  "example": {
+    "en": "I drink milk every morning.",
+    "zh": "我每天早上喝牛奶。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [8.06, 1.195, 4.86],
+    "on": "fridge"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kenney-food-carton.glb",
+      "size": [0.0934, 0.24, 0.0934]
+    }
+  ],
+  "credit": "Kenney, Kenney Food Kit, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

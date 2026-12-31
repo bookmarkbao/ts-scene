@@ -1,0 +1,31 @@
+{
+  "word": "apple",
+  "zh": "苹果",
+  "ipa": "/ˈæpl/",
+  "example": {
+    "en": "She ate an apple.",
+    "zh": "她吃了一个苹果。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [10.101, 0.75, 8.722],
+    "on": "table-2"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kenney-food-apple.glb",
+      "size": [0.12, 0.1169, 0.12]
+    }
+  ],
+  "credit": "Kenney, Kenney Food Kit, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

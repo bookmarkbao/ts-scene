@@ -1,0 +1,31 @@
+{
+  "word": "bushes",
+  "zh": "灌木丛",
+  "ipa": "/ˈbʊʃɪz/",
+  "example": {
+    "en": "The ball is in the bushes.",
+    "zh": "球在灌木丛里。"
+  },
+  "far": true,
+  "show": "walk",
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "mesh": {
+    "v": 248,
+    "i": 1440,
+    "scale": 0.0003097628711813526
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 248],
+      "i": [0, 1440],
+      "size": [1.8, 1.6, 20.3],
+      "at": [0, 0, 0],
+      "shadow": false
+    }
+  ]
+}

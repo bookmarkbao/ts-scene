@@ -1,0 +1,40 @@
+{
+  "word": "cutting board",
+  "zh": "切菜板",
+  "ipa": "/ˈkʌtɪŋ bɔːrd/",
+  "example": {
+    "en": "Cut the onion on the cutting board.",
+    "zh": "在切菜板上切洋葱。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [9.321, 0.91, 6.861],
+    "on": "kitchen-island"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/tiny-kitchen-cuttingboard.glb",
+      "size": [0.5, 0.024, 0.3],
+      "stretch": true
+    }
+  ],
+  "credit": "Isa Lousberg, Tiny Treats Charming Kitchen, CC0",
+  "action": {
+    "type": "pick"
+  },
+  "surfaces": [
+    {
+      "kind": "seat",
+      "y": 0.022,
+      "x": [-0.231, 0.229],
+      "z": [-0.14, 0.138]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "word": "light switch",
+  "zh": "电灯开关",
+  "ipa": "/ˈlaɪt swɪtʃ/",
+  "example": {
+    "en": "The light switch is by the door.",
+    "zh": "电灯开关在门边。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [6.675, 1.1, 7.84],
+    "ry": -90
+  },
+  "parts": [
+    {
+      "shape": "rbox",
+      "color": "#f7f6f1",
+      "size": [0.082, 0.12, 0.01],
+      "at": [0, 0, 0],
+      "r": 0.004,
+      "gloss": 0.4
+    },
+    {
+      "shape": "rbox",
+      "color": "#ffffff",
+      "size": [0.034, 0.062, 0.012],
+      "at": [0, 0.029, 0.007],
+      "r": 0.004,
+      "rot": [8, 0, 0],
+      "when": "off"
+    },
+    {
+      "shape": "rbox",
+      "color": "#ffffff",
+      "size": [0.034, 0.062, 0.012],
+      "at": [0, 0.029, 0.007],
+      "r": 0.004,
+      "rot": [-8, 0, 0],
+      "when": "on"
+    },
+    {
+      "shape": "sphere",
+      "color": "#7ee29a",
+      "size": [0.006, 0.006, 0.004],
+      "at": [0, 0.1, 0.005],
+      "glow": 1,
+      "when": "on"
+    }
+  ],
+  "action": {
+    "type": "toggle",
+    "label": [
+      "Turn on",
+      "Turn off"
+    ],
+    "say": [
+      "You turn on the light.",
+      "You turn off the light."
+    ]
+  }
+}

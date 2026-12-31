@@ -1,0 +1,32 @@
+{
+  "word": "chocolate",
+  "zh": "巧克力",
+  "ipa": "/ˈtʃɔːklət/",
+  "example": {
+    "en": "This chocolate is dark.",
+    "zh": "这块巧克力是黑巧克力。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [7.199, 0.525, 9.65],
+    "on": "pantry",
+    "ry": 90
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kenney-food-chocolate-wrapper.glb",
+      "size": [0.17, 0.0378, 0.1176]
+    }
+  ],
+  "credit": "Kenney, Kenney Food Kit, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

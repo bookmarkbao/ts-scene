@@ -1,0 +1,31 @@
+{
+  "word": "bell pepper",
+  "zh": "甜椒",
+  "ipa": "/ˈbel ˌpepər/",
+  "example": {
+    "en": "The bell pepper is red.",
+    "zh": "这个甜椒是红的。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [8.55, 0.235, 4.87],
+    "on": "fridge"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kenney-food-paprika.glb",
+      "size": [0.1097, 0.13, 0.1097]
+    }
+  ],
+  "credit": "Kenney, Kenney Food Kit, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

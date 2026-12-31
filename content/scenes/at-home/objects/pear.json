@@ -1,0 +1,31 @@
+{
+  "word": "pear",
+  "zh": "梨",
+  "ipa": "/per/",
+  "example": {
+    "en": "The pear is soft and sweet.",
+    "zh": "这个梨又软又甜。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [9.86, 0.915, 6.78],
+    "on": "kitchen-island"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kenney-food-pear.glb",
+      "size": [0.1013, 0.14, 0.1013]
+    }
+  ],
+  "credit": "Kenney, Kenney Food Kit, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

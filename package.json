@@ -1,0 +1,36 @@
+{
+  "name": "ts-scene",
+  "private": true,
+  "version": "0.7.0",
+  "type": "module",
+  "description": "图舌场景：给单词就能加进场景的英语学习引擎（Three.js，手机优先）",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run check && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "start": "node --env-file-if-exists=.env server/index.mjs",
+    "add": "node scripts/cli.mjs add",
+    "scene": "node scripts/cli.mjs scene",
+    "layout": "node scripts/cli.mjs layout",
+    "check": "node scripts/cli.mjs check",
+    "list": "node scripts/cli.mjs list",
+    "shot": "node scripts/shot.mjs",
+    "models": "node scripts/models-cli.mjs",
+    "test": "node --test \"scripts/*.test.mjs\""
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "three": "^0.188.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

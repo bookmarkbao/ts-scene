@@ -1,0 +1,40 @@
+{
+  "word": "postcard",
+  "zh": "明信片",
+  "ipa": "/ˈpoʊstkɑːrd/",
+  "example": {
+    "en": "I got a postcard from Paris.",
+    "zh": "我收到一张巴黎寄来的明信片。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [0.414, 0.76, 7.201],
+    "on": "table",
+    "ry": 90
+  },
+  "parts": [
+    {
+      "shape": "rbox",
+      "color": "#ffffff",
+      "size": [0.2, 0.004, 0.14],
+      "at": [0, 0, 0],
+      "r": 0.001
+    },
+    {
+      "shape": "image",
+      "src": "images/h-post.svg",
+      "size": [0.19, 0.13, 0],
+      "at": [0, -0.0604, 0],
+      "rot": [-90, 0, 0]
+    }
+  ],
+  "action": {
+    "type": "pick"
+  }
+}

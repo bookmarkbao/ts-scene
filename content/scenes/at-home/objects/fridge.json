@@ -1,0 +1,175 @@
+{
+  "word": "fridge",
+  "zh": "冰箱",
+  "ipa": "/frɪdʒ/",
+  "example": {
+    "en": "The milk is in the fridge.",
+    "zh": "牛奶在冰箱里。"
+  },
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "holds": true,
+  "home": {
+    "at": [8.37, 0.04, 5.117]
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kaykit-restaurant-fridge-a.glb",
+      "size": [0.92, 1.86, 0.98],
+      "stretch": true,
+      "at": [0, 0, 0]
+    },
+    {
+      "shape": "rbox",
+      "size": [0.51, 0.019, 0.085],
+      "at": [0, 1.625, -0.015],
+      "r": 0.006,
+      "color": "#dbe5e3",
+      "gloss": 0.4
+    },
+    {
+      "shape": "rbox",
+      "size": [0.49, 0.009, 0.06],
+      "at": [0, 1.618, -0.015],
+      "r": 0.004,
+      "color": "#e1f8ff",
+      "gloss": 0.4,
+      "when": "on",
+      "glow": 0.75
+    },
+    {
+      "shape": "rbox",
+      "size": [0.42, 0.019, 0.085],
+      "at": [0, 1.073, -0.015],
+      "r": 0.006,
+      "color": "#dbe5e3",
+      "gloss": 0.4
+    },
+    {
+      "shape": "rbox",
+      "size": [0.39999999999999997, 0.009, 0.06],
+      "at": [0, 1.066, -0.015],
+      "r": 0.004,
+      "color": "#e1f8ff",
+      "gloss": 0.4,
+      "when": "on",
+      "glow": 0.75
+    },
+    {
+      "shape": "rbox",
+      "size": [0.34, 0.019, 0.085],
+      "at": [0, 0.688, -0.015],
+      "r": 0.006,
+      "color": "#dbe5e3",
+      "gloss": 0.4
+    },
+    {
+      "shape": "rbox",
+      "size": [0.32, 0.009, 0.06],
+      "at": [0, 0.6809999999999999, -0.015],
+      "r": 0.004,
+      "color": "#e1f8ff",
+      "gloss": 0.4,
+      "when": "on",
+      "glow": 0.75
+    },
+    {
+      "shape": "rbox",
+      "size": [0.55, 0.052, 0.074],
+      "at": [0, 1.0999999999999999, 0.144],
+      "r": 0.012,
+      "color": "#729998",
+      "gloss": 0.4,
+      "metal": 0.23
+    },
+    {
+      "shape": "rbox",
+      "size": [0.312, 0.048, 0.009],
+      "at": [0, 1.1019999999999999, 0.184],
+      "r": 0.007,
+      "color": "#e7f5f5",
+      "gloss": 0.4
+    },
+    {
+      "shape": "image",
+      "size": [0.29, 0.043, 0],
+      "at": [0, 1.105, 0.1895],
+      "src": "images/fridge-thermostat.svg"
+    },
+    {
+      "shape": "rbox",
+      "size": [0.072, 0.006, 0.006],
+      "at": [-0.213, 1.123, 0.18],
+      "r": 0.006,
+      "color": "#a7c2c2",
+      "gloss": 0.4
+    },
+    {
+      "shape": "rbox",
+      "size": [0.072, 0.006, 0.006],
+      "at": [0.213, 1.123, 0.18],
+      "r": 0.006,
+      "color": "#a7c2c2",
+      "gloss": 0.4
+    },
+    {
+      "shape": "rbox",
+      "size": [0.694, 0.022, 0.075],
+      "at": [0, 0.701, 0.106],
+      "r": 0.006,
+      "color": "#a9c4c6",
+      "gloss": 0.4,
+      "metal": 0.34
+    },
+    {
+      "shape": "rbox",
+      "size": [0.672, 0.009, 0.009],
+      "at": [0, 0.714, 0.142],
+      "r": 0.003,
+      "color": "#e7f4f5",
+      "gloss": 0.4
+    },
+    {
+      "shape": "rbox",
+      "size": [0.665, 0.013, 0.047],
+      "r": 0.005,
+      "color": "#94adac",
+      "at": [0, 0.731, 0.104],
+      "metal": 0.25
+    },
+    {
+      "shape": "rbox",
+      "size": [0.663, 0.005, 0.047],
+      "r": 0.002,
+      "color": "#70898d",
+      "at": [0, 0.726, 0.104]
+    }
+  ],
+  "credit": "Kay Lousberg, KayKit Restaurant Bits, CC0",
+  "action": {
+    "type": "open",
+    "label": [
+      "Open",
+      "Close"
+    ],
+    "say": [
+      "You open the fridge.",
+      "You close the fridge."
+    ],
+    "move": [
+      {
+        "part": "fridge_A_door_bottom",
+        "rot": [0, 115, 0]
+      },
+      {
+        "part": "fridge_A_door_top",
+        "rot": [0, 115, 0]
+      }
+    ],
+    "start": false
+  }
+}

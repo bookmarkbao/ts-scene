@@ -1,0 +1,27 @@
+{
+  "word": "rug",
+  "zh": "小地毯",
+  "ipa": "/rʌɡ/",
+  "example": {
+    "en": "The cat sleeps on the rug.",
+    "zh": "猫睡在地毯上。"
+  },
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "thru": true,
+  "home": {
+    "at": [2.755, 0, 1.915]
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kaykit-furniture-rug-rectangle-stripes-b.glb",
+      "size": [2.87, 0.02, 2.03],
+      "stretch": true
+    }
+  ],
+  "credit": "Kay Lousberg, KayKit Furniture Bits, CC0"
+}

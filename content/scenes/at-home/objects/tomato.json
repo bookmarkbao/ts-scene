@@ -1,0 +1,39 @@
+{
+  "word": "tomato",
+  "zh": "番茄",
+  "ipa": "/təˈmeɪtoʊ/",
+  "example": {
+    "en": "Cut the tomato in half.",
+    "zh": "把番茄切成两半。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [8.62, 0.235, 5.08],
+    "on": "fridge"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kaykit-restaurant-food-ingredient-tomato.glb",
+      "size": [0.088, 0.0821, 0.088],
+      "at": [-0.048, 0, 0]
+    },
+    {
+      "shape": "model",
+      "src": "models/kaykit-restaurant-food-ingredient-tomato.glb",
+      "size": [0.088, 0.0821, 0.088],
+      "at": [0.048, 0, 0.008],
+      "turn": 90
+    }
+  ],
+  "credit": "Kay Lousberg, KayKit Restaurant Bits, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

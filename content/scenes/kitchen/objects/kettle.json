@@ -1,0 +1,67 @@
+{
+  "word": "kettle",
+  "zh": "水壶",
+  "ipa": "/ˈketl/",
+  "example": {
+    "en": "The kettle is boiling.",
+    "zh": "水壶里的水开了。"
+  },
+  "scenes": [
+    "kitchen"
+  ],
+  "place": {
+    "on": [
+      "counter"
+    ]
+  },
+  "action": {
+    "type": "toggle",
+    "label": [
+      "Turn on",
+      "Turn off"
+    ],
+    "say": [
+      "You turn on the kettle.",
+      "You turn off the kettle."
+    ]
+  },
+  "parts": [
+    {
+      "shape": "lathe",
+      "profile": [
+        [0, 0],
+        [0.09, 0],
+        [0.095, 0.03],
+        [0.065, 0.2],
+        [0, 0.21]
+      ],
+      "at": [0, 0, 0],
+      "color": "#2f6fc0"
+    },
+    {
+      "shape": "sphere",
+      "size": [0.035, 0.035, 0.035],
+      "at": [0, 0.205, 0],
+      "color": "#2b3036"
+    },
+    {
+      "shape": "tube",
+      "points": [
+        [0.07, 0.17, 0],
+        [0.15, 0.15, 0],
+        [0.13, 0.04, 0]
+      ],
+      "thick": 0.022,
+      "color": "#2b3036"
+    },
+    {
+      "shape": "tube",
+      "points": [
+        [-0.075, 0.12, 0],
+        [-0.13, 0.18, 0]
+      ],
+      "thick": 0.025,
+      "color": "#2f6fc0"
+    }
+  ]
+}

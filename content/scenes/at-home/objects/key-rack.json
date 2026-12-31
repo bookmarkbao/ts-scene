@@ -1,0 +1,35 @@
+{
+  "word": "key rack",
+  "zh": "钥匙架",
+  "ipa": "/ˈkiː ræk/",
+  "example": {
+    "en": "Hang your keys on the key rack.",
+    "zh": "把钥匙挂在钥匙架上。"
+  },
+  "place": {
+    "on": [
+      "wall"
+    ],
+    "height": 1.55
+  },
+  "holds": true,
+  "thru": true,
+  "mesh": {
+    "v": 24,
+    "i": 36,
+    "scale": 0.000004882961516159555
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 24],
+      "i": [0, 36],
+      "size": [0.32, 0.1, 0.05],
+      "at": [0, 0, 0],
+      "face": [-5.52, -0.025, 0, 1]
+    }
+  ],
+  "home": {
+    "at": [5.52, 1.5, 0.025]
+  }
+}

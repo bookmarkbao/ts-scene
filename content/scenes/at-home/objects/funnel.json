@@ -1,0 +1,53 @@
+{
+  "word": "funnel",
+  "zh": "漏斗",
+  "ipa": "/ˈfʌnl/",
+  "example": {
+    "en": "Pour the oil through a funnel.",
+    "zh": "用漏斗倒油。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [8.289, 0.745, 9.997],
+    "on": "cart",
+    "ry": 180
+  },
+  "parts": [
+    {
+      "shape": "loft",
+      "color": "#4fa3b8",
+      "wall": 0.003,
+      "open": true,
+      "smooth": false,
+      "gloss": 0.4,
+      "rings": [
+        [0, 0.016, 0.016],
+        [0.034, 0.022, 0.022],
+        [0.09, 0.098, 0.098],
+        [0.1, 0.1, 0.1]
+      ]
+    },
+    {
+      "shape": "torus",
+      "color": "#6bb9cc",
+      "size": [0.104, 0.006, 0.104],
+      "at": [0, 0.096, 0]
+    },
+    {
+      "shape": "torus",
+      "color": "#4fa3b8",
+      "size": [0.024, 0.005, 0.03],
+      "at": [0.058, 0.08, 0],
+      "rot": [90, 0, 0]
+    }
+  ],
+  "action": {
+    "type": "pick"
+  }
+}

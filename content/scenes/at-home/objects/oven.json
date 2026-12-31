@@ -1,0 +1,46 @@
+{
+  "word": "oven",
+  "zh": "烤箱",
+  "ipa": "/ˈʌvn/",
+  "example": {
+    "en": "The chicken is in the oven.",
+    "zh": "鸡在烤箱里。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "holds": true,
+  "home": {
+    "at": [10.13, 0.1, 5.091]
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kaykit-restaurant-oven.glb",
+      "size": [0.66, 0.76, 0.681],
+      "stretch": true
+    }
+  ],
+  "credit": "Kay Lousberg, KayKit Restaurant Bits, CC0",
+  "action": {
+    "type": "open",
+    "label": [
+      "Open",
+      "Close"
+    ],
+    "say": [
+      "You open the oven.",
+      "You close the oven."
+    ],
+    "move": [
+      {
+        "part": "oven_door",
+        "rot": [84, 0, 0]
+      }
+    ]
+  }
+}

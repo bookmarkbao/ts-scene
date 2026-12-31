@@ -1,0 +1,42 @@
+{
+  "word": "table",
+  "zh": "桌子",
+  "ipa": "/ˈteɪbl/",
+  "example": {
+    "en": "We eat dinner at the table.",
+    "zh": "我们在桌边吃晚饭。"
+  },
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "home": {
+    "at": [0.51, 0, 7.575],
+    "ry": 90
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kaykit-furniture-table-medium-long.glb",
+      "size": [1.31, 0.76, 0.64],
+      "stretch": true
+    },
+    {
+      "shape": "rbox",
+      "color": "#8a5038",
+      "size": [1.1, 0.024, 0.48],
+      "at": [0, 0.232, 0],
+      "r": 0.006
+    }
+  ],
+  "credit": "Kay Lousberg, KayKit Furniture Bits, CC0",
+  "surfaces": [
+    {
+      "kind": "table",
+      "y": 0.76,
+      "x": [-0.62, 0.62],
+      "z": [-0.3, 0.3]
+    }
+  ]
+}

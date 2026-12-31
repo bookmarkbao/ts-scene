@@ -1,0 +1,89 @@
+{
+  "word": "vinyl record",
+  "zh": "黑胶唱片",
+  "ipa": "/ˌvaɪnl ˈrekərd/",
+  "example": {
+    "en": "He collects vinyl records.",
+    "zh": "他收藏黑胶唱片。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [5.05, 0.937, 10.05],
+    "on": "record-player",
+    "ry": 180
+  },
+  "parts": [
+    {
+      "shape": "lathe",
+      "color": "#17181b",
+      "profile": [
+        [0, 0],
+        [0.144, 0],
+        [0.145, 0.003],
+        [0.144, 0.006],
+        [0, 0.006]
+      ],
+      "gloss": 0.7,
+      "name": "r"
+    },
+    {
+      "shape": "torus",
+      "color": "#3a3c42",
+      "size": [0.14, 0.0012, 0.14],
+      "at": [0, 0.0055, 0],
+      "name": "r"
+    },
+    {
+      "shape": "torus",
+      "color": "#3a3c42",
+      "size": [0.18, 0.0012, 0.18],
+      "at": [0, 0.0055, 0],
+      "name": "r"
+    },
+    {
+      "shape": "torus",
+      "color": "#3a3c42",
+      "size": [0.22, 0.0012, 0.22],
+      "at": [0, 0.0055, 0],
+      "name": "r"
+    },
+    {
+      "shape": "torus",
+      "color": "#3a3c42",
+      "size": [0.26, 0.0012, 0.26],
+      "at": [0, 0.0055, 0],
+      "name": "r"
+    },
+    {
+      "shape": "cyl",
+      "color": "#d8433b",
+      "size": [0.09, 0.0015, 0.09],
+      "at": [0, 0.006, 0],
+      "name": "r"
+    },
+    {
+      "shape": "rbox",
+      "color": "#f4cf3f",
+      "size": [0.022, 0.0012, 0.008],
+      "at": [0.02, 0.0072, 0],
+      "r": 0.0004,
+      "name": "r"
+    }
+  ],
+  "action": {
+    "type": "pick"
+  },
+  "moves": [
+    {
+      "part": "r",
+      "spin": [0, 3.4, 0],
+      "with": "record player"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "word": "carrot",
+  "zh": "胡萝卜",
+  "ipa": "/ˈkærət/",
+  "example": {
+    "en": "Rabbits love carrots.",
+    "zh": "兔子爱吃胡萝卜。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [8.4, 0.235, 5.1],
+    "on": "fridge"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kaykit-restaurant-food-ingredient-carrot.glb",
+      "size": [0.0926, 0.21, 0.0914],
+      "rot": [0, 0, 96]
+    }
+  ],
+  "credit": "Kay Lousberg, KayKit Restaurant Bits, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

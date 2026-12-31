@@ -1,0 +1,35 @@
+{
+  "word": "side table",
+  "zh": "边桌",
+  "ipa": "/ˈsaɪd ˌteɪbl/",
+  "example": {
+    "en": "Put your cup on the side table.",
+    "zh": "把杯子放在边桌上。"
+  },
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "home": {
+    "at": [6.4, -0.002, 9.16],
+    "ry": -90
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/quaternius-house-table-roundsmall.glb",
+      "size": [0.473, 0.452, 0.48],
+      "stretch": true
+    }
+  ],
+  "credit": "Quaternius, Quaternius Ultimate House Interior Pack, CC0",
+  "surfaces": [
+    {
+      "kind": "table",
+      "y": 0.452,
+      "x": [-0.2, 0.2],
+      "z": [-0.2, 0.2]
+    }
+  ]
+}

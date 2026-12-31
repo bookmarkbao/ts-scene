@@ -1,0 +1,43 @@
+{
+  "word": "plate",
+  "zh": "盘子",
+  "ipa": "/pleɪt/",
+  "example": {
+    "en": "The cake is on the plate.",
+    "zh": "蛋糕在盘子上。"
+  },
+  "scenes": [
+    "kitchen",
+    "cafe"
+  ],
+  "place": {
+    "on": [
+      "table",
+      "counter"
+    ]
+  },
+  "action": {
+    "type": "pick"
+  },
+  "parts": [
+    {
+      "shape": "lathe",
+      "profile": [
+        [0, 0],
+        [0.08, 0],
+        [0.13, 0.02],
+        [0.125, 0.022],
+        [0.075, 0.008],
+        [0, 0.008]
+      ],
+      "at": [0, 0, 0],
+      "color": "#fbfaf5"
+    },
+    {
+      "shape": "torus",
+      "size": [0.25, 0.006, 0.25],
+      "at": [0, 0.017, 0],
+      "color": "#5d8dc4"
+    }
+  ]
+}

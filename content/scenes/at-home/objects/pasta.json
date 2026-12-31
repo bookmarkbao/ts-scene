@@ -1,0 +1,39 @@
+{
+  "word": "pasta",
+  "zh": "意大利面",
+  "ipa": "/ˈpɑːstə/",
+  "example": {
+    "en": "We are having pasta tonight.",
+    "zh": "我们今晚吃意大利面。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [7.16, 0.905, 9.201],
+    "on": "pantry",
+    "ry": 90
+  },
+  "parts": [
+    {
+      "shape": "rbox",
+      "color": "#2f5f9e",
+      "size": [0.115, 0.255, 0.07],
+      "at": [0, 0, 0],
+      "r": 0.004
+    },
+    {
+      "shape": "image",
+      "src": "images/k-pasta.svg",
+      "size": [0.11, 0.184, 0],
+      "at": [0, 0.03, 0.036]
+    }
+  ],
+  "action": {
+    "type": "pick"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "word": "coat rack",
+  "zh": "挂衣架",
+  "ipa": "/ˈkoʊt ræk/",
+  "example": {
+    "en": "Your hat is on the coat rack.",
+    "zh": "你的帽子在挂衣架上。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "holds": true,
+  "mesh": {
+    "v": 208,
+    "i": 948,
+    "scale": 0.000029755546739097262
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 208],
+      "i": [0, 948],
+      "size": [0.153, 0.14, 1.95],
+      "at": [0, 0, 0]
+    }
+  ],
+  "home": {
+    "at": [5.336, 1.62, 1.325]
+  }
+}

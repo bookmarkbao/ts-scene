@@ -1,0 +1,114 @@
+{
+  "word": "ceiling light",
+  "zh": "吸顶灯",
+  "ipa": "/ˈsiːlɪŋ laɪt/",
+  "example": {
+    "en": "Turn on the ceiling light.",
+    "zh": "把吸顶灯打开。"
+  },
+  "show": "walk",
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [9.64, 1.688, 8.9]
+  },
+  "parts": [
+    {
+      "shape": "lathe",
+      "color": "#33373b",
+      "profile": [
+        [0, 0.9],
+        [0.05, 0.9],
+        [0.052, 0.88],
+        [0.02, 0.865],
+        [0, 0.865]
+      ],
+      "smooth": true
+    },
+    {
+      "shape": "tube",
+      "color": "#2b2e33",
+      "points": [
+        [0, 0.87, 0],
+        [0, 0.6, 0],
+        [0, 0.34, 0]
+      ],
+      "thick": 0.01
+    },
+    {
+      "shape": "lathe",
+      "color": "#c9a03f",
+      "profile": [
+        [0.018, 0.36],
+        [0.03, 0.35],
+        [0.034, 0.31],
+        [0.05, 0.3]
+      ],
+      "smooth": true,
+      "metal": 0.8
+    },
+    {
+      "shape": "lathe",
+      "color": "#3f6b52",
+      "profile": [
+        [0.05, 0.305],
+        [0.1, 0.29],
+        [0.2, 0.2],
+        [0.262, 0.06],
+        [0.268, 0.02]
+      ],
+      "smooth": true,
+      "gloss": 0.5
+    },
+    {
+      "shape": "lathe",
+      "color": "#f4efe2",
+      "profile": [
+        [0.048, 0.298],
+        [0.095, 0.283],
+        [0.193, 0.196],
+        [0.256, 0.058],
+        [0.262, 0.02]
+      ],
+      "smooth": true
+    },
+    {
+      "shape": "torus",
+      "color": "#c9a03f",
+      "size": [0.54, 0.012, 0.54],
+      "at": [0, 0.012, 0],
+      "metal": 0.8
+    },
+    {
+      "shape": "sphere",
+      "color": "#e9e4d4",
+      "size": [0.1, 0.12, 0.1],
+      "at": [0, 0.12, 0],
+      "when": "off"
+    },
+    {
+      "shape": "sphere",
+      "color": "#fff0b8",
+      "size": [0.1, 0.12, 0.1],
+      "at": [0, 0.12, 0],
+      "glow": 1,
+      "when": "on"
+    }
+  ],
+  "action": {
+    "type": "toggle",
+    "label": [
+      "Turn on",
+      "Turn off"
+    ],
+    "say": [
+      "You turn on the ceiling light.",
+      "You turn off the ceiling light."
+    ]
+  }
+}

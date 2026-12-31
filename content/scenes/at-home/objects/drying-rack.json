@@ -1,0 +1,35 @@
+{
+  "word": "drying rack",
+  "zh": "晾衣架",
+  "ipa": "/ˈdraɪɪŋ ræk/",
+  "example": {
+    "en": "Hang the socks on the drying rack.",
+    "zh": "把袜子晾在晾衣架上。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "holds": true,
+  "mesh": {
+    "v": 120,
+    "i": 360,
+    "scale": 0.00001552355326030874
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 120],
+      "i": [0, 360],
+      "size": [1.017, 0.225, 0.38],
+      "at": [0, 0, 0]
+    }
+  ],
+  "home": {
+    "at": [8.4, 0.9, 1.18],
+    "on": "cabinet"
+  }
+}

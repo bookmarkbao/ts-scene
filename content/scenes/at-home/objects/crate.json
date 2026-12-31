@@ -1,0 +1,28 @@
+{
+  "word": "crate",
+  "zh": "木箱",
+  "ipa": "/kreɪt/",
+  "example": {
+    "en": "The potatoes are in the crate.",
+    "zh": "土豆在木箱里。"
+  },
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "holds": true,
+  "home": {
+    "at": [9.24, 0.02, 10.07],
+    "ry": 180
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kaykit-restaurant-crate.glb",
+      "size": [0.52, 0.22, 0.34],
+      "stretch": true
+    }
+  ],
+  "credit": "Kay Lousberg, KayKit Restaurant Bits, CC0"
+}

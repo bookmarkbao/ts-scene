@@ -1,0 +1,47 @@
+{
+  "word": "magazine",
+  "zh": "杂志",
+  "ipa": "/ˈmæɡəziːn/",
+  "example": {
+    "en": "She is reading a magazine.",
+    "zh": "她在看杂志。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [6.412, 0.45, 9.126],
+    "on": "side-table",
+    "ry": -90
+  },
+  "parts": [
+    {
+      "shape": "rbox",
+      "color": "#3b7cc4",
+      "size": [0.21, 0.012, 0.27],
+      "at": [0.07, 0, 0.01],
+      "r": 0.002
+    },
+    {
+      "shape": "rbox",
+      "color": "#ffffff",
+      "size": [0.21, 0.012, 0.29],
+      "at": [0, 0.012, 0],
+      "r": 0.002
+    },
+    {
+      "shape": "image",
+      "src": "images/h-mag.svg",
+      "size": [0.206, 0.285, 0],
+      "at": [0, -0.11769999999999999, 0],
+      "rot": [-90, 0, 0]
+    }
+  ],
+  "action": {
+    "type": "pick"
+  }
+}

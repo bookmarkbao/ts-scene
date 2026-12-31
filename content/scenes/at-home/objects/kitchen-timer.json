@@ -1,0 +1,82 @@
+{
+  "word": "kitchen timer",
+  "zh": "厨房计时器",
+  "ipa": "/ˈkɪtʃɪn ˌtaɪmər/",
+  "example": {
+    "en": "Set the kitchen timer for ten minutes.",
+    "zh": "把厨房计时器设成十分钟。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [8.3, 0.745, 10.154],
+    "on": "cart",
+    "ry": 180
+  },
+  "parts": [
+    {
+      "shape": "lathe",
+      "color": "#d8433b",
+      "profile": [
+        [0, 0],
+        [0.03, 0],
+        [0.04, 0.012],
+        [0.041, 0.028],
+        [0.034, 0.045],
+        [0.015, 0.053],
+        [0, 0.054]
+      ],
+      "smooth": true,
+      "gloss": 0.5
+    },
+    {
+      "shape": "torus",
+      "color": "#fbfaf6",
+      "size": [0.083, 0.005, 0.083],
+      "at": [0, 0.02, 0]
+    },
+    {
+      "shape": "box",
+      "color": "#fbfaf6",
+      "size": [0.002, 0.002, 0.008],
+      "at": [0, 0.0245, 0.0408],
+      "repeat": {
+        "n": 12,
+        "turn": 30
+      }
+    },
+    {
+      "shape": "lathe",
+      "color": "#4d9a57",
+      "profile": [
+        [0, 0.062],
+        [0.006, 0.06],
+        [0.012, 0.054],
+        [0.02, 0.05]
+      ],
+      "smooth": true
+    },
+    {
+      "shape": "box",
+      "color": "#ffffff",
+      "size": [0.004, 0.012, 0.002],
+      "at": [0, 0.034, 0.0405]
+    }
+  ],
+  "action": {
+    "type": "toggle",
+    "label": [
+      "Turn on",
+      "Turn off"
+    ],
+    "say": [
+      "You turn on the kitchen timer.",
+      "You turn off the kitchen timer."
+    ]
+  }
+}

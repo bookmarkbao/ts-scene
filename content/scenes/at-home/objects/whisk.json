@@ -1,0 +1,31 @@
+{
+  "word": "whisk",
+  "zh": "打蛋器",
+  "ipa": "/wɪsk/",
+  "example": {
+    "en": "Beat the eggs with a whisk.",
+    "zh": "用打蛋器打鸡蛋。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [11.062, 0.913, 4.997],
+    "on": "countertop"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kenney-food-whisk.glb",
+      "size": [0.318, 0.0694, 0.0694]
+    }
+  ],
+  "credit": "Kenney, Kenney Food Kit, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

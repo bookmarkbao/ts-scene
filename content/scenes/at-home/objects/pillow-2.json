@@ -1,0 +1,47 @@
+{
+  "word": "pillow",
+  "zh": "枕头",
+  "ipa": "/ˈpɪloʊ/",
+  "example": {
+    "en": "My pillow is too hard.",
+    "zh": "我的枕头太硬了。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [3.5, 0.7, 12.65],
+    "on": "bed-2",
+    "ry": -90
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kaykit-furniture-pillow-b.glb",
+      "size": [0.62, 0.1908, 0.4769],
+      "at": [-0.44, 0, 0],
+      "rot": [13, 0, 0]
+    },
+    {
+      "shape": "model",
+      "src": "models/kaykit-furniture-pillow-b.glb",
+      "size": [0.62, 0.1908, 0.4769],
+      "at": [0.44, 0, 0],
+      "rot": [13, 0, 0]
+    }
+  ],
+  "credit": "Kay Lousberg, KayKit Furniture Bits, CC0",
+  "action": {
+    "type": "do",
+    "label": [
+      "Fluff the pillow"
+    ],
+    "say": [
+      "You fluff the pillow. It is nice and plump."
+    ]
+  }
+}

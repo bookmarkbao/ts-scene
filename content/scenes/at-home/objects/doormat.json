@@ -1,0 +1,26 @@
+{
+  "word": "doormat",
+  "zh": "门垫",
+  "ipa": "/ˈdɔːrmæt/",
+  "example": {
+    "en": "Wipe your feet on the doormat.",
+    "zh": "在门垫上蹭蹭脚。"
+  },
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "home": {
+    "at": [6.475, 0, 0.485]
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/tiny-house-doormat.glb",
+      "size": [0.89, 0.04, 0.57],
+      "stretch": true
+    }
+  ],
+  "credit": "Isa Lousberg, Tiny Treats Homely House, CC0"
+}

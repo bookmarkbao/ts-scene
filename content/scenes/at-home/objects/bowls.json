@@ -1,0 +1,44 @@
+{
+  "word": "bowls",
+  "zh": "碗（复数）",
+  "ipa": "/boʊlz/",
+  "example": {
+    "en": "The bowls are clean.",
+    "zh": "碗是干净的。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [9.15, 1.74, 4.86],
+    "on": "kitchen-cabinet"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kaykit-restaurant-bowl.glb",
+      "size": [0.195, 0.0616, 0.195],
+      "at": [0, 0, 0]
+    },
+    {
+      "shape": "model",
+      "src": "models/kaykit-restaurant-bowl.glb",
+      "size": [0.195, 0.0616, 0.195],
+      "at": [0, 0.03, 0]
+    },
+    {
+      "shape": "model",
+      "src": "models/kaykit-restaurant-bowl.glb",
+      "size": [0.195, 0.0616, 0.195],
+      "at": [0, 0.06, 0]
+    }
+  ],
+  "credit": "Kay Lousberg, KayKit Restaurant Bits, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "word": "picture",
+  "zh": "图画",
+  "ipa": "/ˈpɪktʃər/",
+  "example": {
+    "en": "There is a picture on the wall.",
+    "zh": "墙上有一幅图画。"
+  },
+  "show": "walk",
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "mesh": {
+    "v": 154,
+    "i": 432,
+    "scale": 0.000016174810022278512
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 154],
+      "i": [0, 432],
+      "size": [0.4, 0.53, 0.053],
+      "at": [0, 0, -0.001],
+      "shadow": false
+    }
+  ],
+  "home": {
+    "at": [10.9, 1.45, 4.514]
+  }
+}

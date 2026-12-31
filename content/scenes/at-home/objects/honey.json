@@ -1,0 +1,31 @@
+{
+  "word": "honey",
+  "zh": "蜂蜜",
+  "ipa": "/ˈhʌni/",
+  "example": {
+    "en": "I put honey in my tea.",
+    "zh": "我在茶里放蜂蜜。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [9.203, 0.75, 9.069],
+    "on": "table-2"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kenney-food-honey.glb",
+      "size": [0.125, 0.1212, 0.125]
+    }
+  ],
+  "credit": "Kenney, Kenney Food Kit, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

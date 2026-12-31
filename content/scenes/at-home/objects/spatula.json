@@ -1,0 +1,31 @@
+{
+  "word": "spatula",
+  "zh": "锅铲",
+  "ipa": "/ˈspætʃələ/",
+  "example": {
+    "en": "Flip the pancake with a spatula.",
+    "zh": "用锅铲翻煎饼。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [11.552, 0.949, 4.934],
+    "on": "utensil-holder"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/tiny-kitchen-spatula.glb",
+      "size": [0.0884, 0.25, 0.0276]
+    }
+  ],
+  "credit": "Isa Lousberg, Tiny Treats Charming Kitchen, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

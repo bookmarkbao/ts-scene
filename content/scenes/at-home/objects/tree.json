@@ -1,0 +1,31 @@
+{
+  "word": "tree",
+  "zh": "树",
+  "ipa": "/triː/",
+  "example": {
+    "en": "There is a big tree outside.",
+    "zh": "外面有一棵大树。"
+  },
+  "far": true,
+  "show": "walk",
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "mesh": {
+    "v": 471,
+    "i": 2616,
+    "scale": 0.0002548295541245765
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 471],
+      "i": [0, 2616],
+      "size": [6.676, 8.35, 7.402],
+      "at": [0, 0, 0],
+      "shadow": false
+    }
+  ]
+}

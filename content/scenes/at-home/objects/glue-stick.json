@@ -1,0 +1,53 @@
+{
+  "word": "glue stick",
+  "zh": "固体胶",
+  "ipa": "/ˈɡluː stɪk/",
+  "example": {
+    "en": "Use the glue stick on the paper.",
+    "zh": "用固体胶粘纸。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [0.317, 0.72, 6.02],
+    "on": "side-table-2",
+    "ry": 90
+  },
+  "parts": [
+    {
+      "shape": "cyl",
+      "color": "#f4cf3f",
+      "size": [0.034, 0.075, 0.034],
+      "at": [0, 0.012, 0],
+      "gloss": 0.4
+    },
+    {
+      "shape": "cyl",
+      "color": "#d8433b",
+      "size": [0.036, 0.014, 0.036],
+      "at": [0, 0, 0]
+    },
+    {
+      "shape": "cyl",
+      "color": "#d8433b",
+      "size": [0.036, 0.036, 0.036],
+      "at": [0, 0.087, 0],
+      "gloss": 0.4
+    },
+    {
+      "shape": "rbox",
+      "color": "#fbfaf6",
+      "size": [0.022, 0.04, 0.002],
+      "at": [0, 0.026, 0.0165],
+      "r": 0.0008
+    }
+  ],
+  "action": {
+    "type": "pick"
+  }
+}

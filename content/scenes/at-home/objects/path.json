@@ -1,0 +1,31 @@
+{
+  "word": "path",
+  "zh": "小路",
+  "ipa": "/pæθ/",
+  "example": {
+    "en": "Follow the path to the gate.",
+    "zh": "沿着小路走到大门。"
+  },
+  "far": true,
+  "show": "walk",
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "mesh": {
+    "v": 4,
+    "i": 6,
+    "scale": 0.00022888882106997894
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 4],
+      "i": [0, 6],
+      "size": [15, 0, 1.4],
+      "at": [0, 0, 0],
+      "shadow": false
+    }
+  ]
+}

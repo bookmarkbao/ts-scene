@@ -1,0 +1,36 @@
+{
+  "word": "door lock",
+  "zh": "门锁",
+  "ipa": "/ˈdɔːr lɑːk/",
+  "example": {
+    "en": "The door lock is new.",
+    "zh": "门锁是新的。"
+  },
+  "place": {
+    "on": [
+      "wall"
+    ],
+    "height": 1.16
+  },
+  "thru": true,
+  "mesh": {
+    "v": 24,
+    "i": 36,
+    "scale": 0.0000024414807580797707
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 24],
+      "i": [0, 36],
+      "size": [0.05, 0.08, 0.03],
+      "at": [0, 0, 0],
+      "face": [-7, 0.015, 0, 1]
+    }
+  ],
+  "home": {
+    "on": "door",
+    "part": "m0",
+    "at": [7, 1.12, -0.015]
+  }
+}

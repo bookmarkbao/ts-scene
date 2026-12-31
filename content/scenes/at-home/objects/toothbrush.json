@@ -1,0 +1,32 @@
+{
+  "word": "toothbrush",
+  "zh": "牙刷",
+  "ipa": "/ˈtuːθbrʌʃ/",
+  "example": {
+    "en": "I need a new toothbrush.",
+    "zh": "我需要一支新牙刷。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [11.886, 1.185, 3.559],
+    "on": "shelf-2",
+    "ry": -90
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/tiny-bathroom-toothbrush-cup-decorated.glb",
+      "size": [0.0826, 0.2, 0.0977]
+    }
+  ],
+  "credit": "Isa Lousberg, Tiny Treats Bubbly Bathroom, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

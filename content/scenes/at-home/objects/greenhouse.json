@@ -1,0 +1,31 @@
+{
+  "word": "greenhouse",
+  "zh": "温室",
+  "ipa": "/ˈɡriːnhaʊs/",
+  "example": {
+    "en": "Tomatoes grow in the greenhouse.",
+    "zh": "温室里种着番茄。"
+  },
+  "far": true,
+  "show": "walk",
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "mesh": {
+    "v": 24,
+    "i": 36,
+    "scale": 0.00006103701895199438
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 24],
+      "i": [0, 36],
+      "size": [3, 1.8, 4],
+      "at": [0, 0, 0],
+      "shadow": false
+    }
+  ]
+}

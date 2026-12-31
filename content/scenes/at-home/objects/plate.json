@@ -1,0 +1,39 @@
+{
+  "word": "plate",
+  "zh": "盘子",
+  "ipa": "/pleɪt/",
+  "example": {
+    "en": "Put the cake on the plate.",
+    "zh": "把蛋糕放在盘子里。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [9.957, 0.75, 9.107],
+    "on": "table-2"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kaykit-restaurant-plate.glb",
+      "size": [0.278, 0.0293, 0.278]
+    }
+  ],
+  "credit": "Kay Lousberg, KayKit Restaurant Bits, CC0",
+  "action": {
+    "type": "pick"
+  },
+  "surfaces": [
+    {
+      "kind": "seat",
+      "y": 0.02,
+      "x": [-0.12, 0.12],
+      "z": [-0.12, 0.12]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "word": "book",
+  "zh": "书",
+  "ipa": "/bʊk/",
+  "example": {
+    "en": "This book is very interesting.",
+    "zh": "这本书很有意思。"
+  },
+  "scenes": [
+    "cafe",
+    "kitchen"
+  ],
+  "place": {
+    "on": [
+      "shelf",
+      "table"
+    ]
+  },
+  "action": {
+    "type": "pick"
+  },
+  "parts": [
+    {
+      "shape": "box",
+      "size": [0.15, 0.03, 0.21],
+      "at": [0, 0, 0],
+      "color": "#2c5b8c"
+    },
+    {
+      "shape": "box",
+      "size": [0.145, 0.022, 0.2],
+      "at": [0.004, 0.004, 0],
+      "color": "#f4f0e6"
+    },
+    {
+      "shape": "box",
+      "size": [0.09, 0.002, 0.05],
+      "at": [0, 0.03, -0.04],
+      "color": "#dfe8f0"
+    }
+  ]
+}

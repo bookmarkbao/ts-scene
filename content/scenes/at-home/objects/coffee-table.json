@@ -1,0 +1,34 @@
+{
+  "word": "coffee table",
+  "zh": "茶几",
+  "ipa": "/ˈkɔːfi ˌteɪbl/",
+  "example": {
+    "en": "The book is on the coffee table.",
+    "zh": "书在茶几上。"
+  },
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "home": {
+    "at": [3.83, 0, 6.98]
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kaykit-furniture-table-low.glb",
+      "size": [1.34, 0.45, 0.82],
+      "stretch": true
+    }
+  ],
+  "credit": "Kay Lousberg, KayKit Furniture Bits, CC0",
+  "surfaces": [
+    {
+      "kind": "table",
+      "y": 0.45,
+      "x": [-0.6, 0.6],
+      "z": [-0.36, 0.36]
+    }
+  ]
+}

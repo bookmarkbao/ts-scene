@@ -1,0 +1,40 @@
+{
+  "word": "bed",
+  "zh": "床",
+  "ipa": "/bed/",
+  "example": {
+    "en": "I go to bed at ten.",
+    "zh": "我十点上床睡觉。"
+  },
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "holds": true,
+  "home": {
+    "at": [2.56, 0, 1.2]
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kaykit-furniture-bed-double-b.glb",
+      "size": [2, 0.95, 2.34],
+      "stretch": true
+    }
+  ],
+  "credit": "Kay Lousberg, KayKit Furniture Bits, CC0",
+  "action": {
+    "type": "sit",
+    "eye": [0.04, 1, 0.5],
+    "yaw": 3.141592653589793
+  },
+  "surfaces": [
+    {
+      "kind": "seat",
+      "y": 0.6,
+      "x": [-0.98, 0.98],
+      "z": [-1.15, 1.23]
+    }
+  ]
+}

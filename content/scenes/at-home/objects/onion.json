@@ -1,0 +1,45 @@
+{
+  "word": "onion",
+  "zh": "洋葱",
+  "ipa": "/ˈʌnjən/",
+  "example": {
+    "en": "Onions make me cry.",
+    "zh": "洋葱让我流眼泪。"
+  },
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "home": {
+    "at": [9.358, 0.055, 10.07],
+    "on": "crate",
+    "ry": 180
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kaykit-restaurant-food-ingredient-onion.glb",
+      "size": [0.0827, 0.095, 0.0827],
+      "at": [-0.05, 0, -0.03]
+    },
+    {
+      "shape": "model",
+      "src": "models/kaykit-restaurant-food-ingredient-onion.glb",
+      "size": [0.0827, 0.095, 0.0827],
+      "at": [0.045, 0, -0.02],
+      "turn": 90
+    },
+    {
+      "shape": "model",
+      "src": "models/kaykit-restaurant-food-ingredient-onion.glb",
+      "size": [0.0783, 0.09, 0.0783],
+      "at": [0, 0, 0.055],
+      "turn": 180
+    }
+  ],
+  "credit": "Kay Lousberg, KayKit Restaurant Bits, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

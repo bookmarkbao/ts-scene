@@ -1,0 +1,31 @@
+{
+  "word": "hedge",
+  "zh": "树篱",
+  "ipa": "/hedʒ/",
+  "example": {
+    "en": "He is cutting the hedge.",
+    "zh": "他在修剪树篱。"
+  },
+  "far": true,
+  "show": "walk",
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "mesh": {
+    "v": 24,
+    "i": 36,
+    "scale": 0.00021362956633198035
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 24],
+      "i": [0, 36],
+      "size": [14, 1.6, 1.4],
+      "at": [0, 0, 0],
+      "shadow": false
+    }
+  ]
+}

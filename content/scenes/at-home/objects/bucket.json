@@ -1,0 +1,35 @@
+{
+  "word": "bucket",
+  "zh": "水桶",
+  "ipa": "/ˈbʌkɪt/",
+  "example": {
+    "en": "Fill the bucket with water.",
+    "zh": "把水桶装满水。"
+  },
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "action": {
+    "type": "pick"
+  },
+  "mesh": {
+    "v": 58,
+    "i": 168,
+    "scale": 0.000008545182653279214
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 58],
+      "i": [0, 168],
+      "size": [0.32, 0.28, 0.312],
+      "at": [0, 0, 0]
+    }
+  ],
+  "home": {
+    "at": [8.58, 0.08, 1.16],
+    "on": "cabinet"
+  }
+}

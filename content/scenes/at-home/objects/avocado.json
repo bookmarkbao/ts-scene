@@ -1,0 +1,33 @@
+{
+  "word": "avocado",
+  "zh": "牛油果",
+  "ipa": "/ˌævəˈkɑːdoʊ/",
+  "example": {
+    "en": "I like avocado on toast.",
+    "zh": "我喜欢牛油果吐司。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [7.013, 0.93, 8.521],
+    "on": "tray-2",
+    "ry": 90
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/quaternius-food-avocado.glb",
+      "size": [0.0688, 0.1, 0.0494],
+      "rot": [-62, 0, 0]
+    }
+  ],
+  "credit": "Quaternius, Quaternius Ultimate Food Pack, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

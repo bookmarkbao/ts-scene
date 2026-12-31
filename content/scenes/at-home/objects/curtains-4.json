@@ -1,0 +1,29 @@
+{
+  "word": "curtains",
+  "zh": "窗帘",
+  "ipa": "/ˈkɜːrtnz/",
+  "example": {
+    "en": "Close the curtains at night.",
+    "zh": "晚上把窗帘拉上。"
+  },
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "thru": true,
+  "home": {
+    "at": [0.177, 0.03, 9.5],
+    "ry": 90
+  },
+  "face": [-0.165, -9.5, 1, 0],
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/quaternius-house-curtains-single.glb",
+      "size": [0.3, 2.38, 0.1],
+      "stretch": true
+    }
+  ],
+  "credit": "Quaternius, Quaternius Ultimate House Interior Pack, CC0"
+}

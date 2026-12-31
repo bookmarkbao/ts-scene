@@ -1,0 +1,127 @@
+{
+  "word": "record player",
+  "zh": "唱机",
+  "ipa": "/ˈrekərd ˌpleɪər/",
+  "example": {
+    "en": "The record player still works.",
+    "zh": "这台唱机还能用。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [5.01, 0.84, 10.05],
+    "on": "sideboard",
+    "ry": 180
+  },
+  "parts": [
+    {
+      "shape": "rbox",
+      "color": "#8a5f3c",
+      "size": [0.45, 0.07, 0.34],
+      "at": [0, 0.012, 0],
+      "r": 0.01,
+      "tex": "wood"
+    },
+    {
+      "shape": "cyl",
+      "color": "#2b2e33",
+      "size": [0.03, 0.014, 0.03],
+      "at": [-0.18, 0, -0.12]
+    },
+    {
+      "shape": "cyl",
+      "color": "#2b2e33",
+      "size": [0.03, 0.014, 0.03],
+      "at": [-0.18, 0, 0.12]
+    },
+    {
+      "shape": "cyl",
+      "color": "#2b2e33",
+      "size": [0.03, 0.014, 0.03],
+      "at": [0.18, 0, -0.12]
+    },
+    {
+      "shape": "cyl",
+      "color": "#2b2e33",
+      "size": [0.03, 0.014, 0.03],
+      "at": [0.18, 0, 0.12]
+    },
+    {
+      "shape": "rbox",
+      "color": "#d9d4c6",
+      "size": [0.43, 0.006, 0.32],
+      "at": [0, 0.082, 0],
+      "r": 0.002
+    },
+    {
+      "shape": "cyl",
+      "color": "#33373b",
+      "size": [0.3, 0.008, 0.3],
+      "at": [-0.04, 0.088, 0]
+    },
+    {
+      "shape": "cyl",
+      "color": "#9ba4aa",
+      "size": [0.008, 0.012, 0.008],
+      "at": [-0.04, 0.094, 0]
+    },
+    {
+      "shape": "cyl",
+      "color": "#9ba4aa",
+      "size": [0.045, 0.03, 0.045],
+      "at": [0.17, 0.088, -0.11],
+      "metal": 0.55,
+      "gloss": 0.55
+    },
+    {
+      "shape": "tube",
+      "color": "#9ba4aa",
+      "points": [
+        [0.17, 0.125, -0.11],
+        [0.17, 0.125, 0],
+        [0.14, 0.12, 0.07],
+        [0.09, 0.114, 0.09]
+      ],
+      "thick": 0.007,
+      "metal": 0.55,
+      "gloss": 0.55
+    },
+    {
+      "shape": "rbox",
+      "color": "#2b2e33",
+      "size": [0.02, 0.01, 0.028],
+      "at": [0.083, 0.105, 0.092],
+      "r": 0.002
+    },
+    {
+      "shape": "cyl",
+      "color": "#d8433b",
+      "size": [0.022, 0.01, 0.022],
+      "at": [0.17, 0.088, 0.13]
+    },
+    {
+      "shape": "sphere",
+      "color": "#7ee29a",
+      "size": [0.008, 0.006, 0.008],
+      "at": [0.13, 0.09, 0.14],
+      "glow": 1,
+      "when": "on"
+    }
+  ],
+  "action": {
+    "type": "toggle",
+    "label": [
+      "Play the record",
+      "Stop the record"
+    ],
+    "say": [
+      "You play the record.",
+      "You stop the record."
+    ]
+  }
+}

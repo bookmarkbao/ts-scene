@@ -1,0 +1,33 @@
+{
+  "word": "ceiling",
+  "zh": "天花板",
+  "ipa": "/ˈsiːlɪŋ/",
+  "example": {
+    "en": "This is the ceiling.",
+    "zh": "这是房间的一部分。"
+  },
+  "fixed": true,
+  "show": "walk",
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "mesh": {
+    "v": 8,
+    "i": 12,
+    "scale": 0.00023529770805993835
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 8],
+      "i": [0, 12],
+      "size": [13.26, 0, 15.42],
+      "at": [0, 0, 0],
+      "shadow": false
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "word": "screwdriver",
+  "zh": "螺丝刀",
+  "ipa": "/ˈskruːdraɪvər/",
+  "example": {
+    "en": "I need a small screwdriver.",
+    "zh": "我需要一把小螺丝刀。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [8.119, 0.84, 2.74],
+    "on": "toolbox",
+    "ry": 90
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/trio-household-screwdriver.glb",
+      "size": [0.28, 0.0389, 0.0389],
+      "turn": 90
+    }
+  ],
+  "credit": "CreativeTrio, Household Props 001, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

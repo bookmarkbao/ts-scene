@@ -1,0 +1,39 @@
+{
+  "word": "flour",
+  "zh": "面粉",
+  "ipa": "/ˈflaʊər/",
+  "example": {
+    "en": "We need flour for the cake.",
+    "zh": "做蛋糕要用面粉。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [7.184, 1.285, 9.45],
+    "on": "pantry",
+    "ry": 90
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kenney-food-bag.glb",
+      "size": [0.1442, 0.21, 0.077],
+      "turn": 90
+    },
+    {
+      "shape": "image",
+      "src": "images/k-flour.svg",
+      "size": [0.085, 0.085, 0],
+      "at": [0, 0.03, 0.04]
+    }
+  ],
+  "credit": "Kenney, Kenney Food Kit, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

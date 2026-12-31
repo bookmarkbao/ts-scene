@@ -1,0 +1,36 @@
+{
+  "word": "cabinet",
+  "zh": "柜子",
+  "ipa": "/ˈkæbɪnət/",
+  "example": {
+    "en": "The towels are in the cabinet.",
+    "zh": "毛巾在柜子里。"
+  },
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "holds": true,
+  "home": {
+    "at": [8.05, 0.02, 2.75],
+    "ry": 90
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kaykit-furniture-cabinet-medium.glb",
+      "size": [0.76, 0.68, 0.5],
+      "stretch": true
+    }
+  ],
+  "credit": "Kay Lousberg, KayKit Furniture Bits, CC0",
+  "surfaces": [
+    {
+      "kind": "shelf",
+      "y": 0.68,
+      "x": [-0.36, 0.36],
+      "z": [-0.22, 0.22]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "word": "cutting board",
+  "zh": "砧板",
+  "ipa": "/ˈkʌtɪŋ bɔːrd/",
+  "example": {
+    "en": "Cut the bread on the cutting board.",
+    "zh": "在砧板上切面包。"
+  },
+  "scenes": [
+    "kitchen"
+  ],
+  "aliases": [
+    "chopping board"
+  ],
+  "place": {
+    "on": [
+      "counter"
+    ]
+  },
+  "parts": [
+    {
+      "shape": "rbox",
+      "size": [0.4, 0.022, 0.26],
+      "at": [0, 0, 0],
+      "color": "#c9803f",
+      "r": 0.01
+    },
+    {
+      "shape": "cyl",
+      "size": [0.03, 0.024, 0.03],
+      "at": [0.17, 0, 0],
+      "color": "#a8642e"
+    }
+  ]
+}

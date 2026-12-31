@@ -1,0 +1,38 @@
+{
+  "word": "photo frame",
+  "zh": "相框",
+  "ipa": "/ˈfoʊtoʊ freɪm/",
+  "example": {
+    "en": "Our picture is in the photo frame.",
+    "zh": "我们的照片在相框里。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [0.7, 1.325, 4.936],
+    "on": "bookcase"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kaykit-furniture-pictureframe-standing-b.glb",
+      "size": [0.2991, 0.2, 0.1526]
+    },
+    {
+      "shape": "image",
+      "src": "images/h-family.svg",
+      "size": [0.2, 0.115, 0],
+      "at": [0, 0.042, 0.045],
+      "rot": [-14, 0, 0]
+    }
+  ],
+  "credit": "Kay Lousberg, KayKit Furniture Bits, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

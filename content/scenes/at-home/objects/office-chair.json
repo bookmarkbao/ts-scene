@@ -1,0 +1,31 @@
+{
+  "word": "office chair",
+  "zh": "办公椅",
+  "ipa": "/ˈɔːfɪs tʃer/",
+  "example": {
+    "en": "This office chair is comfortable.",
+    "zh": "这把办公椅很舒服。"
+  },
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "home": {
+    "at": [0.587, 0, 1.2]
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kenney-furniture-chairdesk.glb",
+      "size": [0.6, 1.0886, 0.5631],
+      "turn": 180
+    }
+  ],
+  "credit": "Kenney, Kenney Furniture Kit, CC0",
+  "action": {
+    "type": "sit",
+    "eye": [-0.087, 1.15, 0],
+    "yaw": -1.57
+  }
+}

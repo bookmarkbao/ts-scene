@@ -1,0 +1,37 @@
+{
+  "word": "plant",
+  "zh": "植物",
+  "ipa": "/plænt/",
+  "example": {
+    "en": "This plant needs water.",
+    "zh": "这盆植物要浇水了。"
+  },
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "home": {
+    "at": [0.595, 0, 9.599],
+    "ry": 90
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/quaternius-house-houseplant-7.glb",
+      "size": [1.45, 1.4, 1.5],
+      "stretch": true
+    }
+  ],
+  "credit": "Quaternius, Quaternius Ultimate House Interior Pack, CC0",
+  "action": {
+    "type": "do",
+    "label": [
+      "Water the plant"
+    ],
+    "say": [
+      "You water the plant."
+    ],
+    "need": "watering can"
+  }
+}

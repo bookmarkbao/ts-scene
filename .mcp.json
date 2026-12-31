@@ -1,0 +1,1 @@
+{ "mcpServers": { "ts-scene": { "command": "node", "args": ["scripts/mcp.mjs"] } } }

@@ -1,0 +1,29 @@
+{
+  "word": "floor",
+  "zh": "地板",
+  "ipa": "/flɔːr/",
+  "example": {
+    "en": "This is the floor.",
+    "zh": "这是房间的一部分。"
+  },
+  "fixed": true,
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "mesh": {
+    "v": 13,
+    "i": 24,
+    "scale": 0.00022736289559617908
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 13],
+      "i": [0, 24],
+      "size": [8.49, 0, 14.9],
+      "at": [0, 0, 0]
+    }
+  ]
+}

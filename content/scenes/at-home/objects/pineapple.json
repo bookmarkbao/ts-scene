@@ -1,0 +1,31 @@
+{
+  "word": "pineapple",
+  "zh": "菠萝",
+  "ipa": "/ˈpaɪnæpl/",
+  "example": {
+    "en": "This pineapple is ripe.",
+    "zh": "这个菠萝熟了。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [10.022, 0.91, 6.5],
+    "on": "kitchen-island"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kenney-food-pineapple.glb",
+      "size": [0.1583, 0.31, 0.1609]
+    }
+  ],
+  "credit": "Kenney, Kenney Food Kit, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "word": "plates",
+  "zh": "盘子（复数）",
+  "ipa": "/pleɪts/",
+  "example": {
+    "en": "We need four plates.",
+    "zh": "我们需要四个盘子。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [9.6, 1.45, 4.86],
+    "on": "kitchen-cabinet"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/tiny-kitchen-plate.glb",
+      "size": [0.236, 0.0315, 0.236],
+      "at": [0, 0, 0]
+    },
+    {
+      "shape": "model",
+      "src": "models/tiny-kitchen-plate.glb",
+      "size": [0.236, 0.0315, 0.236],
+      "at": [0, 0.013, 0]
+    },
+    {
+      "shape": "model",
+      "src": "models/tiny-kitchen-plate.glb",
+      "size": [0.236, 0.0315, 0.236],
+      "at": [0, 0.026, 0]
+    },
+    {
+      "shape": "model",
+      "src": "models/tiny-kitchen-plate.glb",
+      "size": [0.236, 0.0315, 0.236],
+      "at": [0, 0.039, 0]
+    },
+    {
+      "shape": "model",
+      "src": "models/tiny-kitchen-plate.glb",
+      "size": [0.236, 0.0315, 0.236],
+      "at": [0, 0.052, 0]
+    }
+  ],
+  "credit": "Isa Lousberg, Tiny Treats Charming Kitchen, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

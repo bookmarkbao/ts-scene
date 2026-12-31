@@ -1,0 +1,20 @@
+{
+  "word": "toaster",
+  "zh": "烤面包机",
+  "ipa": "/ˈtoʊstər/",
+  "example": { "en": "Put the bread in the toaster.", "zh": "把面包放进烤面包机。" },
+  "scenes": ["kitchen"],
+  "place": { "on": ["counter", "table"] },
+  "action": { "type": "open", "label": ["Pop up the toast", "Push the toast down"], "say": ["The toast pops up.", "You push the toast down."], "move": [{ "part": "toast", "slide": [0, 0.075, 0] }] },
+  "parts": [
+    { "shape": "box", "size": [0.26, 0.02, 0.15], "at": [0, 0, 0], "color": "#33383d" },
+    { "shape": "rbox", "size": [0.29, 0.17, 0.17], "at": [0, 0.015, 0], "color": "#c9553f", "r": 0.035 },
+    { "shape": "box", "size": [0.2, 0.004, 0.03], "at": [0, 0.183, -0.035], "color": "#26292d" },
+    { "shape": "box", "size": [0.2, 0.004, 0.03], "at": [0, 0.183, 0.035], "color": "#26292d" },
+    { "shape": "rbox", "size": [0.15, 0.13, 0.018], "at": [0, 0.075, -0.035], "color": "#d9a25a", "r": 0.008, "name": "toast" },
+    { "shape": "rbox", "size": [0.15, 0.13, 0.018], "at": [0, 0.075, 0.035], "color": "#d9a25a", "r": 0.008, "name": "toast" },
+    { "shape": "box", "size": [0.012, 0.09, 0.012], "at": [0.148, 0.06, 0], "color": "#33383d" },
+    { "shape": "rbox", "size": [0.035, 0.022, 0.05], "at": [0.158, 0.125, 0], "color": "#33383d", "r": 0.008 },
+    { "shape": "cyl", "size": [0.035, 0.014, 0.035], "at": [0.09, 0.045, 0.088], "rot": [90, 0, 0], "color": "#e6e9ea" }
+  ]
+}

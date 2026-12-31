@@ -1,0 +1,31 @@
+{
+  "word": "shed",
+  "zh": "小棚屋",
+  "ipa": "/ʃed/",
+  "example": {
+    "en": "The bike is in the shed.",
+    "zh": "自行车在小棚屋里。"
+  },
+  "far": true,
+  "show": "walk",
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "mesh": {
+    "v": 38,
+    "i": 54,
+    "scale": 0.00011597033600878934
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 38],
+      "i": [0, 54],
+      "size": [4.7, 3.8, 4.9],
+      "at": [0, 0, 0],
+      "shadow": false
+    }
+  ]
+}

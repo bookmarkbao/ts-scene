@@ -1,0 +1,32 @@
+{
+  "word": "umbrella stand",
+  "zh": "伞架",
+  "ipa": "/ʌmˈbrelə stænd/",
+  "example": {
+    "en": "Leave it in the umbrella stand.",
+    "zh": "把它放在伞架里。"
+  },
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "holds": true,
+  "mesh": {
+    "v": 66,
+    "i": 192,
+    "scale": 0.000013733329264198737
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 66],
+      "i": [0, 192],
+      "size": [0.28, 0.45, 0.28],
+      "at": [0, 0, 0]
+    }
+  ],
+  "home": {
+    "at": [7.42, 0, 0.27]
+  }
+}

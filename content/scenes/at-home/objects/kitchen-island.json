@@ -1,0 +1,39 @@
+{
+  "word": "kitchen island",
+  "zh": "中岛台",
+  "ipa": "/ˌkɪtʃɪn ˈaɪlənd/",
+  "example": {
+    "en": "We cook at the kitchen island.",
+    "zh": "我们在中岛台做饭。"
+  },
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "surfaces": [
+    {
+      "kind": "counter",
+      "y": 0.91,
+      "x": [-0.86, 0.86],
+      "z": [-0.45, 0.45]
+    }
+  ],
+  "mesh": {
+    "v": 420,
+    "i": 1098,
+    "scale": 0.000027771843623157445
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 420],
+      "i": [0, 1098],
+      "size": [1.76, 0.91, 0.94],
+      "at": [0, 0, 0]
+    }
+  ],
+  "home": {
+    "at": [9.37, 0, 6.72]
+  }
+}

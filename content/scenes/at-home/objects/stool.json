@@ -1,0 +1,35 @@
+{
+  "word": "stool",
+  "zh": "凳子",
+  "ipa": "/stuːl/",
+  "example": {
+    "en": "Sit on the stool.",
+    "zh": "坐在凳子上。"
+  },
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "home": {
+    "at": [0.42, -0.002, 8.75],
+    "ry": 90
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/quaternius-house-stool.glb",
+      "size": [0.4, 0.532, 0.4],
+      "stretch": true
+    }
+  ],
+  "credit": "Quaternius, Quaternius Ultimate House Interior Pack, CC0",
+  "surfaces": [
+    {
+      "kind": "seat",
+      "y": 0.532,
+      "x": [-0.14, 0.14],
+      "z": [-0.14, 0.14]
+    }
+  ]
+}

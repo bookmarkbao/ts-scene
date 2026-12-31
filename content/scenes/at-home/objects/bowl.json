@@ -1,0 +1,31 @@
+{
+  "word": "bowl",
+  "zh": "碗",
+  "ipa": "/boʊl/",
+  "example": {
+    "en": "I had a bowl of rice.",
+    "zh": "我吃了一碗米饭。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [9.37, 0.75, 8.691],
+    "on": "table-2"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kaykit-restaurant-bowl-small.glb",
+      "size": [0.222, 0.0888, 0.222]
+    }
+  ],
+  "credit": "Kay Lousberg, KayKit Restaurant Bits, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

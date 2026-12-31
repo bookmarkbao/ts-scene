@@ -1,0 +1,59 @@
+{
+  "word": "perfume",
+  "zh": "香水",
+  "ipa": "/pərˈfjuːm/",
+  "example": {
+    "en": "This perfume smells nice.",
+    "zh": "这款香水很好闻。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [4.866, 0.82, 1.4],
+    "on": "dresser",
+    "ry": -90
+  },
+  "parts": [
+    {
+      "shape": "loft",
+      "color": "#f2b8c6",
+      "rings": [
+        [0, 0.05, 0.034, 0, 0, 0.3],
+        [0.058, 0.056, 0.038, 0, 0, 0.3],
+        [0.066, 0.03, 0.024, 0, 0, 0.5]
+      ],
+      "opacity": 0.75,
+      "gloss": 0.9
+    },
+    {
+      "shape": "loft",
+      "color": "#e88aa4",
+      "rings": [
+        [0.004, 0.044, 0.028, 0, 0, 0.3],
+        [0.036, 0.047, 0.03, 0, 0, 0.3]
+      ]
+    },
+    {
+      "shape": "cyl",
+      "color": "#c9a03f",
+      "size": [0.018, 0.012, 0.018],
+      "at": [0, 0.066, 0],
+      "metal": 0.8
+    },
+    {
+      "shape": "sphere",
+      "color": "#c9a03f",
+      "size": [0.032, 0.036, 0.032],
+      "at": [0, 0.074, 0],
+      "metal": 0.8
+    }
+  ],
+  "action": {
+    "type": "pick"
+  }
+}

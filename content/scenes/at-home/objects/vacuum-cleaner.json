@@ -1,0 +1,115 @@
+{
+  "word": "vacuum cleaner",
+  "zh": "吸尘器",
+  "ipa": "/ˈvækjuːm ˌkliːnər/",
+  "example": {
+    "en": "The vacuum cleaner is noisy.",
+    "zh": "吸尘器很吵。"
+  },
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "home": {
+    "at": [4.7, 0.02, 4.154],
+    "ry": 180
+  },
+  "parts": [
+    {
+      "shape": "loft",
+      "color": "#d8433b",
+      "smooth": true,
+      "gloss": 0.45,
+      "rings": [
+        [0, 0.26, 0.1, 0, 0.18, 0.3],
+        [0.03, 0.28, 0.12, 0, 0.18, 0.3],
+        [0.055, 0.2, 0.08, 0, 0.17, 0.4]
+      ]
+    },
+    {
+      "shape": "tube",
+      "color": "#9aa1a5",
+      "points": [
+        [0, 0.04, 0.17],
+        [0, 0.1, 0.13],
+        [0, 0.16, 0.1]
+      ],
+      "thick": 0.045
+    },
+    {
+      "shape": "loft",
+      "color": "#d8433b",
+      "smooth": true,
+      "gloss": 0.45,
+      "rings": [
+        [0.12, 0.12, 0.12, 0, 0.08],
+        [0.16, 0.16, 0.15, 0, 0.06],
+        [0.5, 0.15, 0.14, 0, -0.03],
+        [0.56, 0.09, 0.09, 0, -0.05]
+      ]
+    },
+    {
+      "shape": "loft",
+      "color": "#cfe8f2",
+      "smooth": true,
+      "opacity": 0.6,
+      "gloss": 0.9,
+      "rings": [
+        [0.2, 0.11, 0.1, 0, 0.1],
+        [0.42, 0.11, 0.1, 0, 0.045]
+      ]
+    },
+    {
+      "shape": "tube",
+      "color": "#9aa1a5",
+      "points": [
+        [0, 0.54, -0.045],
+        [0, 0.72, -0.095],
+        [0, 0.8, -0.12]
+      ],
+      "thick": 0.026,
+      "metal": 0.55,
+      "gloss": 0.55
+    },
+    {
+      "shape": "tube",
+      "color": "#2b2e33",
+      "points": [
+        [0, 0.79, -0.115],
+        [0, 0.86, -0.13],
+        [0, 0.9, -0.18],
+        [0, 0.86, -0.2],
+        [0, 0.78, -0.16]
+      ],
+      "thick": 0.028
+    },
+    {
+      "shape": "sphere",
+      "color": "#7ee29a",
+      "size": [0.014, 0.014, 0.01],
+      "at": [0, 0.5, 0.045],
+      "glow": 1,
+      "when": "on"
+    },
+    {
+      "shape": "cyl",
+      "color": "#2b2e33",
+      "size": [0.06, 0.02, 0.06],
+      "rot": [0, 0, 90],
+      "at": [0.12, 0, 0.15],
+      "mirror": "x"
+    }
+  ],
+  "action": {
+    "type": "toggle",
+    "label": [
+      "Turn on",
+      "Turn off"
+    ],
+    "say": [
+      "You turn on the vacuum cleaner.",
+      "You turn off the vacuum cleaner."
+    ]
+  }
+}

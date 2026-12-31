@@ -1,0 +1,76 @@
+{
+  "word": "medicine cabinet",
+  "zh": "药柜",
+  "ipa": "/ˈmedɪsn ˌkæbɪnət/",
+  "example": {
+    "en": "The razor is in the medicine cabinet.",
+    "zh": "剃须刀在药柜里。"
+  },
+  "place": {
+    "on": [
+      "wall"
+    ],
+    "height": 1.695
+  },
+  "holds": true,
+  "thru": true,
+  "action": {
+    "type": "open",
+    "label": [
+      "Open",
+      "Close"
+    ],
+    "say": [
+      "You open the medicine cabinet.",
+      "You close the medicine cabinet."
+    ],
+    "move": [
+      {
+        "part": "m0",
+        "pivot": [-0.078, -1.35, -0.33],
+        "rot": [0, -108.862, 0]
+      },
+      {
+        "part": "m1",
+        "pivot": [-0.078, -1.35, 0.33],
+        "rot": [0, 108.862, 0]
+      }
+    ]
+  },
+  "mesh": {
+    "v": 308,
+    "i": 780,
+    "scale": 0.000021057771538438063
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 82],
+      "i": [0, 264],
+      "size": [0.053, 0.63, 0.322],
+      "at": [-0.105, 0.01, -0.165],
+      "face": [0.142, -4.09, -1, 0],
+      "name": "m0"
+    },
+    {
+      "shape": "mesh",
+      "v": [82, 82],
+      "i": [264, 264],
+      "size": [0.053, 0.63, 0.322],
+      "at": [-0.105, 0.01, 0.165],
+      "face": [0.142, -4.09, -1, 0],
+      "name": "m1"
+    },
+    {
+      "shape": "mesh",
+      "v": [164, 144],
+      "i": [528, 252],
+      "size": [0.25, 0.69, 0.72],
+      "at": [0.007, 0, 0],
+      "face": [0.142, -4.09, -1, 0]
+    }
+  ],
+  "home": {
+    "at": [11.858, 1.35, 4.09]
+  }
+}

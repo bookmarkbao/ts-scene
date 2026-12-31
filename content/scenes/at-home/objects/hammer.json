@@ -1,0 +1,33 @@
+{
+  "word": "hammer",
+  "zh": "锤子",
+  "ipa": "/ˈhæmər/",
+  "example": {
+    "en": "Hit the nail with a hammer.",
+    "zh": "用锤子钉钉子。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [8.02, 0.84, 2.66],
+    "on": "toolbox",
+    "ry": 90
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/trio-household-hammer.glb",
+      "size": [0.28, 0.0629, 0.101],
+      "turn": 90
+    }
+  ],
+  "credit": "CreativeTrio, Household Props 001, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

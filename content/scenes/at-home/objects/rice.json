@@ -1,0 +1,39 @@
+{
+  "word": "rice",
+  "zh": "大米",
+  "ipa": "/raɪs/",
+  "example": {
+    "en": "Cook the rice for twenty minutes.",
+    "zh": "米饭煮二十分钟。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [7.18, 0.905, 9.42],
+    "on": "pantry",
+    "ry": 90
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kenney-food-bag.glb",
+      "size": [0.1305, 0.19, 0.0697],
+      "turn": 90
+    },
+    {
+      "shape": "image",
+      "src": "images/k-rice.svg",
+      "size": [0.076, 0.076, 0],
+      "at": [0, 0.028, 0.03633333333333334]
+    }
+  ],
+  "credit": "Kenney, Kenney Food Kit, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

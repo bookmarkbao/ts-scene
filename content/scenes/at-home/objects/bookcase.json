@@ -1,0 +1,32 @@
+{
+  "word": "bookcase",
+  "zh": "书柜",
+  "ipa": "/ˈbʊkkeɪs/",
+  "example": {
+    "en": "The bookcase is full.",
+    "zh": "书柜满了。"
+  },
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "holds": true,
+  "mesh": {
+    "v": 216,
+    "i": 324,
+    "scale": 0.000054322946867275
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 216],
+      "i": [0, 324],
+      "size": [1.62, 1.78, 0.52],
+      "at": [0, 0, 0]
+    }
+  ],
+  "home": {
+    "at": [0.97, 0, 4.82]
+  }
+}

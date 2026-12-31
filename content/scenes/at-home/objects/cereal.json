@@ -1,0 +1,46 @@
+{
+  "word": "cereal",
+  "zh": "麦片",
+  "ipa": "/ˈsɪriəl/",
+  "example": {
+    "en": "Kids love cereal for breakfast.",
+    "zh": "孩子们早餐爱吃麦片。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [7.187, 1.285, 9.2],
+    "on": "pantry",
+    "ry": 90
+  },
+  "parts": [
+    {
+      "shape": "rbox",
+      "color": "#e8893a",
+      "size": [0.2, 0.3, 0.075],
+      "at": [0, 0, 0],
+      "r": 0.003
+    },
+    {
+      "shape": "image",
+      "src": "images/k-cereal.svg",
+      "size": [0.192, 0.288, 0],
+      "at": [0, 0.006, 0.0385]
+    },
+    {
+      "shape": "rbox",
+      "color": "#c9482f",
+      "size": [0.196, 0.006, 0.03],
+      "at": [0, 0.296, 0],
+      "r": 0.001
+    }
+  ],
+  "action": {
+    "type": "pick"
+  }
+}

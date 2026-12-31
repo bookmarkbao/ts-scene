@@ -1,0 +1,58 @@
+{
+  "word": "board game",
+  "zh": "桌游",
+  "ipa": "/ˈbɔːrd ɡeɪm/",
+  "example": {
+    "en": "Let's play a board game.",
+    "zh": "我们来玩桌游吧。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [0.575, 0.915, 4.79],
+    "on": "bookcase"
+  },
+  "parts": [
+    {
+      "shape": "rbox",
+      "color": "#c9482f",
+      "size": [0.42, 0.07, 0.3],
+      "at": [0, 0, 0],
+      "r": 0.004
+    },
+    {
+      "shape": "image",
+      "src": "images/h-game.svg",
+      "size": [0.41, 0.066, 0],
+      "at": [0, 0.002, 0.1515]
+    },
+    {
+      "shape": "rbox",
+      "color": "#3b7cc4",
+      "size": [0.4, 0.055, 0.28],
+      "at": [0.01, 0.07, 0],
+      "r": 0.004
+    },
+    {
+      "shape": "rbox",
+      "color": "#4d9a57",
+      "size": [0.38, 0.05, 0.27],
+      "at": [-0.01, 0.125, 0],
+      "r": 0.004
+    },
+    {
+      "shape": "image",
+      "src": "images/h-game.svg",
+      "size": [0.36, 0.045, 0],
+      "at": [-0.01, 0.127, 0.1365]
+    }
+  ],
+  "action": {
+    "type": "pick"
+  }
+}

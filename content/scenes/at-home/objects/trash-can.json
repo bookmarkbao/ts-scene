@@ -1,0 +1,118 @@
+{
+  "word": "trash can",
+  "zh": "垃圾桶",
+  "ipa": "/ˈtræʃ kæn/",
+  "example": {
+    "en": "Throw it in the trash can.",
+    "zh": "把它扔进垃圾桶。"
+  },
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "home": {
+    "at": [7.62, 0, 10.084],
+    "ry": 180
+  },
+  "parts": [
+    {
+      "shape": "lathe",
+      "color": "#aeb6bb",
+      "profile": [
+        [0, 0],
+        [0.135, 0],
+        [0.14, 0.01],
+        [0.158, 0.44],
+        [0.16, 0.455]
+      ],
+      "smooth": false,
+      "tex": "brushed",
+      "metal": 0.55,
+      "gloss": 0.55
+    },
+    {
+      "shape": "torus",
+      "color": "#8d9499",
+      "size": [0.325, 0.014, 0.325],
+      "at": [0, 0.44, 0],
+      "metal": 0.55,
+      "gloss": 0.55
+    },
+    {
+      "shape": "torus",
+      "color": "#2b2e33",
+      "size": [0.285, 0.02, 0.285],
+      "at": [0, 0, 0]
+    },
+    {
+      "shape": "lathe",
+      "color": "#d3d8dc",
+      "profile": [
+        [0, 0.075],
+        [0.06, 0.07],
+        [0.12, 0.045],
+        [0.16, 0.012],
+        [0.166, 0]
+      ],
+      "smooth": true,
+      "at": [0, 0.46, 0],
+      "name": "lid",
+      "metal": 0.55,
+      "gloss": 0.55
+    },
+    {
+      "shape": "cyl",
+      "color": "#2b2e33",
+      "size": [0.05, 0.012, 0.05],
+      "at": [0, 0.533, 0],
+      "name": "lid"
+    },
+    {
+      "shape": "rbox",
+      "color": "#2b2e33",
+      "size": [0.11, 0.014, 0.07],
+      "at": [0, 0.012, 0.165],
+      "r": 0.006
+    },
+    {
+      "shape": "rbox",
+      "color": "#8d9499",
+      "size": [0.09, 0.05, 0.02],
+      "at": [0, 0.42, -0.155],
+      "r": 0.004
+    },
+    {
+      "shape": "tube",
+      "color": "#7d858b",
+      "points": [
+        [0.158, 0.3, 0],
+        [0.19, 0.33, 0],
+        [0.19, 0.37, 0],
+        [0.158, 0.4, 0]
+      ],
+      "thick": 0.012,
+      "mirror": "x",
+      "metal": 0.55,
+      "gloss": 0.55
+    }
+  ],
+  "action": {
+    "type": "open",
+    "label": [
+      "Open",
+      "Close"
+    ],
+    "say": [
+      "You open the trash can.",
+      "You close the trash can."
+    ],
+    "move": [
+      {
+        "part": "lid",
+        "pivot": [0, 0.46, -0.16],
+        "rot": [-70, 0, 0]
+      }
+    ]
+  }
+}

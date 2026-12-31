@@ -1,0 +1,45 @@
+{
+  "word": "calendar",
+  "zh": "日历",
+  "ipa": "/ˈkælɪndər/",
+  "example": {
+    "en": "Write it on the calendar.",
+    "zh": "把它记在日历上。"
+  },
+  "show": "walk",
+  "lesson": "days",
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [6.662, 1.18, 8.925],
+    "ry": -90
+  },
+  "parts": [
+    {
+      "shape": "image",
+      "src": "images/h-calendar.svg",
+      "size": [0.48, 0.774, 0],
+      "at": [0, 0, 0.004]
+    },
+    {
+      "shape": "rbox",
+      "color": "#ffffff",
+      "size": [0.484, 0.778, 0.008],
+      "at": [0, 0, -0.002],
+      "r": 0.002
+    },
+    {
+      "shape": "cyl",
+      "color": "#c9a03f",
+      "size": [0.018, 0.5, 0.018],
+      "at": [0, 0.53, 0],
+      "rot": [0, 0, 90],
+      "metal": 0.7
+    }
+  ]
+}

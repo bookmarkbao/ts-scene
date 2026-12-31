@@ -1,0 +1,80 @@
+{
+  "word": "stovetop",
+  "zh": "灶台",
+  "ipa": "/ˈstoʊvtɑːp/",
+  "example": {
+    "en": "Be careful. The stovetop is hot.",
+    "zh": "小心，灶台很烫。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [10.12, 0.91, 5.07],
+    "on": "countertop"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kaykit-restaurant-stove-multi-countertop.glb",
+      "size": [0.64, 0.07, 0.5],
+      "stretch": true
+    },
+    {
+      "shape": "cyl",
+      "color": "#ff6a3a",
+      "size": [0.13, 0.006, 0.13],
+      "at": [-0.147, 0.06, -0.115],
+      "glow": 1,
+      "when": "on"
+    },
+    {
+      "shape": "cyl",
+      "color": "#ff6a3a",
+      "size": [0.13, 0.006, 0.13],
+      "at": [-0.147, 0.06, 0.115],
+      "glow": 1,
+      "when": "on"
+    },
+    {
+      "shape": "cyl",
+      "color": "#ff6a3a",
+      "size": [0.13, 0.006, 0.13],
+      "at": [0.147, 0.06, -0.115],
+      "glow": 1,
+      "when": "on"
+    },
+    {
+      "shape": "cyl",
+      "color": "#ff6a3a",
+      "size": [0.13, 0.006, 0.13],
+      "at": [0.147, 0.06, 0.115],
+      "glow": 1,
+      "when": "on"
+    }
+  ],
+  "credit": "Kay Lousberg, KayKit Restaurant Bits, CC0",
+  "action": {
+    "type": "toggle",
+    "label": [
+      "Turn on",
+      "Turn off"
+    ],
+    "say": [
+      "You turn on the stovetop.",
+      "You turn off the stovetop."
+    ]
+  },
+  "surfaces": [
+    {
+      "kind": "seat",
+      "y": 0.07,
+      "x": [-0.3, 0.3],
+      "z": [-0.23, 0.23]
+    }
+  ]
+}

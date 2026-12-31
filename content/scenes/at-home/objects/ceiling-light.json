@@ -1,0 +1,35 @@
+{
+  "word": "ceiling light",
+  "zh": "吸顶灯",
+  "ipa": "/ˈsiːlɪŋ laɪt/",
+  "example": {
+    "en": "Turn on the ceiling light.",
+    "zh": "把吸顶灯打开。"
+  },
+  "show": "walk",
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "mesh": {
+    "v": 114,
+    "i": 672,
+    "scale": 0.0000061037018951994435
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 114],
+      "i": [0, 672],
+      "size": [0.4, 0.2, 0.4],
+      "at": [0, 0, 0],
+      "shadow": false
+    }
+  ],
+  "home": {
+    "at": [9.9, 2.48, 2.3]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "word": "cushion",
+  "zh": "靠垫",
+  "ipa": "/ˈkʊʃn/",
+  "example": {
+    "en": "This cushion is very soft.",
+    "zh": "这个靠垫很软。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [3.77, 0.41, 5.06],
+    "on": "sofa"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kaykit-furniture-pillow-a.glb",
+      "size": [0.46, 0.1415, 0.3538],
+      "at": [-0.78, 0.02, 0.02],
+      "rot": [62, 0, 0]
+    },
+    {
+      "shape": "model",
+      "src": "models/kaykit-furniture-pillow-b.glb",
+      "size": [0.46, 0.1415, 0.3538],
+      "at": [0.78, 0.02, 0.02],
+      "rot": [62, 0, 0]
+    }
+  ],
+  "credit": "Kay Lousberg, KayKit Furniture Bits, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

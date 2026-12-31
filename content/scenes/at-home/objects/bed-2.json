@@ -1,0 +1,41 @@
+{
+  "word": "bed",
+  "zh": "床",
+  "ipa": "/bed/",
+  "example": {
+    "en": "I go to bed at ten.",
+    "zh": "我十点上床睡觉。"
+  },
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "holds": true,
+  "home": {
+    "at": [3.068, 0, 12.651],
+    "ry": -90
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "objects/bed-2.glb",
+      "size": [1.378, 0.767, 1.82],
+      "at": [0, 0, 0]
+    }
+  ],
+  "credit": "CreativeTrio, Household Props 001, CC0",
+  "action": {
+    "type": "sit",
+    "eye": [-0.001, 1, 0.168],
+    "yaw": -3.140796326794897
+  },
+  "surfaces": [
+    {
+      "kind": "seat",
+      "y": 0.6,
+      "x": [-1.045, 1.043],
+      "z": [-1.13, 1.128]
+    }
+  ]
+}

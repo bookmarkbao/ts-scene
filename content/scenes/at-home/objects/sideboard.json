@@ -1,0 +1,35 @@
+{
+  "word": "sideboard",
+  "zh": "餐边柜",
+  "ipa": "/ˈsaɪdbɔːrd/",
+  "example": {
+    "en": "The record player is on the sideboard.",
+    "zh": "唱机在餐边柜上。"
+  },
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "home": {
+    "at": [5.32, 0, 10.04],
+    "ry": 180
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/quaternius-house-drawer-4.glb",
+      "size": [1.48, 0.84, 0.48],
+      "stretch": true
+    }
+  ],
+  "credit": "Quaternius, Quaternius Ultimate House Interior Pack, CC0",
+  "surfaces": [
+    {
+      "kind": "shelf",
+      "y": 0.84,
+      "x": [-0.7, 0.7],
+      "z": [-0.2, 0.2]
+    }
+  ]
+}

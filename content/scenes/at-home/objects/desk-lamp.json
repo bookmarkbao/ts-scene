@@ -1,0 +1,49 @@
+{
+  "word": "desk lamp",
+  "zh": "台灯",
+  "ipa": "/ˈdesk læmp/",
+  "example": {
+    "en": "Turn off the desk lamp.",
+    "zh": "把台灯关掉。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [-0.449, 0.76, 0.54],
+    "on": "desk",
+    "ry": 90
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/quaternius-house-light-desk.glb",
+      "size": [0.1957, 0.445, 0.3518],
+      "turn": 0
+    },
+    {
+      "shape": "sphere",
+      "color": "#fff0b8",
+      "size": [0.07, 0.05, 0.07],
+      "at": [0, 0.29, 0.13],
+      "glow": 1,
+      "when": "on"
+    }
+  ],
+  "credit": "Quaternius, Quaternius Ultimate House Interior Pack, CC0",
+  "action": {
+    "type": "toggle",
+    "label": [
+      "Turn on",
+      "Turn off"
+    ],
+    "say": [
+      "You turn on the desk lamp.",
+      "You turn off the desk lamp."
+    ]
+  }
+}

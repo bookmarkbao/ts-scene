@@ -1,0 +1,74 @@
+{
+  "word": "table",
+  "zh": "桌子",
+  "ipa": "/ˈteɪbl/",
+  "example": {
+    "en": "We eat dinner at the table.",
+    "zh": "我们在桌边吃晚饭。"
+  },
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "home": {
+    "at": [9.64, 0, 8.9]
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/trio-household-table.glb",
+      "size": [1.31, 0.746, 0.86],
+      "stretch": true
+    },
+    {
+      "shape": "loft",
+      "rings": [
+        [0, 0.514, 0.355, 0, 0, 0.145],
+        [0.002, 0.518, 0.359, 0, 0, 0.145],
+        [0.004, 0.514, 0.355, 0, 0, 0.145]
+      ],
+      "at": [-0.32, 0.746, 0.211],
+      "color": "#80a696",
+      "tex": "fabric",
+      "mirror": "z",
+      "repeat": {
+        "n": 2,
+        "step": [0.64, 0, 0]
+      }
+    },
+    {
+      "shape": "box",
+      "size": [0.46, 0.0008, 0.005],
+      "at": [-0.32, 0.75, 0.354],
+      "color": "#f2e7c8",
+      "shadow": false,
+      "mirror": "z",
+      "repeat": {
+        "n": 2,
+        "step": [0.64, 0, 0]
+      }
+    },
+    {
+      "shape": "box",
+      "size": [0.46, 0.0008, 0.005],
+      "at": [-0.32, 0.75, 0.368],
+      "color": "#f2e7c8",
+      "shadow": false,
+      "mirror": "z",
+      "repeat": {
+        "n": 2,
+        "step": [0.64, 0, 0]
+      }
+    }
+  ],
+  "credit": "CreativeTrio, Household Props 001, CC0",
+  "surfaces": [
+    {
+      "kind": "table",
+      "y": 0.75,
+      "x": [-0.62, 0.62],
+      "z": [-0.4, 0.4]
+    }
+  ]
+}

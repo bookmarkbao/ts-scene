@@ -1,0 +1,39 @@
+{
+  "word": "sofa",
+  "zh": "沙发",
+  "ipa": "/ˈsoʊfə/",
+  "example": {
+    "en": "Come and sit on the sofa.",
+    "zh": "来沙发上坐。"
+  },
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "home": {
+    "at": [3.77, 0, 5.19]
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/quaternius-house-couch-large1.glb",
+      "size": [2.57, 0.94, 1.08],
+      "stretch": true
+    }
+  ],
+  "credit": "Quaternius, Quaternius Ultimate House Interior Pack, CC0",
+  "action": {
+    "type": "sit",
+    "eye": [-0.02, 1.12, 0.16],
+    "yaw": 3.141592653589793
+  },
+  "surfaces": [
+    {
+      "kind": "seat",
+      "y": 0.54,
+      "x": [-1.265, 1.265],
+      "z": [-0.52, 0.52]
+    }
+  ]
+}

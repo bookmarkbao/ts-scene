@@ -1,0 +1,50 @@
+{
+  "word": "clock",
+  "zh": "时钟",
+  "ipa": "/klɑːk/",
+  "example": {
+    "en": "The clock says ten past ten.",
+    "zh": "时钟显示十点十分。"
+  },
+  "scenes": [
+    "kitchen",
+    "cafe"
+  ],
+  "lesson": "time",
+  "place": {
+    "on": [
+      "wall"
+    ],
+    "height": 1.95
+  },
+  "parts": [
+    {
+      "shape": "cyl",
+      "size": [0.34, 0.04, 0.34],
+      "at": [0, 0.15, 0],
+      "rot": [90, 0, 0],
+      "color": "#7a4a30"
+    },
+    {
+      "shape": "cyl",
+      "size": [0.29, 0.008, 0.29],
+      "at": [0, 0.166, 0.022],
+      "rot": [90, 0, 0],
+      "color": "#fbfaf3"
+    },
+    {
+      "shape": "box",
+      "size": [0.014, 0.08, 0.006],
+      "at": [-0.032, 0.17, 0.03],
+      "rot": [0, 0, 55],
+      "color": "#2b3036"
+    },
+    {
+      "shape": "box",
+      "size": [0.01, 0.115, 0.006],
+      "at": [0.045, 0.148, 0.032],
+      "rot": [0, 0, -60],
+      "color": "#2b3036"
+    }
+  ]
+}

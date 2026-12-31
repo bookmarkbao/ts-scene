@@ -1,0 +1,90 @@
+{
+  "word": "ceiling light",
+  "zh": "吸顶灯",
+  "ipa": "/ˈsiːlɪŋ laɪt/",
+  "example": {
+    "en": "Turn on the ceiling light.",
+    "zh": "把吸顶灯打开。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [3.702, 1.869, 6.64]
+  },
+  "parts": [
+    {
+      "shape": "cyl",
+      "color": "#2b2e33",
+      "size": [0.12, 0.02, 0.12],
+      "at": [0, 0.71, 0]
+    },
+    {
+      "shape": "tube",
+      "color": "#2b2e33",
+      "points": [
+        [0, 0.72, 0],
+        [0, 0.6, 0],
+        [0, 0.5, 0]
+      ],
+      "thick": 0.016
+    },
+    {
+      "shape": "model",
+      "src": "models/quaternius-house-light-chandelier.glb",
+      "size": [0.8146, 0.52, 0.8146]
+    },
+    {
+      "shape": "sphere",
+      "color": "#fff0b8",
+      "size": [0.1, 0.1, 0.1],
+      "at": [0.21929036344183192, 0.2, 0.21911580614266346],
+      "glow": 1,
+      "opacity": 0.9,
+      "when": "on"
+    },
+    {
+      "shape": "sphere",
+      "color": "#fff0b8",
+      "size": [0.1, 0.1, 0.1],
+      "at": [-0.21916046516875934, 0.2, 0.2192457308752283],
+      "glow": 1,
+      "opacity": 0.9,
+      "when": "on"
+    },
+    {
+      "shape": "sphere",
+      "color": "#fff0b8",
+      "size": [0.1, 0.1, 0.1],
+      "at": [-0.2192010892137034, 0.2, -0.21920511510347115],
+      "glow": 1,
+      "opacity": 0.9,
+      "when": "on"
+    },
+    {
+      "shape": "sphere",
+      "color": "#fff0b8",
+      "size": [0.1, 0.1, 0.1],
+      "at": [0.21924975594494667, 0.2, -0.2191564384591092],
+      "glow": 1,
+      "opacity": 0.9,
+      "when": "on"
+    }
+  ],
+  "credit": "Quaternius, Quaternius Ultimate House Interior Pack, CC0",
+  "action": {
+    "type": "toggle",
+    "label": [
+      "Turn on",
+      "Turn off"
+    ],
+    "say": [
+      "You turn on the ceiling light.",
+      "You turn off the ceiling light."
+    ]
+  }
+}

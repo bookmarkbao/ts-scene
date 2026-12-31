@@ -1,0 +1,54 @@
+{
+  "word": "tray",
+  "zh": "托盘",
+  "ipa": "/treɪ/",
+  "example": {
+    "en": "Carry the drinks on a tray.",
+    "zh": "用托盘端饮料。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [7.05, 0.91, 8.62],
+    "on": "countertop-2",
+    "ry": 90
+  },
+  "parts": [
+    {
+      "shape": "loft",
+      "color": "#8a5a3c",
+      "wall": 0.012,
+      "smooth": false,
+      "rings": [
+        [0, 0.37, 0.27, 0, 0, 0.3],
+        [0.03, 0.4, 0.3, 0, 0, 0.3]
+      ],
+      "tex": "wood"
+    },
+    {
+      "shape": "tube",
+      "color": "#6b4430",
+      "points": [
+        [0.195, 0.028, -0.05],
+        [0.212, 0.034, -0.03],
+        [0.212, 0.034, 0.03],
+        [0.195, 0.028, 0.05]
+      ],
+      "thick": 0.012,
+      "mirror": "x"
+    }
+  ],
+  "surfaces": [
+    {
+      "kind": "table",
+      "y": 0.013,
+      "x": [-0.17, 0.17],
+      "z": [-0.12, 0.12]
+    }
+  ]
+}

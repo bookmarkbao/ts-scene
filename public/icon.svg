@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="114" fill="#ff5500"/>
+  <!-- 房间：两面墙和地板 -->
+  <g stroke-linejoin="round" stroke-width="20">
+    <path d="M72 186 232 94V270L72 362Z" fill="#ffd9c4" stroke="#ffd9c4"/>
+    <path d="M412 186 252 94V270L412 362Z" fill="#fff" stroke="#fff"/>
+    <path d="M242 292 402 384 242 456 82 384Z" fill="#ffc19e" stroke="#ffc19e"/>
+  </g>
+  <path d="M296 172 366 212V280L296 240Z" fill="#ff5500" stroke="#ff5500" stroke-width="12" stroke-linejoin="round"/>
+  <!-- 屋里的物件 -->
+  <g stroke-linejoin="round" stroke-width="10">
+    <path d="M242 300 306 334 242 368 178 334Z" fill="#ff8a3d" stroke="#ff8a3d"/>
+    <path d="M178 334 242 368V424L178 390Z" fill="#ff5500" stroke="#ff5500"/>
+    <path d="M306 334 242 368V424L306 390Z" fill="#c93f00" stroke="#c93f00"/>
+  </g>
+  <path d="M430 36q8 48 54 56-46 8-54 56-8-48-54-56 46-8 54-56Z" fill="#fff"/>
+</svg>

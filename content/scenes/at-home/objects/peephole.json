@@ -1,0 +1,36 @@
+{
+  "word": "peephole",
+  "zh": "猫眼",
+  "ipa": "/ˈpiːphoʊl/",
+  "example": {
+    "en": "Look through the peephole first.",
+    "zh": "先从猫眼看一下。"
+  },
+  "place": {
+    "on": [
+      "wall"
+    ],
+    "height": 1.606
+  },
+  "thru": true,
+  "mesh": {
+    "v": 42,
+    "i": 120,
+    "scale": 6.714072084719456e-7
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 42],
+      "i": [0, 120],
+      "size": [0.044, 0.012, 0.042],
+      "at": [0, 0, 0],
+      "face": [-6.47, 0.02, 0, 1]
+    }
+  ],
+  "home": {
+    "on": "door",
+    "part": "m0",
+    "at": [6.47, 1.6, -0.02]
+  }
+}

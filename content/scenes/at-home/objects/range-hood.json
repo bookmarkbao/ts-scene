@@ -1,0 +1,55 @@
+{
+  "word": "range hood",
+  "zh": "抽油烟机",
+  "ipa": "/ˈreɪndʒ hʊd/",
+  "example": {
+    "en": "Turn on the range hood when you cook.",
+    "zh": "做饭时打开抽油烟机。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [10.12, 1.324, 4.94]
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/tiny-kitchen-extractor-hood.glb",
+      "size": [0.68, 1.18, 0.52],
+      "stretch": true
+    },
+    {
+      "shape": "cyl",
+      "color": "#fff3c4",
+      "size": [0.07, 0.008, 0.07],
+      "at": [-0.16, -0.004, 0.02],
+      "glow": 1,
+      "when": "on"
+    },
+    {
+      "shape": "cyl",
+      "color": "#fff3c4",
+      "size": [0.07, 0.008, 0.07],
+      "at": [0.16, -0.004, 0.02],
+      "glow": 1,
+      "when": "on"
+    }
+  ],
+  "credit": "Isa Lousberg, Tiny Treats Charming Kitchen, CC0",
+  "action": {
+    "type": "toggle",
+    "label": [
+      "Turn on",
+      "Turn off"
+    ],
+    "say": [
+      "You turn on the range hood.",
+      "You turn off the range hood."
+    ]
+  }
+}

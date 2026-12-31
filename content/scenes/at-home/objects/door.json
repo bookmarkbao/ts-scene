@@ -1,0 +1,60 @@
+{
+  "word": "door",
+  "zh": "门",
+  "ipa": "/dɔːr/",
+  "example": {
+    "en": "Please close the door.",
+    "zh": "请关门。"
+  },
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "thru": true,
+  "action": {
+    "type": "open",
+    "label": [
+      "Open the door",
+      "Close the door"
+    ],
+    "say": [
+      "You open the door.",
+      "You close the door."
+    ],
+    "move": [
+      {
+        "part": "m0",
+        "pivot": [-0.62, 0, -0.01],
+        "rot": [0, -77.349, 0]
+      }
+    ]
+  },
+  "mesh": {
+    "v": 300,
+    "i": 576,
+    "scale": 0.00006775109103671377
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 240],
+      "i": [0, 468],
+      "size": [1.24, 2.11, 0.072],
+      "at": [0, 0.01, -0.034],
+      "face": [-6.47, 0.02, 0, 1],
+      "name": "m0"
+    },
+    {
+      "shape": "mesh",
+      "v": [240, 60],
+      "i": [468, 108],
+      "size": [1.44, 2.22, 0.07],
+      "at": [0, 0, 0.035],
+      "face": [-6.47, 0.02, 0, 1]
+    }
+  ],
+  "home": {
+    "at": [6.47, 0, -0.02]
+  }
+}

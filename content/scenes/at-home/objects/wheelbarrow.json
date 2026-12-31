@@ -1,0 +1,31 @@
+{
+  "word": "wheelbarrow",
+  "zh": "独轮手推车",
+  "ipa": "/ˈwiːlbæroʊ/",
+  "example": {
+    "en": "Push the wheelbarrow to the garden.",
+    "zh": "把独轮车推到花园去。"
+  },
+  "far": true,
+  "show": "walk",
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "mesh": {
+    "v": 82,
+    "i": 204,
+    "scale": 0.000024414807580797774
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 82],
+      "i": [0, 204],
+      "size": [1.6, 0.55, 0.8],
+      "at": [0, 0, 0],
+      "shadow": false
+    }
+  ]
+}

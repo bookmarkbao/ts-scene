@@ -1,0 +1,63 @@
+{
+  "word": "blanket",
+  "zh": "毯子",
+  "ipa": "/ˈblæŋkɪt/",
+  "example": {
+    "en": "I need another blanket.",
+    "zh": "我还要一条毯子。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [2.56, 0.305, 1.68],
+    "on": "bed"
+  },
+  "parts": [
+    {
+      "shape": "loft",
+      "color": "#4d9a6a",
+      "smooth": false,
+      "open": false,
+      "rings": [
+        [0, 1.92, 1.2, 0, 0, 0.1],
+        [0.2, 1.92, 1.2, 0, 0, 0.1],
+        [0.236, 1.8699999999999999, 1.15, 0, 0, 0.14]
+      ],
+      "tex": "fabric"
+    },
+    {
+      "shape": "rbox",
+      "color": "#f3eee0",
+      "size": [1.9, 0.026, 0.24],
+      "at": [0, 0.226, -0.47],
+      "r": 0.012,
+      "tex": "fabric"
+    },
+    {
+      "shape": "box",
+      "color": "#f3eee0",
+      "size": [1.924, 0.02, 0.004],
+      "at": [0, 0.04, 0.6]
+    },
+    {
+      "shape": "box",
+      "color": "#f3eee0",
+      "size": [1.924, 0.02, 0.004],
+      "at": [0, 0.08499999999999999, 0.6]
+    }
+  ],
+  "action": {
+    "type": "do",
+    "label": [
+      "Make the bed"
+    ],
+    "say": [
+      "You make the bed. The blanket is smooth."
+    ]
+  }
+}

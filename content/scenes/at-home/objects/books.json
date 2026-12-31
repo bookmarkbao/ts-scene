@@ -1,0 +1,101 @@
+{
+  "word": "books",
+  "zh": "书（复数）",
+  "ipa": "/bʊks/",
+  "example": {
+    "en": "These books are mine.",
+    "zh": "这些书是我的。"
+  },
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "home": {
+    "at": [0.963, 0.095, 4.805],
+    "on": "bookcase"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kaykit-furniture-book-set.glb",
+      "size": [0.34, 0.235, 0.17],
+      "stretch": true,
+      "at": [-0.5, 0, 0],
+      "turn": 0
+    },
+    {
+      "shape": "model",
+      "src": "models/kaykit-furniture-book-set.glb",
+      "size": [0.34, 0.235, 0.17],
+      "stretch": true,
+      "at": [-0.14, 0, 0],
+      "turn": 180
+    },
+    {
+      "shape": "model",
+      "src": "models/kaykit-furniture-book-set.glb",
+      "size": [0.34, 0.235, 0.17],
+      "stretch": true,
+      "at": [0.22, 0, 0],
+      "turn": 0
+    },
+    {
+      "shape": "model",
+      "src": "models/kaykit-furniture-book-set.glb",
+      "size": [0.34, 0.235, 0.17],
+      "stretch": true,
+      "at": [0, 0.41, 0],
+      "turn": 0
+    },
+    {
+      "shape": "model",
+      "src": "models/kaykit-furniture-book-set.glb",
+      "size": [0.34, 0.235, 0.17],
+      "stretch": true,
+      "at": [0.36, 0.41, 0],
+      "turn": 180
+    },
+    {
+      "shape": "model",
+      "src": "models/kaykit-furniture-book-set.glb",
+      "size": [0.34, 0.235, 0.17],
+      "stretch": true,
+      "at": [0.14, 0.82, 0],
+      "turn": 180
+    },
+    {
+      "shape": "model",
+      "src": "models/kaykit-furniture-book-set.glb",
+      "size": [0.34, 0.235, 0.17],
+      "stretch": true,
+      "at": [0.5, 0.82, 0],
+      "turn": 0
+    },
+    {
+      "shape": "model",
+      "src": "models/kaykit-furniture-book-set.glb",
+      "size": [0.34, 0.235, 0.17],
+      "stretch": true,
+      "at": [0.08, 1.23, 0],
+      "turn": 0
+    },
+    {
+      "shape": "model",
+      "src": "models/kaykit-furniture-book-set.glb",
+      "size": [0.34, 0.235, 0.17],
+      "stretch": true,
+      "at": [0.44, 1.23, 0],
+      "turn": 180
+    },
+    {
+      "shape": "model",
+      "src": "models/kaykit-furniture-book-single.glb",
+      "size": [0.05, 0.22, 0.17],
+      "stretch": true,
+      "at": [0.58, 0.41, 0],
+      "rot": [0, 0, 14]
+    }
+  ],
+  "credit": "Kay Lousberg, KayKit Furniture Bits, CC0"
+}

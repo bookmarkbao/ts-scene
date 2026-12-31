@@ -1,0 +1,39 @@
+{
+  "word": "vinegar",
+  "zh": "醋",
+  "ipa": "/ˈvɪnɪɡər/",
+  "example": {
+    "en": "Add oil and vinegar to the salad.",
+    "zh": "沙拉里加油和醋。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [7.177, 1.665, 9.2],
+    "on": "pantry",
+    "ry": 90
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/quaternius-food-bottle2.glb",
+      "size": [0.0752, 0.27, 0.0752]
+    },
+    {
+      "shape": "image",
+      "src": "images/k-vinegar.svg",
+      "size": [0.058, 0.028, 0],
+      "at": [0, 0.045, 0.03909704251386322],
+      "bend": 0.03909704251386322
+    }
+  ],
+  "credit": "Quaternius, Quaternius Ultimate Food Pack, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

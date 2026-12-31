@@ -1,0 +1,35 @@
+{
+  "word": "tiles",
+  "zh": "瓷砖",
+  "ipa": "/taɪlz/",
+  "example": {
+    "en": "The tiles are easy to clean.",
+    "zh": "瓷砖很好清洁。"
+  },
+  "show": "walk",
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "mesh": {
+    "v": 24,
+    "i": 36,
+    "scale": 0.00004577776421399579
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 24],
+      "i": [0, 36],
+      "size": [3, 0.53, 0.005],
+      "at": [0, 0, -0.001],
+      "shadow": false
+    }
+  ],
+  "home": {
+    "at": [10.45, 0.92, 4.678]
+  }
+}

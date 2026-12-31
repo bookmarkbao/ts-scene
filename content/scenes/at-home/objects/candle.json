@@ -1,0 +1,49 @@
+{
+  "word": "candle",
+  "zh": "蜡烛",
+  "ipa": "/ˈkændl/",
+  "example": {
+    "en": "Light the candle, please.",
+    "zh": "请点上蜡烛。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [0.38, 1.325, 4.862],
+    "on": "bookcase"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/tiny-bathroom-candle.glb",
+      "size": [0.12, 0.155, 0.12],
+      "stretch": true
+    },
+    {
+      "shape": "sphere",
+      "color": "#ffd36b",
+      "size": [0.05, 0.075, 0.05],
+      "at": [0, 0.1, 0],
+      "glow": 1,
+      "opacity": 0.55,
+      "when": "on"
+    }
+  ],
+  "credit": "Isa Lousberg, Tiny Treats Bubbly Bathroom, CC0",
+  "action": {
+    "type": "toggle",
+    "label": [
+      "Light the candle",
+      "Blow out the candle"
+    ],
+    "say": [
+      "You light the candle.",
+      "You blow out the candle."
+    ]
+  }
+}

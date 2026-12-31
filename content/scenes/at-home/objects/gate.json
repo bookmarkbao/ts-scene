@@ -1,0 +1,31 @@
+{
+  "word": "gate",
+  "zh": "大门",
+  "ipa": "/ɡeɪt/",
+  "example": {
+    "en": "Please close the gate.",
+    "zh": "请把大门关上。"
+  },
+  "far": true,
+  "show": "walk",
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "mesh": {
+    "v": 24,
+    "i": 36,
+    "scale": 0.000057985168004394665
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 24],
+      "i": [0, 36],
+      "size": [0.15, 1.9, 1.8],
+      "at": [0, 0, 0],
+      "shadow": false
+    }
+  ]
+}

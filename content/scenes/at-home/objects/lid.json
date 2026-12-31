@@ -1,0 +1,31 @@
+{
+  "word": "lid",
+  "zh": "盖子",
+  "ipa": "/lɪd/",
+  "example": {
+    "en": "Put the lid on the pan.",
+    "zh": "把锅盖盖上。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [10.62, 0.91, 5.002],
+    "on": "countertop"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/tiny-kitchen-lid.glb",
+      "size": [0.2, 0.0603, 0.2]
+    }
+  ],
+  "credit": "Isa Lousberg, Tiny Treats Charming Kitchen, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

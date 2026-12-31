@@ -1,0 +1,32 @@
+{
+  "word": "wall",
+  "zh": "墙",
+  "ipa": "/wɔːl/",
+  "example": {
+    "en": "This is the wall.",
+    "zh": "这是房间的一部分。"
+  },
+  "fixed": true,
+  "far": true,
+  "show": "walk",
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "mesh": {
+    "v": 48,
+    "i": 72,
+    "scale": 0.0007019257179479354
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 48],
+      "i": [0, 72],
+      "size": [0.4, 2, 46],
+      "at": [0, 0, 0],
+      "shadow": false
+    }
+  ]
+}

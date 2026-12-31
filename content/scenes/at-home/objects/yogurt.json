@@ -1,0 +1,68 @@
+{
+  "word": "yogurt",
+  "zh": "酸奶",
+  "ipa": "/ˈjoʊɡərt/",
+  "example": {
+    "en": "I eat yogurt with fruit.",
+    "zh": "我吃酸奶配水果。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [8.66, 1.195, 4.88],
+    "on": "fridge"
+  },
+  "parts": [
+    {
+      "shape": "loft",
+      "color": "#fbfaf6",
+      "smooth": false,
+      "gloss": 0.4,
+      "rings": [
+        [0, 0.056, 0.056],
+        [0.066, 0.076, 0.076]
+      ]
+    },
+    {
+      "shape": "lathe",
+      "color": "#dfe3e6",
+      "profile": [
+        [0, 0.07],
+        [0.04, 0.07],
+        [0.042, 0.067],
+        [0.04, 0.064]
+      ],
+      "smooth": false,
+      "metal": 0.55,
+      "gloss": 0.55
+    },
+    {
+      "shape": "box",
+      "color": "#dfe3e6",
+      "size": [0.018, 0.002, 0.018],
+      "at": [0.044, 0.066, 0]
+    },
+    {
+      "shape": "image",
+      "src": "images/k-yogurt.svg",
+      "size": [0.054, 0.034, 0],
+      "at": [0, 0.016, 0.0375],
+      "bend": 0.0375
+    },
+    {
+      "shape": "model",
+      "src": "models/kenney-food-strawberry.glb",
+      "size": [0.0171, 0.026, 0.0171],
+      "at": [0, 0.069, 0]
+    }
+  ],
+  "credit": "Kenney, Kenney Food Kit, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

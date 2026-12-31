@@ -1,0 +1,31 @@
+{
+  "word": "flowers",
+  "zh": "花",
+  "ipa": "/ˈflaʊərz/",
+  "example": {
+    "en": "These flowers smell lovely.",
+    "zh": "这些花真香。"
+  },
+  "far": true,
+  "show": "walk",
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "mesh": {
+    "v": 1040,
+    "i": 5760,
+    "scale": 0.0006586438335703838
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 1040],
+      "i": [0, 5760],
+      "size": [0.304, 0.28, 43.164],
+      "at": [0, 0, 0],
+      "shadow": false
+    }
+  ]
+}

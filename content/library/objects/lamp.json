@@ -1,0 +1,61 @@
+{
+  "word": "lamp",
+  "zh": "灯",
+  "ipa": "/læmp/",
+  "example": {
+    "en": "Turn on the lamp, please.",
+    "zh": "请把灯打开。"
+  },
+  "scenes": [
+    "cafe"
+  ],
+  "place": {
+    "on": [
+      "shelf",
+      "table",
+      "counter"
+    ]
+  },
+  "action": {
+    "type": "toggle",
+    "label": [
+      "Turn on",
+      "Turn off"
+    ],
+    "say": [
+      "You turn on the lamp.",
+      "You turn off the lamp."
+    ]
+  },
+  "parts": [
+    {
+      "shape": "lathe",
+      "profile": [
+        [0, 0],
+        [0.06, 0],
+        [0.075, 0.09],
+        [0.035, 0.17],
+        [0.01, 0.2]
+      ],
+      "at": [0, 0, 0],
+      "color": "#5d87b5"
+    },
+    {
+      "shape": "cyl",
+      "size": [0.24, 0.16, 0.24],
+      "top": 0.6,
+      "at": [0, 0.19, 0],
+      "color": "#e2d8bd",
+      "when": "off"
+    },
+    {
+      "shape": "cyl",
+      "size": [0.24, 0.16, 0.24],
+      "top": 0.6,
+      "at": [0, 0.19, 0],
+      "color": "#ffe9ac",
+      "glow": 0.9,
+      "when": "on"
+    }
+  ]
+}

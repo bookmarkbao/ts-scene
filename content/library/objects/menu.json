@@ -1,0 +1,32 @@
+{
+  "word": "menu",
+  "zh": "菜单",
+  "ipa": "/ˈmenjuː/",
+  "example": {
+    "en": "Could I see the menu, please?",
+    "zh": "我可以看一下菜单吗？"
+  },
+  "scenes": [
+    "cafe"
+  ],
+  "place": {
+    "on": [
+      "wall"
+    ],
+    "height": 1.75
+  },
+  "parts": [
+    {
+      "shape": "box",
+      "size": [1.1, 0.8, 0.03],
+      "at": [0, 0, 0],
+      "color": "#c79f6c"
+    },
+    {
+      "shape": "image",
+      "size": [1, 0.7, 0],
+      "at": [0, 0.05, 0.017],
+      "src": "images/menu.svg"
+    }
+  ]
+}

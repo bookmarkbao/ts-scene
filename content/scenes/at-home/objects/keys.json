@@ -1,0 +1,37 @@
+{
+  "word": "keys",
+  "zh": "钥匙",
+  "ipa": "/kiːz/",
+  "example": {
+    "en": "I can't find my keys.",
+    "zh": "我找不到钥匙了。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "action": {
+    "type": "pick"
+  },
+  "mesh": {
+    "v": 138,
+    "i": 684,
+    "scale": 0.000004119998779259621
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 138],
+      "i": [0, 684],
+      "size": [0.198, 0.135, 0.019],
+      "at": [0, 0, 0]
+    }
+  ],
+  "home": {
+    "at": [5.52, 1.365, 0.05],
+    "on": "key-rack"
+  }
+}

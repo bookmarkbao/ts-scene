@@ -1,0 +1,45 @@
+{
+  "word": "kitchen tongs",
+  "zh": "厨房夹",
+  "ipa": "/ˈkɪtʃɪn tɔːŋz/",
+  "example": {
+    "en": "Turn the meat with the kitchen tongs.",
+    "zh": "用厨房夹把肉翻面。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [10.737, 0.925, 5.195],
+    "on": "countertop"
+  },
+  "parts": [
+    {
+      "shape": "tube",
+      "color": "#9ba4aa",
+      "points": [
+        [-0.115, 0.006, 0],
+        [0, 0.008, 0.018],
+        [0.08, 0.007, 0.03],
+        [0.112, 0.004, 0.024]
+      ],
+      "thick": [0.012, 0.01, 0.014, 0.02],
+      "mirror": "z",
+      "metal": 0.55,
+      "gloss": 0.55
+    },
+    {
+      "shape": "sphere",
+      "color": "#c9402f",
+      "size": [0.02, 0.014, 0.024],
+      "at": [-0.115, 0, 0]
+    }
+  ],
+  "action": {
+    "type": "pick"
+  }
+}

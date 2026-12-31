@@ -1,0 +1,31 @@
+{
+  "word": "rolling pin",
+  "zh": "擀面杖",
+  "ipa": "/ˈroʊlɪŋ pɪn/",
+  "example": {
+    "en": "Roll the dough with a rolling pin.",
+    "zh": "用擀面杖擀面团。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [11.001, 0.912, 5.27],
+    "on": "countertop"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kenney-food-rollingpin.glb",
+      "size": [0.4, 0.0688, 0.0796]
+    }
+  ],
+  "credit": "Kenney, Kenney Food Kit, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

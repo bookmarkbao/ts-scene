@@ -1,0 +1,101 @@
+{
+  "word": "toy box",
+  "zh": "玩具箱",
+  "ipa": "/ˈtɔɪ bɑːks/",
+  "example": {
+    "en": "Put your toys in the toy box.",
+    "zh": "把玩具放进玩具箱。"
+  },
+  "lesson": "positions",
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "holds": true,
+  "home": {
+    "at": [4.15, 0.45, 6.969],
+    "on": "coffee-table"
+  },
+  "parts": [
+    {
+      "shape": "loft",
+      "color": "#d8433b",
+      "wall": 0.014,
+      "smooth": false,
+      "rings": [
+        [0, 0.36, 0.3, 0, 0, 0.2],
+        [0.17, 0.4, 0.34, 0, 0, 0.2]
+      ],
+      "gloss": 0.35
+    },
+    {
+      "shape": "sphere",
+      "color": "#f4cf3f",
+      "size": [0.05, 0.05, 0.01],
+      "at": [-0.11, 0.06, 0.158]
+    },
+    {
+      "shape": "sphere",
+      "color": "#4d9a57",
+      "size": [0.05, 0.05, 0.01],
+      "at": [0, 0.06, 0.158]
+    },
+    {
+      "shape": "sphere",
+      "color": "#3b7cc4",
+      "size": [0.05, 0.05, 0.01],
+      "at": [0.11, 0.06, 0.158]
+    },
+    {
+      "shape": "sphere",
+      "color": "#3b7cc4",
+      "size": [0.12, 0.12, 0.12],
+      "at": [-0.08, 0.05, 0.02]
+    },
+    {
+      "shape": "model",
+      "src": "models/tiny-bathroom-ducky.glb",
+      "size": [0.092, 0.1244, 0.13],
+      "at": [0.07, 0.07, 0]
+    },
+    {
+      "shape": "rbox",
+      "color": "#f4cf3f",
+      "size": [0.41, 0.022, 0.35],
+      "at": [0, 0.172, 0],
+      "r": 0.008,
+      "name": "lid"
+    },
+    {
+      "shape": "rbox",
+      "color": "#c9ab22",
+      "size": [0.08, 0.02, 0.02],
+      "at": [0, 0.176, 0.178],
+      "r": 0.006,
+      "name": "lid"
+    }
+  ],
+  "credit": "Isa Lousberg, Tiny Treats Bubbly Bathroom, CC0",
+  "action": {
+    "type": "open",
+    "label": [
+      "Open",
+      "Close"
+    ],
+    "say": [
+      "You open the toy box.",
+      "You close the toy box."
+    ],
+    "move": [
+      {
+        "part": "lid",
+        "pivot": [0, 0.18, -0.17],
+        "rot": [-108, 0, 0]
+      }
+    ],
+    "start": true
+  }
+}

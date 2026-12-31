@@ -1,0 +1,32 @@
+{
+  "word": "balcony",
+  "zh": "阳台",
+  "ipa": "/ˈbælkəni/",
+  "example": {
+    "en": "We have breakfast on the balcony.",
+    "zh": "我们在阳台上吃早餐。"
+  },
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "thru": true,
+  "mesh": {
+    "v": 28,
+    "i": 42,
+    "scale": 0.00007553331095309306
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 28],
+      "i": [0, 42],
+      "size": [1.59, 0.122, 4.95],
+      "at": [0, 0, 0]
+    }
+  ],
+  "home": {
+    "at": [13.055, -0.12, 7.775]
+  }
+}

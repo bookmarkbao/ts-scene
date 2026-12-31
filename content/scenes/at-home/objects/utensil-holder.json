@@ -1,0 +1,29 @@
+{
+  "word": "utensil holder",
+  "zh": "餐具筒",
+  "ipa": "/juːˈtensl ˌhoʊldər/",
+  "example": {
+    "en": "The spatula is in the utensil holder.",
+    "zh": "锅铲在餐具筒里。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "holds": true,
+  "home": {
+    "at": [11.519, 0.91, 4.945],
+    "on": "countertop"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/tiny-kitchen-utensils-cup.glb",
+      "size": [0.155, 0.2, 0.0962]
+    }
+  ],
+  "credit": "Isa Lousberg, Tiny Treats Charming Kitchen, CC0"
+}

@@ -1,0 +1,57 @@
+{
+  "word": "potatoes",
+  "zh": "土豆",
+  "ipa": "/pəˈteɪtoʊz/",
+  "example": {
+    "en": "Wash the potatoes.",
+    "zh": "把土豆洗一下。"
+  },
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "home": {
+    "at": [9.146, 0.06, 10.072],
+    "on": "crate",
+    "ry": 180
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kaykit-restaurant-food-ingredient-potato.glb",
+      "size": [0.0808, 0.105, 0.0915],
+      "at": [-0.06, 0, -0.05],
+      "turn": 0,
+      "rot": [80, 0, 0]
+    },
+    {
+      "shape": "model",
+      "src": "models/kaykit-restaurant-food-ingredient-potato.glb",
+      "size": [0.0915, 0.105, 0.0808],
+      "at": [0.055, 0, -0.04],
+      "turn": 90,
+      "rot": [70, 0, 0]
+    },
+    {
+      "shape": "model",
+      "src": "models/kaykit-restaurant-food-ingredient-potato.glb",
+      "size": [0.0808, 0.105, 0.0915],
+      "at": [-0.045, 0, 0.06],
+      "turn": 180,
+      "rot": [75, 0, 0]
+    },
+    {
+      "shape": "model",
+      "src": "models/kaykit-restaurant-food-ingredient-potato.glb",
+      "size": [0.0915, 0.105, 0.0808],
+      "at": [0.06, 0, 0.055],
+      "turn": 270,
+      "rot": [85, 0, 0]
+    }
+  ],
+  "credit": "Kay Lousberg, KayKit Restaurant Bits, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

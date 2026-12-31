@@ -1,0 +1,35 @@
+{
+  "word": "desk",
+  "zh": "书桌",
+  "ipa": "/desk/",
+  "example": {
+    "en": "My desk is a mess.",
+    "zh": "我的书桌很乱。"
+  },
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "home": {
+    "at": [-0.3, 0, 1.18],
+    "ry": 90
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kaykit-furniture-table-medium-long.glb",
+      "size": [2.24, 0.76, 0.76],
+      "stretch": true
+    }
+  ],
+  "credit": "Kay Lousberg, KayKit Furniture Bits, CC0",
+  "surfaces": [
+    {
+      "kind": "table",
+      "y": 0.76,
+      "x": [-1.08, 1.08],
+      "z": [-0.35, 0.35]
+    }
+  ]
+}

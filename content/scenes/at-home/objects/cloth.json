@@ -1,0 +1,34 @@
+{
+  "word": "cloth",
+  "zh": "抹布",
+  "ipa": "/klɔːθ/",
+  "example": {
+    "en": "Wipe the table with a cloth.",
+    "zh": "用抹布擦桌子。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "mesh": {
+    "v": 24,
+    "i": 36,
+    "scale": 0.000004119998779259621
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 24],
+      "i": [0, 36],
+      "size": [0.25, 0.135, 0.03],
+      "at": [0, 0, 0]
+    }
+  ],
+  "home": {
+    "at": [8.475, 1, 1.075],
+    "on": "drying-rack"
+  }
+}

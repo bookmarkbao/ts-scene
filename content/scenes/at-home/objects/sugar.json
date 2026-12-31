@@ -1,0 +1,39 @@
+{
+  "word": "sugar",
+  "zh": "糖",
+  "ipa": "/ˈʃʊɡər/",
+  "example": {
+    "en": "No sugar in my coffee, please.",
+    "zh": "我的咖啡不要加糖。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [7.193, 0.905, 9.62],
+    "on": "pantry",
+    "ry": 90
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/tiny-kitchen-container-kitchen-a-white.glb",
+      "size": [0.1351, 0.18, 0.1351]
+    },
+    {
+      "shape": "image",
+      "src": "images/k-sugar.svg",
+      "size": [0.075, 0.033, 0],
+      "at": [0, 0.05, 0.06228799249530957],
+      "bend": 0.06228799249530957
+    }
+  ],
+  "credit": "Isa Lousberg, Tiny Treats Charming Kitchen, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "word": "mirror",
+  "zh": "镜子",
+  "ipa": "/ˈmɪrər/",
+  "example": {
+    "en": "She is looking in the mirror.",
+    "zh": "她在照镜子。"
+  },
+  "lesson": "body",
+  "place": {
+    "on": [
+      "wall"
+    ],
+    "height": 1.687
+  },
+  "thru": true,
+  "home": {
+    "at": [11.962, 1.35, 3.36],
+    "ry": -90
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/tiny-bathroom-mirror.glb",
+      "size": [0.54, 0.673, 0.049],
+      "stretch": true
+    }
+  ],
+  "face": [0.04, -3.36, -1, 0],
+  "credit": "Isa Lousberg, Tiny Treats Bubbly Bathroom, CC0"
+}

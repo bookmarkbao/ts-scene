@@ -1,0 +1,31 @@
+{
+  "word": "vegetable garden",
+  "zh": "菜园",
+  "ipa": "/ˈvedʒtəbl ˌɡɑːrdn/",
+  "example": {
+    "en": "We grow carrots in the vegetable garden.",
+    "zh": "我们在菜园里种胡萝卜。"
+  },
+  "far": true,
+  "show": "walk",
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "mesh": {
+    "v": 736,
+    "i": 3924,
+    "scale": 0.00004882961516159555
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 736],
+      "i": [0, 3924],
+      "size": [3.2, 1.1, 3],
+      "at": [0, 0, 0],
+      "shadow": false
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "word": "roast chicken",
+  "zh": "烤鸡",
+  "ipa": "/ˌroʊst ˈtʃɪkɪn/",
+  "example": {
+    "en": "The roast chicken smells great.",
+    "zh": "烤鸡闻起来真香。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [10.05, 0.478, 5.03],
+    "on": "oven"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/tiny-kitchen-plate.glb",
+      "size": [0.27, 0.036, 0.27]
+    },
+    {
+      "shape": "model",
+      "src": "models/kenney-food-turkey.glb",
+      "size": [0.22, 0.0874, 0.1625],
+      "at": [0, 0.018, 0]
+    }
+  ],
+  "credit": "Isa Lousberg, Tiny Treats Charming Kitchen, CC0；Kenney, Kenney Food Kit, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

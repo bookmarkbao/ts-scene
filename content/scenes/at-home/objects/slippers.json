@@ -1,0 +1,28 @@
+{
+  "word": "slippers",
+  "zh": "拖鞋",
+  "ipa": "/ˈslɪpərz/",
+  "example": {
+    "en": "Put on your slippers.",
+    "zh": "穿上拖鞋。"
+  },
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "home": {
+    "at": [3.95, 0.015, 1]
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/tiny-bathroom-slippers.glb",
+      "size": [0.34, 0.0953, 0.2729]
+    }
+  ],
+  "credit": "Isa Lousberg, Tiny Treats Bubbly Bathroom, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

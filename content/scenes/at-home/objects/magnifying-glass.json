@@ -1,0 +1,59 @@
+{
+  "word": "magnifying glass",
+  "zh": "放大镜",
+  "ipa": "/ˈmæɡnɪfaɪɪŋ ɡlæs/",
+  "example": {
+    "en": "Look through the magnifying glass.",
+    "zh": "用放大镜看。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [0.4, 0.243, 6.18],
+    "on": "side-table-2",
+    "ry": 90
+  },
+  "parts": [
+    {
+      "shape": "torus",
+      "color": "#2b2e33",
+      "size": [0.12, 0.014, 0.12],
+      "at": [-0.075, 0, 0]
+    },
+    {
+      "shape": "cyl",
+      "color": "#cfe8f2",
+      "size": [0.108, 0.005, 0.108],
+      "at": [-0.075, 0.004, 0],
+      "opacity": 0.45,
+      "gloss": 0.95
+    },
+    {
+      "shape": "tube",
+      "color": "#2b2e33",
+      "points": [
+        [-0.017, 0.007, 0],
+        [0.02, 0.007, 0],
+        [0.08, 0.008, 0],
+        [0.125, 0.007, 0]
+      ],
+      "thick": [0.012, 0.018, 0.022, 0.02],
+      "gloss": 0.4
+    },
+    {
+      "shape": "cyl",
+      "color": "#c9a03f",
+      "size": [0.016, 0.014, 0.016],
+      "at": [-0.018, 0, 0],
+      "metal": 0.7
+    }
+  ],
+  "action": {
+    "type": "pick"
+  }
+}

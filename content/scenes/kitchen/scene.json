@@ -1,0 +1,124 @@
+{
+  "title": "Kitchen",
+  "zh": "厨房",
+  "room": {
+    "w": 4.6,
+    "d": 3.8,
+    "h": 2.6,
+    "floor": "tile",
+    "wall": "#e6e1d4",
+    "wainscot": "#c8d3ca",
+    "windows": [
+      {
+        "wall": "left",
+        "at": 1.75,
+        "w": 1.3,
+        "h": 1.15,
+        "y": 1.05
+      }
+    ]
+  },
+  "items": [
+    {
+      "object": "counter",
+      "at": [2.75, 0, 0.35],
+      "ry": 0,
+      "pin": true
+    },
+    {
+      "object": "fridge",
+      "at": [1.05, 0, 0.34],
+      "ry": 0,
+      "pin": true
+    },
+    {
+      "object": "table",
+      "at": [2.9, 0, 2.35],
+      "ry": 0,
+      "pin": true
+    },
+    {
+      "object": "chair",
+      "at": [2.55, 0, 1.72],
+      "ry": 0,
+      "pin": true
+    },
+    {
+      "object": "chair",
+      "at": [3.25, 0, 3],
+      "ry": 180,
+      "pin": true
+    },
+    {
+      "object": "shelf",
+      "at": [3.1, 1.45, 0.15],
+      "ry": 0,
+      "pin": true
+    },
+    {
+      "object": "kettle",
+      "at": [1.69, 0.91, 0.17],
+      "ry": 0
+    },
+    {
+      "object": "bread",
+      "at": [1.69, 0.91, 0.57],
+      "ry": 0
+    },
+    {
+      "object": "cutting-board",
+      "at": [2.21, 0.91, 0.49],
+      "ry": 0
+    },
+    {
+      "object": "knife",
+      "at": [2.73, 0.91, 0.61],
+      "ry": 0
+    },
+    {
+      "object": "milk",
+      "at": [2.57, 0.91, 0.13],
+      "ry": 0
+    },
+    {
+      "object": "apple",
+      "at": [2.31, 0.75, 2.66],
+      "ry": 0
+    },
+    {
+      "object": "banana",
+      "at": [2.63, 0.746, 2.66],
+      "ry": 0
+    },
+    {
+      "object": "plate",
+      "at": [3.03, 0.75, 2.58],
+      "ry": 0
+    },
+    {
+      "object": "mug",
+      "at": [3.39, 0.75, 2.66],
+      "ry": 0
+    },
+    {
+      "object": "clock",
+      "at": [2.32, 1.78, 0.025],
+      "ry": 0
+    },
+    {
+      "object": "plant",
+      "at": [0.45, 0, 1.75],
+      "ry": 90
+    },
+    {
+      "object": "book",
+      "at": [2.55, 1.65, 0.15],
+      "ry": 0
+    },
+    {
+      "object": "toaster",
+      "at": [3.21, 0.91, 0.53],
+      "ry": 0
+    }
+  ]
+}

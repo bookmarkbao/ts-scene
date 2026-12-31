@@ -1,0 +1,32 @@
+{
+  "word": "oven mitt",
+  "zh": "隔热手套",
+  "ipa": "/ˈʌvn mɪt/",
+  "example": {
+    "en": "Wear an oven mitt.",
+    "zh": "戴上隔热手套。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [10.72, 1.115, 4.718],
+    "on": "rail"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/tiny-kitchen-oven-glove.glb",
+      "size": [0.1495, 0.066, 0.1764],
+      "rot": [90, 0, 0]
+    }
+  ],
+  "credit": "Isa Lousberg, Tiny Treats Charming Kitchen, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

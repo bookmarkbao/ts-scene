@@ -1,0 +1,37 @@
+{
+  "word": "apple juice",
+  "zh": "苹果汁",
+  "ipa": "/ˈæpl dʒuːs/",
+  "example": {
+    "en": "Would you like some apple juice?",
+    "zh": "你想喝点苹果汁吗？"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [8.2, 1.195, 4.86],
+    "on": "fridge"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kenney-food-carton-small.glb",
+      "size": [0.1176, 0.2, 0.1176]
+    },
+    {
+      "shape": "image",
+      "src": "images/k-juice.svg",
+      "size": [0.066, 0.066, 0],
+      "at": [0, 0.018, 0.06032352941176471]
+    }
+  ],
+  "credit": "Kenney, Kenney Food Kit, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

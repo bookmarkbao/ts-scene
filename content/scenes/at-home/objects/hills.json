@@ -1,0 +1,31 @@
+{
+  "word": "hills",
+  "zh": "山丘",
+  "ipa": "/hɪlz/",
+  "example": {
+    "en": "You can see the hills from here.",
+    "zh": "从这里能看见山丘。"
+  },
+  "far": true,
+  "show": "walk",
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "mesh": {
+    "v": 292,
+    "i": 1728,
+    "scale": 0.0017966061788355105
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 292],
+      "i": [0, 1728],
+      "size": [32.576, 30, 117.739],
+      "at": [0, 0, 0],
+      "shadow": false
+    }
+  ]
+}

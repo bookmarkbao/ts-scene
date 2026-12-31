@@ -1,0 +1,131 @@
+{
+  "word": "eggs",
+  "zh": "鸡蛋",
+  "ipa": "/eɡz/",
+  "example": {
+    "en": "We need six eggs.",
+    "zh": "我们需要六个鸡蛋。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [8.16, 0.786, 5],
+    "on": "fridge"
+  },
+  "parts": [
+    {
+      "shape": "loft",
+      "color": "#b9ada0",
+      "smooth": false,
+      "rings": [
+        [0, 0.27, 0.17, 0, 0, 0.25],
+        [0.032, 0.3, 0.19, 0, 0, 0.25]
+      ]
+    },
+    {
+      "shape": "loft",
+      "color": "#a3978a",
+      "smooth": false,
+      "rings": [
+        [0.031, 0.076, 0.076],
+        [0.036, 0.066, 0.066]
+      ],
+      "at": [-0.095, 0, -0.043]
+    },
+    {
+      "shape": "loft",
+      "color": "#a3978a",
+      "smooth": false,
+      "rings": [
+        [0.031, 0.076, 0.076],
+        [0.036, 0.066, 0.066]
+      ],
+      "at": [-0.095, 0, 0.043]
+    },
+    {
+      "shape": "loft",
+      "color": "#a3978a",
+      "smooth": false,
+      "rings": [
+        [0.031, 0.076, 0.076],
+        [0.036, 0.066, 0.066]
+      ],
+      "at": [0, 0, -0.043]
+    },
+    {
+      "shape": "loft",
+      "color": "#a3978a",
+      "smooth": false,
+      "rings": [
+        [0.031, 0.076, 0.076],
+        [0.036, 0.066, 0.066]
+      ],
+      "at": [0, 0, 0.043]
+    },
+    {
+      "shape": "loft",
+      "color": "#a3978a",
+      "smooth": false,
+      "rings": [
+        [0.031, 0.076, 0.076],
+        [0.036, 0.066, 0.066]
+      ],
+      "at": [0.095, 0, -0.043]
+    },
+    {
+      "shape": "loft",
+      "color": "#a3978a",
+      "smooth": false,
+      "rings": [
+        [0.031, 0.076, 0.076],
+        [0.036, 0.066, 0.066]
+      ],
+      "at": [0.095, 0, 0.043]
+    },
+    {
+      "shape": "model",
+      "src": "models/quaternius-food-egg-whole.glb",
+      "size": [0.0592, 0.076, 0.0592],
+      "at": [-0.095, 0.022, -0.043]
+    },
+    {
+      "shape": "model",
+      "src": "models/quaternius-food-egg-whole-white.glb",
+      "size": [0.0592, 0.076, 0.0592],
+      "at": [-0.095, 0.022, 0.043]
+    },
+    {
+      "shape": "model",
+      "src": "models/quaternius-food-egg-whole-white.glb",
+      "size": [0.0592, 0.076, 0.0592],
+      "at": [0, 0.022, -0.043]
+    },
+    {
+      "shape": "model",
+      "src": "models/quaternius-food-egg-whole.glb",
+      "size": [0.0592, 0.076, 0.0592],
+      "at": [0, 0.022, 0.043]
+    },
+    {
+      "shape": "model",
+      "src": "models/quaternius-food-egg-whole.glb",
+      "size": [0.0592, 0.076, 0.0592],
+      "at": [0.095, 0.022, -0.043]
+    },
+    {
+      "shape": "model",
+      "src": "models/quaternius-food-egg-whole-white.glb",
+      "size": [0.0592, 0.076, 0.0592],
+      "at": [0.095, 0.022, 0.043]
+    }
+  ],
+  "credit": "Quaternius, Quaternius Ultimate Food Pack, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

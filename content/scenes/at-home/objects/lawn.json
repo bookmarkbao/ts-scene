@@ -1,0 +1,31 @@
+{
+  "word": "lawn",
+  "zh": "草坪",
+  "ipa": "/lɔːn/",
+  "example": {
+    "en": "He is mowing the lawn.",
+    "zh": "他在修剪草坪。"
+  },
+  "far": true,
+  "show": "walk",
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "mesh": {
+    "v": 4,
+    "i": 6,
+    "scale": 0.0011444441053498947
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 4],
+      "i": [0, 6],
+      "size": [47.499, 0, 75],
+      "at": [0, 0, 0],
+      "shadow": false
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "word": "milk",
+  "zh": "牛奶",
+  "ipa": "/mɪlk/",
+  "example": {
+    "en": "Would you like some milk?",
+    "zh": "你要来点牛奶吗？"
+  },
+  "scenes": [
+    "kitchen",
+    "cafe"
+  ],
+  "place": {
+    "on": [
+      "counter",
+      "table"
+    ]
+  },
+  "action": {
+    "type": "pick"
+  },
+  "parts": [
+    {
+      "shape": "box",
+      "size": [0.08, 0.18, 0.08],
+      "at": [0, 0, 0],
+      "color": "#fbfaf5"
+    },
+    {
+      "shape": "box",
+      "size": [0.082, 0.07, 0.082],
+      "at": [0, 0.05, 0],
+      "color": "#4f8fc0"
+    },
+    {
+      "shape": "cyl",
+      "size": [0.113, 0.045, 0.113],
+      "top": 0.25,
+      "seg": 4,
+      "at": [0, 0.18, 0],
+      "rot": [0, 45, 0],
+      "color": "#eef2f4"
+    },
+    {
+      "shape": "cyl",
+      "size": [0.03, 0.02, 0.03],
+      "at": [0, 0.215, 0],
+      "color": "#3f7fc0"
+    }
+  ]
+}

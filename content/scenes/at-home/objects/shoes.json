@@ -1,0 +1,37 @@
+{
+  "word": "shoes",
+  "zh": "鞋",
+  "ipa": "/ʃuːz/",
+  "example": {
+    "en": "Take off your shoes.",
+    "zh": "把鞋脱了。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "action": {
+    "type": "pick"
+  },
+  "mesh": {
+    "v": 320,
+    "i": 1824,
+    "scale": 0.000004272591326639597
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 320],
+      "i": [0, 1824],
+      "size": [0.28, 0.09, 0.26],
+      "at": [0, 0, 0]
+    }
+  ],
+  "home": {
+    "at": [5.47, 0.38, 1.74],
+    "on": "shoe-rack"
+  }
+}

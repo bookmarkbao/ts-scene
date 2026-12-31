@@ -1,0 +1,71 @@
+{
+  "word": "cabinets",
+  "zh": "橱柜",
+  "ipa": "/ˈkæbɪnəts/",
+  "example": {
+    "en": "The cabinets are green.",
+    "zh": "橱柜是绿色的。"
+  },
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "holds": true,
+  "action": {
+    "type": "open",
+    "label": [
+      "Open",
+      "Close"
+    ],
+    "say": [
+      "You open the cabinet.",
+      "You close the cabinet."
+    ],
+    "move": [
+      {
+        "part": "m0",
+        "pivot": [-1.47, 0, -0.93],
+        "rot": [0, -97.403, 0]
+      },
+      {
+        "part": "m1",
+        "pivot": [-0.68, 0, -0.93],
+        "rot": [0, 97.403, 0]
+      }
+    ]
+  },
+  "mesh": {
+    "v": 719,
+    "i": 1992,
+    "scale": 0.00004852443006683553
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 82],
+      "i": [0, 264],
+      "size": [0.387, 0.57, 0.057],
+      "at": [-1.273, 0.1, -0.916],
+      "name": "m0"
+    },
+    {
+      "shape": "mesh",
+      "v": [82, 82],
+      "i": [264, 264],
+      "size": [0.387, 0.57, 0.057],
+      "at": [-0.877, 0.1, -0.916],
+      "name": "m1"
+    },
+    {
+      "shape": "mesh",
+      "v": [164, 555],
+      "i": [528, 1464],
+      "size": [3, 0.86, 3.18],
+      "at": [0, 0, 0]
+    }
+  ],
+  "home": {
+    "at": [10.44, 0, 6.29]
+  }
+}

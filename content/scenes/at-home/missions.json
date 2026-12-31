@@ -1,0 +1,230 @@
+[
+  {"id": "ready-to-cook", "title": "Ready to cook", "zh": "准备做饭", "steps": [
+    {"word": "kitchen island", "say": "In the middle of the kitchen, find the island.", "zh": "在厨房中间，找到中岛台。", "done": "The island provides a large countertop.", "doneZh": "中岛台的台面很大。"},
+    {"word": "cutting board", "say": "On the island, look for the wooden cutting board.", "zh": "在中岛台上，找木头切菜板。", "done": "The board is made of wood. The knife is on it.", "doneZh": "切菜板是木头做的，刀就在上面。"},
+    {"word": "knife", "say": "Look at the knife lying on the board.", "zh": "看看放在切菜板上的刀。", "done": "The knife has a gray blade and a brown handle.", "doneZh": "这把刀的刀刃是灰色的，刀柄是棕色的。"},
+    {"word": "tomato sauce", "say": "Also on the island, find the jar of tomato sauce.", "zh": "也在中岛台上，找到那罐番茄酱汁。", "done": "Here is the tomato sauce in its jar.", "doneZh": "番茄酱汁就在罐子里。"},
+    {"word": "ketchup", "say": "Near the jar, find the red bottle of ketchup.", "zh": "在罐子旁边，找到红色的番茄酱瓶。", "done": "The ketchup is in a bottle, not in a jar.", "doneZh": "番茄酱装在瓶子里，不是罐子里。"},
+    {"word": "oil", "say": "On the countertop, find the green bottle of oil.", "zh": "在台面上，找到绿色的油瓶。", "done": "We use oil for cooking.", "doneZh": "我们做饭要用油。"},
+    {"word": "microwave", "say": "At the end of the countertop, find the microwave.", "zh": "在台面尽头，找到微波炉。", "done": "The microwave is different from the oven. The oven is under the stovetop.", "doneZh": "微波炉和烤箱不一样，烤箱在灶台下面。"}
+  ] },
+  {"id": "cereal-and-milk", "title": "Cereal and milk", "zh": "麦片加牛奶", "steps": [
+    {"word": "pantry", "do": "on", "say": "Open the large pantry.", "zh": "打开大食品柜。", "done": "The pantry is open.", "doneZh": "食品柜打开了。"},
+    {"word": "cereal", "do": "on", "say": "Take the box of cereal.", "zh": "拿那盒麦片。", "done": "You have the cereal.", "doneZh": "麦片拿到了。"},
+    {"word": "bowl", "say": "Now find a bowl on the table.", "zh": "现在在桌上找一只碗。", "done": "Pour the cereal into the bowl.", "doneZh": "把麦片倒进碗里。"},
+    {"word": "spoon", "say": "You need something to eat with. Find the spoon.", "zh": "还需要餐具，找到勺子。", "done": "The spoon is next to the plate.", "doneZh": "勺子在盘子旁边。"},
+    {"word": "fridge", "do": "on", "say": "Open the fridge.", "zh": "打开冰箱。", "done": "It is cold inside.", "doneZh": "里面很凉。"},
+    {"word": "milk", "do": "on", "say": "Take the milk.", "zh": "拿牛奶。", "done": "Add some milk to the cereal.", "doneZh": "往麦片里加点牛奶。"},
+    {"word": "fridge", "do": "off", "say": "Close the fridge, please.", "zh": "请把冰箱关上。", "done": "Good. The fridge is closed.", "doneZh": "很好，冰箱关好了。"},
+    {"word": "chair", "do": "on", "say": "Sit down on a chair.", "zh": "找把椅子坐下。", "done": "Enjoy your breakfast!", "doneZh": "早餐吃得开心！"}
+  ] },
+  {"id": "clean-hands", "title": "Clean hands", "zh": "把手洗干净", "steps": [
+    {"word": "bathroom sink", "say": "Go to the bathroom and find the sink.", "zh": "去浴室，找到洗手池。", "done": "This is where you wash your hands.", "doneZh": "在这里洗手。"},
+    {"word": "faucet", "do": "on", "say": "Turn on the faucet.", "zh": "打开水龙头。", "done": "The water is running.", "doneZh": "水流出来了。"},
+    {"word": "soap", "do": "on", "say": "Take the soap.", "zh": "拿肥皂。", "done": "Wash your hands well.", "doneZh": "把手好好洗干净。"},
+    {"word": "faucet", "do": "off", "say": "Turn off the faucet.", "zh": "关上水龙头。", "done": "Good. Don't waste water.", "doneZh": "很好，不要浪费水。"},
+    {"word": "towel", "do": "on", "say": "Dry your hands with the towel.", "zh": "用毛巾把手擦干。", "done": "Now your hands are clean and dry.", "doneZh": "现在手又干净又干爽。"}
+  ] },
+  {"id": "coffee-to-start-the-day", "title": "Coffee to start the day", "zh": "一天从咖啡开始", "steps": [
+    {"word": "pantry", "do": "on", "say": "Open the large pantry.", "zh": "打开大食品柜。", "done": "The food is arranged on several shelves.", "doneZh": "食物摆在好几层架子上。"},
+    {"word": "coffee", "do": "on", "say": "Find the coffee in its brown jar.", "zh": "找到棕色罐子里的咖啡。", "done": "Here is the coffee.", "doneZh": "咖啡在这里。"},
+    {"word": "kettle", "do": "on", "say": "On the countertop, find the kettle.", "zh": "在台面上，找到水壶。", "done": "The kettle heats the water.", "doneZh": "水壶在烧水。"},
+    {"word": "coffee machine", "do": "on", "say": "Now find the coffee machine.", "zh": "现在找到咖啡机。", "done": "The coffee is ready.", "doneZh": "咖啡好了。"}
+  ] },
+  {"id": "the-plant-is-thirsty", "title": "The plant is thirsty", "zh": "植物渴了", "steps": [
+    {"word": "plant", "say": "Find the big green plant in the living room.", "zh": "在客厅找到那盆绿色的大植物。", "done": "Its leaves are dry. It needs water.", "doneZh": "它的叶子干了，要浇水。"},
+    {"word": "watering can", "do": "on", "say": "Pick up the watering can. It is on the floor.", "zh": "拿起地上的洒水壶。", "done": "The watering can is full.", "doneZh": "洒水壶是满的。"},
+    {"word": "plant", "do": "on", "say": "Now water the plant.", "zh": "现在给植物浇水。", "done": "The plant feels better.", "doneZh": "植物舒服多了。"},
+    {"word": "French door", "say": "Walk to the balcony. Find the French door.", "zh": "去阳台，找到落地门。", "done": "The balcony is behind this door.", "doneZh": "门后面就是阳台。"},
+    {"word": "geraniums", "do": "on", "say": "Water the geraniums too.", "zh": "给天竺葵也浇点水。", "done": "The flowers are happy now.", "doneZh": "花儿现在很开心。"}
+  ] },
+  {"id": "a-little-snack", "title": "A little snack", "zh": "吃点小零食", "steps": [
+    {"word": "fridge", "do": "on", "say": "You are hungry. Open the fridge.", "zh": "你饿了，打开冰箱。", "done": "Let's see what we have.", "doneZh": "看看有什么吃的。"},
+    {"word": "yogurt", "do": "on", "say": "Take a yogurt.", "zh": "拿一杯酸奶。", "done": "Yogurt is a good snack.", "doneZh": "酸奶是不错的零食。"},
+    {"word": "strawberries", "say": "Look for some red fruit in the fridge.", "zh": "在冰箱里找红色的水果。", "done": "Yes, strawberries!", "doneZh": "对，是草莓！"},
+    {"word": "pantry", "do": "on", "say": "Open the pantry.", "zh": "打开食品柜。", "done": "There are sweet things here.", "doneZh": "这里有甜的东西。"},
+    {"word": "cookies", "do": "on", "say": "Take some cookies.", "zh": "拿几块饼干。", "done": "Just two cookies, please!", "doneZh": "只能吃两块哦！"},
+    {"word": "plate", "say": "Find a plate for your snack.", "zh": "找个盘子装零食。", "done": "Put the cookies on the plate.", "doneZh": "把饼干放在盘子里。"}
+  ] },
+  {"id": "dinner-is-ready", "title": "Dinner is ready", "zh": "晚饭好了", "steps": [
+    {"word": "oven mitt", "do": "on", "say": "The oven is hot. Take the oven mitt first.", "zh": "烤箱很烫，先拿隔热手套。", "done": "Now your hand is safe.", "doneZh": "现在手不会烫到了。"},
+    {"word": "oven", "do": "on", "say": "Open the oven.", "zh": "打开烤箱。", "done": "It smells delicious.", "doneZh": "闻起来真香。"},
+    {"word": "roast chicken", "do": "on", "say": "Take out the roast chicken.", "zh": "把烤鸡拿出来。", "done": "The chicken is golden brown.", "doneZh": "鸡烤得金黄。"},
+    {"word": "fork", "say": "Find the fork on the table.", "zh": "在桌上找到叉子。", "done": "The fork is for the chicken.", "doneZh": "叉子用来吃鸡肉。"},
+    {"word": "chair", "do": "on", "say": "Sit down. Dinner is ready!", "zh": "坐下吧，晚饭好了！", "done": "Enjoy your dinner!", "doneZh": "祝你用餐愉快！"}
+  ] },
+  {"id": "laundry-to-put-away", "title": "Laundry to put away", "zh": "收拾要洗的衣服", "steps": [
+    {"word": "basket", "say": "Find the laundry basket in the bathroom.", "zh": "在浴室找到洗衣篮。", "done": "We put dirty clothes in the basket.", "doneZh": "脏衣服放在篮子里。"},
+    {"word": "pants", "do": "on", "say": "There are clothes on the floor. Pick up the pants.", "zh": "地上有衣服，把裤子捡起来。", "done": "The pants are blue.", "doneZh": "裤子是蓝色的。"},
+    {"word": "T-shirt", "do": "on", "say": "Now pick up the T-shirt.", "zh": "现在把 T 恤捡起来。", "done": "One more to go.", "doneZh": "还剩一件。"},
+    {"word": "skirt", "do": "on", "say": "Pick up the skirt too.", "zh": "把裙子也捡起来。", "done": "The floor is clean now.", "doneZh": "地上现在干净了。"},
+    {"word": "laundry detergent", "say": "Look for the laundry detergent.", "zh": "找一找洗衣液。", "done": "A little is enough.", "doneZh": "用一点点就够了。"},
+    {"word": "washing machine", "do": "on", "say": "Start the washing machine.", "zh": "启动洗衣机。", "done": "The clothes are going round and round.", "doneZh": "衣服转啊转。"},
+    {"word": "clothespins", "say": "Find the clothespins for later.", "zh": "找到晾衣夹，等会儿要用。", "done": "We hang the clothes with clothespins.", "doneZh": "我们用晾衣夹晾衣服。"}
+  ] },
+  {"id": "a-quiet-evening", "title": "A quiet evening", "zh": "安静的晚上", "steps": [
+    {"word": "curtains", "say": "It is getting dark. Find the curtains.", "zh": "天快黑了，找到窗帘。", "done": "Close them, and the room feels warm.", "doneZh": "拉上窗帘，屋里就暖和了。"},
+    {"word": "lamp", "do": "on", "say": "Turn on the lamp.", "zh": "打开灯。", "done": "That is a soft light.", "doneZh": "灯光很柔和。"},
+    {"word": "candle", "do": "on", "say": "Light the candle on the bookcase.", "zh": "点上书柜上的蜡烛。", "done": "The candle smells nice.", "doneZh": "蜡烛很好闻。"},
+    {"word": "book", "do": "on", "say": "Pick up a book.", "zh": "拿一本书。", "done": "This is a good story.", "doneZh": "这是个好故事。"},
+    {"word": "sofa", "do": "on", "say": "Sit on the sofa and read.", "zh": "坐在沙发上看书。", "done": "What a quiet evening!", "doneZh": "多么安静的晚上！"}
+  ] },
+  {"id": "a-corner-for-music", "title": "A corner for music", "zh": "音乐角", "steps": [
+    {"word": "sideboard", "say": "Find the brown sideboard in the living room.", "zh": "在客厅找到棕色的餐边柜。", "done": "The music things are on it.", "doneZh": "音乐设备都放在上面。"},
+    {"word": "record player", "do": "on", "say": "Turn on the record player.", "zh": "打开唱机。", "done": "The record is turning.", "doneZh": "唱片在转。"},
+    {"word": "vinyl record", "say": "Look at the record on the player.", "zh": "看看唱机上的唱片。", "done": "Vinyl records are black and round.", "doneZh": "黑胶唱片又黑又圆。"},
+    {"word": "speaker", "say": "The sound comes from here. What is it?", "zh": "声音从这里出来，它是什么？", "done": "Right, it is the speaker.", "doneZh": "对，是音箱。"},
+    {"word": "guitar", "do": "on", "say": "Now make your own music. Play the guitar.", "zh": "现在自己来演奏，弹吉他。", "done": "That sounds great!", "doneZh": "真好听！"}
+  ] },
+  {"id": "time-to-play", "title": "Time to play", "zh": "玩耍时间", "steps": [
+    {"word": "game console", "do": "on", "say": "Turn on the game console.", "zh": "打开游戏机。", "done": "The game is starting.", "doneZh": "游戏开始了。"},
+    {"word": "controller", "do": "on", "say": "Pick up the controller.", "zh": "拿起手柄。", "done": "Are you ready?", "doneZh": "准备好了吗？"},
+    {"word": "chessboard", "do": "on", "say": "Now a quiet game. Move a piece on the chessboard.", "zh": "来点安静的，在棋盘上走一步棋。", "done": "Good move!", "doneZh": "好棋！"},
+    {"word": "die", "do": "on", "say": "Roll the die.", "zh": "掷骰子。", "done": "It is a six!", "doneZh": "是六！"},
+    {"word": "jigsaw puzzle", "say": "Find the jigsaw puzzle.", "zh": "找到拼图。", "done": "Some pieces are missing.", "doneZh": "少了几块。"}
+  ] },
+  {"id": "a-moment-in-the-living-room", "title": "A moment in the living room", "zh": "在客厅坐一会儿", "steps": [
+    {"word": "remote control", "do": "on", "say": "Pick up the remote control.", "zh": "拿起遥控器。", "done": "It was on the coffee table.", "doneZh": "它在茶几上。"},
+    {"word": "television", "do": "on", "say": "Turn on the television.", "zh": "打开电视。", "done": "The news is on.", "doneZh": "正在播新闻。"},
+    {"word": "armchair", "do": "on", "say": "Sit in the blue armchair.", "zh": "坐进蓝色的扶手椅。", "done": "This chair is very comfortable.", "doneZh": "这把椅子很舒服。"},
+    {"word": "footstool", "say": "Find something for your feet.", "zh": "找个东西搁脚。", "done": "Yes, the footstool.", "doneZh": "对，是脚凳。"},
+    {"word": "magazine", "say": "The show is boring. Find a magazine.", "zh": "节目很无聊，找本杂志看。", "done": "This one is more interesting.", "doneZh": "这本更有意思。"}
+  ] },
+  {"id": "a-sheet-comes-out", "title": "A sheet comes out", "zh": "打印一张纸", "steps": [
+    {"word": "desk", "say": "Go to the bedroom and find the desk.", "zh": "去卧室，找到书桌。", "done": "There are many things on the desk.", "doneZh": "书桌上有很多东西。"},
+    {"word": "computer", "do": "on", "say": "Turn on the computer.", "zh": "打开电脑。", "done": "The screen lights up.", "doneZh": "屏幕亮了。"},
+    {"word": "printer", "do": "on", "say": "Turn on the printer.", "zh": "打开打印机。", "done": "It is printing.", "doneZh": "它在打印。"},
+    {"word": "sheets of paper", "do": "on", "say": "Take the sheets of paper.", "zh": "拿起那几张纸。", "done": "The paper is still warm.", "doneZh": "纸还是热的。"},
+    {"word": "pencil", "do": "on", "say": "Take a pencil and write your name.", "zh": "拿支铅笔，写上你的名字。", "done": "Well done!", "doneZh": "做得好！"}
+  ] },
+  {"id": "something-to-drink", "title": "Something to drink!", "zh": "喝点什么", "steps": [
+    {"word": "glass", "say": "Find a glass on the table.", "zh": "在桌上找一只玻璃杯。", "done": "The glass is empty.", "doneZh": "杯子是空的。"},
+    {"word": "fridge", "do": "on", "say": "Open the fridge.", "zh": "打开冰箱。", "done": "The cold drinks are here.", "doneZh": "冷饮在这里。"},
+    {"word": "apple juice", "say": "Look for the apple juice.", "zh": "找一找苹果汁。", "done": "Apple juice is sweet.", "doneZh": "苹果汁是甜的。"},
+    {"word": "milk", "say": "Find something white to drink.", "zh": "找一种白色的饮料。", "done": "Yes, milk is white.", "doneZh": "对，牛奶是白色的。"},
+    {"word": "beer", "say": "This drink is only for adults. What is it?", "zh": "这种饮料只有大人能喝，是什么？", "done": "Right, it is beer.", "doneZh": "对，是啤酒。"},
+    {"word": "kettle", "do": "on", "say": "Now something hot. Turn on the kettle.", "zh": "来点热的，打开水壶。", "done": "The water is getting hot.", "doneZh": "水在变热。"},
+    {"word": "kitchen cabinet", "do": "on", "say": "Open the cabinet on the wall.", "zh": "打开墙上的吊柜。", "done": "The cups are inside.", "doneZh": "杯子在里面。"},
+    {"word": "mugs", "say": "Find the mugs for your tea.", "zh": "找到泡茶用的马克杯。", "done": "Now we can make tea.", "doneZh": "现在可以泡茶了。"}
+  ] },
+  {"id": "in-the-wardrobe-and-drawer", "title": "In the wardrobe and drawer", "zh": "衣柜和抽屉里", "steps": [
+    {"word": "wardrobe", "do": "on", "say": "Open the wardrobe in the big bedroom.", "zh": "打开大卧室的衣柜。", "done": "There are a lot of clothes.", "doneZh": "里面有很多衣服。"},
+    {"word": "shirt", "say": "Find the shirt.", "zh": "找到衬衫。", "done": "The shirt is on a hanger.", "doneZh": "衬衫挂在衣架上。"},
+    {"word": "sweater", "say": "It is cold today. Find the sweater.", "zh": "今天很冷，找到毛衣。", "done": "This sweater is warm.", "doneZh": "这件毛衣很暖和。"},
+    {"word": "jeans", "say": "Now find the blue jeans.", "zh": "现在找到蓝色牛仔裤。", "done": "Jeans go with everything.", "doneZh": "牛仔裤配什么都行。"},
+    {"word": "hat", "say": "Find the hat.", "zh": "找到帽子。", "done": "Put it on your head.", "doneZh": "把它戴在头上。"},
+    {"word": "dresser", "do": "on", "say": "Open the dresser.", "zh": "打开抽屉柜。", "done": "Small clothes go in the drawer.", "doneZh": "小件衣物放在抽屉里。"},
+    {"word": "socks", "say": "You need these for your feet. What are they?", "zh": "脚上要穿这个，是什么？", "done": "Right, socks!", "doneZh": "对，是袜子！"},
+    {"word": "scarf", "say": "Find the scarf for your neck.", "zh": "找到围在脖子上的围巾。", "done": "Now you are ready to go out.", "doneZh": "现在可以出门了。"}
+  ] },
+  {"id": "bread-in-its-place", "title": "Bread in its place", "zh": "把面包放好", "steps": [
+    {"word": "bread", "do": "on", "say": "There is some bread on the table. Take it.", "zh": "桌上有面包，拿起来。", "done": "It is still fresh.", "doneZh": "还很新鲜。"},
+    {"word": "bread box", "do": "on", "say": "Open the bread box.", "zh": "打开面包盒。", "done": "We keep bread in here.", "doneZh": "面包放在这里。"},
+    {"word": "baguette", "say": "Find the long French bread.", "zh": "找到长长的法国面包。", "done": "It is called a baguette.", "doneZh": "它叫法棍。"},
+    {"word": "cutting board", "say": "To cut the bread, find the cutting board.", "zh": "要切面包，先找到切菜板。", "done": "Put the bread on the board.", "doneZh": "把面包放在板上。"},
+    {"word": "knife", "say": "Now find the knife.", "zh": "现在找到刀。", "done": "Cut two slices.", "doneZh": "切两片。"},
+    {"word": "toaster", "do": "on", "say": "Turn on the toaster.", "zh": "打开烤面包机。", "done": "The toast will be ready in two minutes.", "doneZh": "吐司两分钟就好。"}
+  ] },
+  {"id": "down-below-in-the-cold", "title": "Down below, in the cold", "zh": "冰箱的下层", "steps": [
+    {"word": "fridge", "do": "on", "say": "Open the fridge and look down below.", "zh": "打开冰箱，看看下层。", "done": "The vegetables are at the bottom.", "doneZh": "蔬菜在最下面。"},
+    {"word": "lettuce", "say": "Find something big and green.", "zh": "找一个又大又绿的东西。", "done": "It is a lettuce.", "doneZh": "是生菜。"},
+    {"word": "tomato", "say": "Find something round and red.", "zh": "找一个又圆又红的东西。", "done": "It is a tomato.", "doneZh": "是番茄。"},
+    {"word": "carrot", "say": "Rabbits love this. It is long and orange.", "zh": "兔子很爱吃，长长的，橙色的。", "done": "Yes, it is a carrot.", "doneZh": "对，是胡萝卜。"},
+    {"word": "cucumber", "say": "Now something long and green.", "zh": "现在找一个又长又绿的。", "done": "It is a cucumber.", "doneZh": "是黄瓜。"},
+    {"word": "broccoli", "say": "This one looks like a little tree.", "zh": "这个看起来像棵小树。", "done": "Right, it is broccoli.", "doneZh": "对，是西兰花。"},
+    {"word": "bell pepper", "say": "The last one: find the bell pepper.", "zh": "最后一个：找到甜椒。", "done": "Now we can make a salad.", "doneZh": "现在可以做沙拉了。"}
+  ] },
+  {"id": "the-toolbox", "title": "The toolbox", "zh": "工具箱", "steps": [
+    {"word": "toolbox", "do": "on", "say": "Find the red toolbox and open it.", "zh": "找到红色工具箱，把它打开。", "done": "The tools are inside.", "doneZh": "工具在里面。"},
+    {"word": "hammer", "say": "You need to hit a nail. Which tool?", "zh": "你要钉钉子，用哪个工具？", "done": "Right, the hammer.", "doneZh": "对，用锤子。"},
+    {"word": "screwdriver", "say": "Now you have a loose screw. Which tool?", "zh": "有颗螺丝松了，用哪个工具？", "done": "Right, the screwdriver.", "doneZh": "对，用螺丝刀。"},
+    {"word": "toolbox", "do": "off", "say": "Close the toolbox.", "zh": "关上工具箱。", "done": "The tools are back in their place.", "doneZh": "工具都放回去了。"},
+    {"word": "broom", "do": "on", "say": "There is dust on the floor. Take the broom.", "zh": "地上有灰，拿扫帚。", "done": "Sweep the floor.", "doneZh": "扫一扫地。"},
+    {"word": "dustpan", "do": "on", "say": "And now the dustpan.", "zh": "还有簸箕。", "done": "All clean!", "doneZh": "干净了！"}
+  ] },
+  {"id": "inside-the-medicine-cabinet", "title": "Inside the medicine cabinet", "zh": "药柜里面", "steps": [
+    {"word": "medicine cabinet", "do": "on", "say": "Open the medicine cabinet in the bathroom.", "zh": "打开浴室的药柜。", "done": "It is above the floor, near the sink.", "doneZh": "它挂在墙上，在洗手池旁边。"},
+    {"word": "cotton pads", "say": "Find the cotton pads.", "zh": "找到化妆棉。", "done": "They are white and soft.", "doneZh": "又白又软。"},
+    {"word": "Q-tips", "say": "Find the Q-tips.", "zh": "找到棉签。", "done": "They are small sticks with cotton.", "doneZh": "是带棉花的小棒。"},
+    {"word": "razor", "say": "Dad uses this to shave. What is it?", "zh": "爸爸刮胡子用的，是什么？", "done": "Right, a razor. Be careful!", "doneZh": "对，是剃须刀，小心！"},
+    {"word": "comb", "say": "Your hair is messy. Find the comb.", "zh": "你的头发乱了，找到梳子。", "done": "Now you look great.", "doneZh": "现在好看多了。"}
+  ] },
+  {"id": "the-sink-and-its-neighbors", "title": "The sink and its neighbors", "zh": "洗手池和它的邻居", "steps": [
+    {"word": "bathroom sink", "say": "Find the sink in the bathroom.", "zh": "在浴室找到洗手池。", "done": "It is under the mirror.", "doneZh": "它在镜子下面。"},
+    {"word": "faucet", "do": "on", "say": "Turn on the faucet.", "zh": "打开水龙头。", "done": "The water is cold.", "doneZh": "水是凉的。"},
+    {"word": "toothbrush", "do": "on", "say": "Take the toothbrush.", "zh": "拿牙刷。", "done": "Brush your teeth twice a day.", "doneZh": "一天刷两次牙。"},
+    {"word": "toothpaste", "say": "Now find the toothpaste.", "zh": "现在找到牙膏。", "done": "Use just a little.", "doneZh": "用一点点就行。"},
+    {"word": "faucet", "do": "off", "say": "Turn off the water.", "zh": "把水关掉。", "done": "Good job!", "doneZh": "做得好！"}
+  ] },
+  {"id": "a-useful-drawer", "title": "A useful drawer", "zh": "有用的抽屉", "steps": [
+    {"word": "dresser", "do": "on", "say": "Open the dresser in the big bedroom.", "zh": "打开大卧室的抽屉柜。", "done": "Let's look inside.", "doneZh": "看看里面有什么。"},
+    {"word": "glasses", "say": "You can't read? Find the glasses.", "zh": "看不清字？找到眼镜。", "done": "Now you can see clearly.", "doneZh": "现在看清楚了。"},
+    {"word": "watch", "say": "What do you wear on your wrist? Find it.", "zh": "手腕上戴什么？找到它。", "done": "It is a watch.", "doneZh": "是手表。"},
+    {"word": "wallet", "say": "Your money is in here. Find the wallet.", "zh": "钱放在这里，找到钱包。", "done": "Don't forget your wallet!", "doneZh": "别忘了带钱包！"},
+    {"word": "hairbrush", "say": "Find the hairbrush.", "zh": "找到发刷。", "done": "It is for your hair.", "doneZh": "它是梳头发用的。"}
+  ] },
+  {"id": "inside-the-suitcase", "title": "Inside the suitcase", "zh": "收拾行李箱", "steps": [
+    {"word": "suitcase", "say": "You are going on a trip. Find the suitcase.", "zh": "你要去旅行，找到行李箱。", "done": "It is big enough.", "doneZh": "够大了。"},
+    {"word": "wardrobe", "do": "on", "say": "Open the wardrobe to choose some clothes.", "zh": "打开衣柜，挑几件衣服。", "done": "What do you want to take?", "doneZh": "你想带什么？"},
+    {"word": "jeans", "do": "on", "say": "Take the jeans.", "zh": "拿上牛仔裤。", "done": "Put them in the suitcase.", "doneZh": "放进行李箱。"},
+    {"word": "hat", "do": "on", "say": "It will be sunny. Take the hat.", "zh": "会出太阳，带上帽子。", "done": "Good idea.", "doneZh": "好主意。"},
+    {"word": "camera", "do": "on", "say": "Take the camera from the shelf.", "zh": "从架子上拿相机。", "done": "You will take a lot of pictures.", "doneZh": "你会拍很多照片。"},
+    {"word": "backpack", "do": "on", "say": "And don't forget the backpack!", "zh": "别忘了双肩包！", "done": "Have a nice trip!", "doneZh": "旅途愉快！"}
+  ] },
+  {"id": "colors-and-leaves", "title": "Colors and leaves", "zh": "颜色和叶子", "steps": [
+    {"word": "plant", "say": "Find the plant with big green leaves.", "zh": "找到叶子又大又绿的植物。", "done": "It is in a black pot.", "doneZh": "它种在黑色的花盆里。"},
+    {"word": "vase", "say": "Find a vase.", "zh": "找到一个花瓶。", "done": "A vase is for flowers.", "doneZh": "花瓶是插花用的。"},
+    {"word": "watercolor set", "say": "Find the watercolor set on the desk.", "zh": "在书桌上找到水彩颜料盒。", "done": "It has red, yellow, green and blue.", "doneZh": "有红、黄、绿、蓝几种颜色。"},
+    {"word": "French door", "say": "Let's go outside. Find the French door.", "zh": "我们去外面，找到落地门。", "done": "It is a glass door.", "doneZh": "它是玻璃门。"},
+    {"word": "basil", "do": "on", "say": "On the table, smell the basil.", "zh": "闻一闻桌上的罗勒。", "done": "It smells fresh.", "doneZh": "味道很清新。"},
+    {"word": "geraniums", "say": "Now find the red and pink flowers.", "zh": "现在找到红色和粉色的花。", "done": "They are geraniums.", "doneZh": "它们是天竺葵。"}
+  ] },
+  {"id": "useful-little-things", "title": "Useful little things", "zh": "有用的小东西", "steps": [
+    {"word": "magnifying glass", "say": "The letters are too small. What do you need?", "zh": "字太小了，你需要什么？", "done": "Right, a magnifying glass.", "doneZh": "对，放大镜。"},
+    {"word": "envelope", "say": "You want to send a letter. Find the envelope.", "zh": "你要寄信，找到信封。", "done": "Write the address on it.", "doneZh": "在上面写地址。"},
+    {"word": "sticky notes", "say": "You want to remember something. Find the sticky notes.", "zh": "你想记住一件事，找到便利贴。", "done": "They are yellow.", "doneZh": "它们是黄色的。"},
+    {"word": "tape", "say": "The box is open. Find the tape.", "zh": "箱子开了，找到胶带。", "done": "The tape closes the box.", "doneZh": "胶带能把箱子封好。"},
+    {"word": "glue stick", "say": "Paper on paper: find the glue stick.", "zh": "要把纸粘在纸上，找到固体胶。", "done": "It is easy to use.", "doneZh": "它很好用。"}
+  ] },
+  {"id": "what-is-in-the-fridge", "title": "What is in the fridge?", "zh": "冰箱里有什么", "steps": [
+    {"word": "fridge", "do": "on", "say": "Open the fridge.", "zh": "打开冰箱。", "done": "There is a lot of food.", "doneZh": "有很多吃的。"},
+    {"word": "eggs", "say": "Find the eggs.", "zh": "找到鸡蛋。", "done": "There are several eggs.", "doneZh": "有好几个鸡蛋。"},
+    {"word": "cheese", "say": "A mouse loves this. What is it?", "zh": "老鼠很爱吃，是什么？", "done": "Right, it is cheese.", "doneZh": "对，是奶酪。"},
+    {"word": "butter", "say": "It is yellow, and you put it on bread.", "zh": "黄色的，抹在面包上。", "done": "Yes, it is butter.", "doneZh": "对，是黄油。"},
+    {"word": "yogurt", "say": "Find the yogurt.", "zh": "找到酸奶。", "done": "It is made from milk.", "doneZh": "它是牛奶做的。"},
+    {"word": "strawberries", "say": "Find the strawberries.", "zh": "找到草莓。", "done": "They are small and red.", "doneZh": "又小又红。"},
+    {"word": "cake", "say": "It is someone's birthday. Find the cake.", "zh": "有人过生日，找到蛋糕。", "done": "Happy birthday!", "doneZh": "生日快乐！"},
+    {"word": "fridge", "do": "off", "say": "Now close the fridge.", "zh": "现在关上冰箱。", "done": "Good. The food stays cold.", "doneZh": "很好，食物不会变热。"}
+  ] },
+  {"id": "on-the-little-cart", "title": "On the little cart", "zh": "小推车上", "steps": [
+    {"word": "cart", "say": "Find the little cart in the kitchen.", "zh": "在厨房找到小推车。", "done": "It has wheels, so you can move it.", "doneZh": "它有轮子，可以推着走。"},
+    {"word": "citrus juicer", "say": "You want orange juice. Find the juicer.", "zh": "你想喝橙汁，找到榨汁器。", "done": "Press half an orange on it.", "doneZh": "把半个橙子按在上面。"},
+    {"word": "kitchen scale", "do": "on", "say": "How heavy is the flour? Turn on the kitchen scale.", "zh": "面粉有多重？打开厨房秤。", "done": "It shows the weight in grams.", "doneZh": "它显示有多少克。"},
+    {"word": "funnel", "say": "Find the funnel.", "zh": "找到漏斗。", "done": "It is wide at the top and narrow at the bottom.", "doneZh": "它上面宽，下面窄。"},
+    {"word": "kitchen timer", "do": "on", "say": "Set the kitchen timer.", "zh": "设好厨房计时器。", "done": "It rings after ten minutes.", "doneZh": "十分钟后会响。"}
+  ] },
+  {"id": "getting-to-know-the-fruit", "title": "Getting to know the fruit", "zh": "认识水果", "steps": [
+    {"word": "fruit bowl", "say": "Find the fruit bowl on the island.", "zh": "在中岛台上找到水果碗。", "done": "There is fresh fruit in it.", "doneZh": "里面有新鲜水果。"},
+    {"word": "lemon", "say": "This fruit is yellow and sour.", "zh": "这种水果又黄又酸。", "done": "Yes, it is a lemon.", "doneZh": "对，是柠檬。"},
+    {"word": "orange", "say": "This fruit has the same name as its color.", "zh": "这种水果和它的颜色同名。", "done": "Right, an orange is orange.", "doneZh": "对，橙子是橙色的。"},
+    {"word": "pineapple", "say": "This one has a green crown on top.", "zh": "这个头上有顶绿色的“王冠”。", "done": "It is a pineapple.", "doneZh": "是菠萝。"},
+    {"word": "kiwi", "say": "It is small and brown, but green inside.", "zh": "又小又棕，里面却是绿的。", "done": "It is a kiwi.", "doneZh": "是猕猴桃。"}
+  ] },
+  {"id": "a-tidy-corner", "title": "A tidy corner", "zh": "整齐的角落", "steps": [
+    {"word": "doormat", "say": "Go to the entrance. Find the doormat.", "zh": "去玄关，找到门垫。", "done": "Wipe your feet here.", "doneZh": "在这里蹭蹭脚。"},
+    {"word": "shoe rack", "say": "Where do the shoes go?", "zh": "鞋子放在哪里？", "done": "On the shoe rack.", "doneZh": "放在鞋架上。"},
+    {"word": "shoes", "say": "Find the red shoes.", "zh": "找到红色的鞋。", "done": "They are in their place.", "doneZh": "它们放在该放的地方。"},
+    {"word": "coat rack", "say": "Where do you hang your coat?", "zh": "外套挂在哪里？", "done": "On the coat rack.", "doneZh": "挂在挂衣架上。"},
+    {"word": "coat", "say": "Find the yellow coat.", "zh": "找到黄色外套。", "done": "It is for rainy days.", "doneZh": "下雨天穿的。"},
+    {"word": "umbrella stand", "say": "The umbrella is wet. Where does it go?", "zh": "雨伞湿了，放哪儿？", "done": "In the umbrella stand. Everything is tidy!", "doneZh": "放在伞架里，都整齐了！"}
+  ] },
+  {"id": "a-shelf-full-of-stories", "title": "A shelf full of stories", "zh": "满是故事的书架", "steps": [
+    {"word": "bookcase", "say": "Find the bookcase in the living room.", "zh": "在客厅找到书柜。", "done": "It has several shelves.", "doneZh": "它有好几层。"},
+    {"word": "books", "say": "Look at all these books.", "zh": "看看这么多书。", "done": "There is a story in every book.", "doneZh": "每本书里都有一个故事。"},
+    {"word": "dictionary", "say": "You don't know a word. Which book helps you?", "zh": "有个单词不认识，哪本书能帮你？", "done": "Right, the dictionary.", "doneZh": "对，词典。"},
+    {"word": "board game", "say": "Find the board game on the shelf.", "zh": "在架子上找到桌游。", "done": "We can play it on Sunday.", "doneZh": "我们可以周日玩。"},
+    {"word": "photo frame", "say": "Find the picture of the family.", "zh": "找到全家福。", "done": "It is in the photo frame.", "doneZh": "它在相框里。"},
+    {"word": "candle", "say": "Find the candle.", "zh": "找到蜡烛。", "done": "Don't put it near the books!", "doneZh": "别放在书旁边！"},
+    {"word": "vase", "say": "The last thing on the bookcase: the vase.", "zh": "书柜上最后一样：花瓶。", "done": "It is at the top.", "doneZh": "它在最上面。"}
+  ] }
+]

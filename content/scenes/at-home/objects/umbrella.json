@@ -1,0 +1,32 @@
+{
+  "word": "umbrella",
+  "zh": "雨伞",
+  "ipa": "/ʌmˈbrelə/",
+  "example": {
+    "en": "Take an umbrella. It is raining.",
+    "zh": "带把伞吧，下雨了。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [7.44, 0.2, 0.298],
+    "on": "umbrella-stand"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/trio-household-closed-umbrella.glb",
+      "size": [0.2, 0.8, 0.15],
+      "stretch": true
+    }
+  ],
+  "credit": "CreativeTrio, Household Props 001, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

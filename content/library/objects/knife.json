@@ -1,0 +1,37 @@
+{
+  "word": "knife",
+  "zh": "刀",
+  "ipa": "/naɪf/",
+  "example": {
+    "en": "Be careful with the knife.",
+    "zh": "小心那把刀。"
+  },
+  "scenes": [
+    "kitchen"
+  ],
+  "place": {
+    "on": [
+      "counter",
+      "table"
+    ]
+  },
+  "action": {
+    "type": "pick"
+  },
+  "parts": [
+    {
+      "shape": "box",
+      "size": [0.17, 0.004, 0.026],
+      "at": [-0.05, 0.003, 0],
+      "color": "#d3d8dc",
+      "metal": 0.7
+    },
+    {
+      "shape": "rbox",
+      "size": [0.11, 0.018, 0.024],
+      "at": [0.085, 0, 0],
+      "color": "#6a4030",
+      "r": 0.007
+    }
+  ]
+}

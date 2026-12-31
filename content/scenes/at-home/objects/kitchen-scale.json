@@ -1,0 +1,79 @@
+{
+  "word": "kitchen scale",
+  "zh": "厨房秤",
+  "ipa": "/ˈkɪtʃɪn skeɪl/",
+  "example": {
+    "en": "Weigh the flour on the kitchen scale.",
+    "zh": "用厨房秤称面粉。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [8.755, 0.745, 10.065],
+    "on": "cart",
+    "ry": 180
+  },
+  "parts": [
+    {
+      "shape": "rbox",
+      "color": "#eceae4",
+      "size": [0.2, 0.022, 0.23],
+      "at": [0, 0, 0],
+      "r": 0.01,
+      "gloss": 0.4
+    },
+    {
+      "shape": "rbox",
+      "color": "#a3abb0",
+      "size": [0.19, 0.008, 0.16],
+      "at": [0, 0.022, -0.03],
+      "r": 0.0038095238095238095,
+      "tex": "brushed",
+      "metal": 0.55,
+      "gloss": 0.55
+    },
+    {
+      "shape": "rbox",
+      "color": "#22262a",
+      "size": [0.09, 0.002, 0.035],
+      "at": [0, 0.0225, 0.085],
+      "r": 0.0009523809523809524
+    },
+    {
+      "shape": "box",
+      "color": "#6fe0a0",
+      "size": [0.05, 0.001, 0.014],
+      "at": [0, 0.0246, 0.085],
+      "glow": 1,
+      "when": "on"
+    },
+    {
+      "shape": "cyl",
+      "color": "#8d9499",
+      "size": [0.02, 0.003, 0.02],
+      "at": [-0.075, 0.0225, 0.085]
+    },
+    {
+      "shape": "cyl",
+      "color": "#d8433b",
+      "size": [0.02, 0.003, 0.02],
+      "at": [0.075, 0.0225, 0.085]
+    }
+  ],
+  "action": {
+    "type": "toggle",
+    "label": [
+      "Turn on",
+      "Turn off"
+    ],
+    "say": [
+      "You turn on the kitchen scale.",
+      "You turn off the kitchen scale."
+    ]
+  }
+}

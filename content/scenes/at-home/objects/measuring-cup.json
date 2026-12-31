@@ -1,0 +1,96 @@
+{
+  "word": "measuring cup",
+  "zh": "量杯",
+  "ipa": "/ˈmeʒərɪŋ kʌp/",
+  "example": {
+    "en": "Use a measuring cup for the milk.",
+    "zh": "用量杯量牛奶。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [9.537, 0.11, 5.033],
+    "on": "cabinets"
+  },
+  "parts": [
+    {
+      "shape": "loft",
+      "color": "#dcebf0",
+      "smooth": false,
+      "wall": 0.004,
+      "opacity": 0.55,
+      "gloss": 0.9,
+      "rings": [
+        [0, 0.1, 0.1],
+        [0.13, 0.122, 0.122]
+      ]
+    },
+    {
+      "shape": "loft",
+      "color": "#f3f8fa",
+      "rings": [
+        [0.012, 0.096, 0.096],
+        [0.07, 0.105, 0.105]
+      ],
+      "opacity": 0.9
+    },
+    {
+      "shape": "tube",
+      "color": "#dcebf0",
+      "points": [
+        [0.055, 0.115, 0],
+        [0.088, 0.112, 0],
+        [0.09, 0.05, 0],
+        [0.055, 0.035, 0]
+      ],
+      "thick": 0.014,
+      "opacity": 0.75,
+      "gloss": 0.8
+    },
+    {
+      "shape": "box",
+      "color": "#d8433b",
+      "size": [0.04, 0.0025, 0.001],
+      "at": [0, 0.03, 0.0535]
+    },
+    {
+      "shape": "box",
+      "color": "#d8433b",
+      "size": [0.026, 0.0025, 0.001],
+      "at": [0, 0.05, 0.0552]
+    },
+    {
+      "shape": "box",
+      "color": "#d8433b",
+      "size": [0.04, 0.0025, 0.001],
+      "at": [0, 0.07, 0.0569]
+    },
+    {
+      "shape": "box",
+      "color": "#d8433b",
+      "size": [0.026, 0.0025, 0.001],
+      "at": [0, 0.09, 0.0586]
+    },
+    {
+      "shape": "box",
+      "color": "#d8433b",
+      "size": [0.04, 0.0025, 0.001],
+      "at": [0, 0.11, 0.0603]
+    },
+    {
+      "shape": "box",
+      "color": "#dcebf0",
+      "size": [0.02, 0.008, 0.02],
+      "at": [-0.06, 0.126, 0],
+      "opacity": 0.7
+    }
+  ],
+  "action": {
+    "type": "pick"
+  }
+}

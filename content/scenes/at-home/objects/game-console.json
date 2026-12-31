@@ -1,0 +1,62 @@
+{
+  "word": "game console",
+  "zh": "游戏机",
+  "ipa": "/ˈɡeɪm ˌkɑːnsoʊl/",
+  "example": {
+    "en": "He got a new game console.",
+    "zh": "他买了一台新游戏机。"
+  },
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "home": {
+    "at": [3.425, 0.02, 9.476],
+    "on": "tv-stand",
+    "ry": 180
+  },
+  "parts": [
+    {
+      "shape": "rbox",
+      "color": "#eceef0",
+      "size": [0.34, 0.055, 0.24],
+      "at": [0, 0, 0],
+      "r": 0.012,
+      "gloss": 0.4
+    },
+    {
+      "shape": "rbox",
+      "color": "#2b2e33",
+      "size": [0.3, 0.014, 0.012],
+      "at": [0, 0.02, 0.112],
+      "r": 0.003
+    },
+    {
+      "shape": "box",
+      "color": "#5ab4f0",
+      "size": [0.12, 0.004, 0.002],
+      "at": [-0.05, 0.012, 0.121],
+      "glow": 1,
+      "when": "on"
+    },
+    {
+      "shape": "cyl",
+      "color": "#9aa1a5",
+      "size": [0.014, 0.004, 0.014],
+      "at": [0.13, 0.0265, 0.119],
+      "rot": [90, 0, 0]
+    }
+  ],
+  "action": {
+    "type": "toggle",
+    "label": [
+      "Turn on",
+      "Turn off"
+    ],
+    "say": [
+      "You turn on the game console.",
+      "You turn off the game console."
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "word": "ceiling light",
+  "zh": "吸顶灯",
+  "ipa": "/ˈsiːlɪŋ laɪt/",
+  "example": {
+    "en": "Turn on the ceiling light.",
+    "zh": "把吸顶灯打开。"
+  },
+  "show": "walk",
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [2.4, 2.48, 2.2]
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/quaternius-house-light-ceiling5.glb",
+      "size": [0.42, 0.12, 0.42],
+      "stretch": true
+    }
+  ],
+  "credit": "Quaternius, Quaternius Ultimate House Interior Pack, CC0"
+}

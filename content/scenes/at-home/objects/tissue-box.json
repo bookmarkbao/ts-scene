@@ -1,0 +1,31 @@
+{
+  "word": "tissue box",
+  "zh": "纸巾盒",
+  "ipa": "/ˈtɪʃuː bɑːks/",
+  "example": {
+    "en": "The tissue box is empty.",
+    "zh": "纸巾盒空了。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [11.83, 0.87, 0.47],
+    "on": "toilet",
+    "ry": -90
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/trio-household-tissue-box.glb",
+      "size": [0.3, 0.17, 0.18],
+      "stretch": true,
+      "turn": 90
+    }
+  ],
+  "credit": "CreativeTrio, Household Props 001, CC0"
+}

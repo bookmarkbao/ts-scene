@@ -1,0 +1,56 @@
+{
+  "word": "toaster",
+  "zh": "烤面包机",
+  "ipa": "/ˈtoʊstər/",
+  "example": {
+    "en": "Put the bread in the toaster.",
+    "zh": "把面包放进烤面包机。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [11.603, 0.91, 7.05],
+    "on": "countertop",
+    "ry": -90
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/tiny-kitchen-toaster.glb",
+      "size": [0.3, 0.1965, 0.1638]
+    },
+    {
+      "shape": "model",
+      "src": "models/quaternius-food-bread-slice.glb",
+      "size": [0.105, 0.115, 0.02],
+      "stretch": true,
+      "at": [0, 0.1, 0.022],
+      "when": "on"
+    },
+    {
+      "shape": "model",
+      "src": "models/quaternius-food-bread-slice.glb",
+      "size": [0.105, 0.115, 0.02],
+      "stretch": true,
+      "at": [0, 0.1, -0.022],
+      "when": "on"
+    }
+  ],
+  "credit": "Isa Lousberg, Tiny Treats Charming Kitchen, CC0；Quaternius, Quaternius Ultimate Food Pack, CC0",
+  "action": {
+    "type": "toggle",
+    "label": [
+      "Turn on",
+      "Turn off"
+    ],
+    "say": [
+      "You turn on the toaster.",
+      "You turn off the toaster."
+    ]
+  }
+}

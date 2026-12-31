@@ -1,0 +1,31 @@
+{
+  "word": "swing",
+  "zh": "秋千",
+  "ipa": "/swɪŋ/",
+  "example": {
+    "en": "The kids love the swing.",
+    "zh": "孩子们喜欢荡秋千。"
+  },
+  "far": true,
+  "show": "walk",
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "mesh": {
+    "v": 96,
+    "i": 264,
+    "scale": 0.00008139169341359355
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 96],
+      "i": [0, 264],
+      "size": [1.699, 2.667, 2.32],
+      "at": [0, 0, 0],
+      "shadow": false
+    }
+  ]
+}

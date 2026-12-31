@@ -1,0 +1,31 @@
+{
+  "word": "building",
+  "zh": "楼房",
+  "ipa": "/ˈbɪldɪŋ/",
+  "example": {
+    "en": "That building is very tall.",
+    "zh": "那栋楼很高。"
+  },
+  "far": true,
+  "show": "walk",
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "mesh": {
+    "v": 8210,
+    "i": 16218,
+    "scale": 0.0009186071352275155
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 8210],
+      "i": [0, 16218],
+      "size": [54.35, 12.2, 60.2],
+      "at": [0, 0, 0],
+      "shadow": false
+    }
+  ]
+}

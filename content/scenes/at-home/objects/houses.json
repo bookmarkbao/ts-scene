@@ -1,0 +1,31 @@
+{
+  "word": "houses",
+  "zh": "房子（复数）",
+  "ipa": "/ˈhaʊzɪz/",
+  "example": {
+    "en": "The houses have red roofs.",
+    "zh": "这些房子有红屋顶。"
+  },
+  "far": true,
+  "show": "walk",
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "mesh": {
+    "v": 1088,
+    "i": 1620,
+    "scale": 0.00041810357982116153
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 1088],
+      "i": [0, 1620],
+      "size": [7.7, 8.6, 27.4],
+      "at": [0, 0, 0],
+      "shadow": false
+    }
+  ]
+}

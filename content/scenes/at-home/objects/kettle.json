@@ -1,0 +1,47 @@
+{
+  "word": "kettle",
+  "zh": "水壶",
+  "ipa": "/ˈketl/",
+  "example": {
+    "en": "The kettle is boiling.",
+    "zh": "水壶里的水开了。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [9.585, 0.91, 4.954],
+    "on": "countertop"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/tiny-kitchen-kettle.glb",
+      "size": [0.25, 0.183, 0.1845]
+    },
+    {
+      "shape": "sphere",
+      "color": "#ff8a3a",
+      "size": [0.016, 0.016, 0.01],
+      "at": [0, 0.03, 0.085],
+      "glow": 1,
+      "when": "on"
+    }
+  ],
+  "credit": "Isa Lousberg, Tiny Treats Charming Kitchen, CC0",
+  "action": {
+    "type": "toggle",
+    "label": [
+      "Turn on",
+      "Turn off"
+    ],
+    "say": [
+      "You turn on the kettle.",
+      "You turn off the kettle."
+    ]
+  }
+}

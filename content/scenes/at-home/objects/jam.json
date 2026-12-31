@@ -1,0 +1,39 @@
+{
+  "word": "jam",
+  "zh": "果酱",
+  "ipa": "/dʒæm/",
+  "example": {
+    "en": "I like strawberry jam.",
+    "zh": "我喜欢草莓果酱。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [7.19, 0.525, 9.451],
+    "on": "pantry",
+    "ry": 90
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kaykit-restaurant-jar-c-small.glb",
+      "size": [0.115, 0.1117, 0.115]
+    },
+    {
+      "shape": "image",
+      "src": "images/k-jam.svg",
+      "size": [0.052, 0.027, 0],
+      "at": [0, 0.03, 0.059000000000000004],
+      "bend": 0.059000000000000004
+    }
+  ],
+  "credit": "Kay Lousberg, KayKit Restaurant Bits, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

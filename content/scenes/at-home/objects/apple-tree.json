@@ -1,0 +1,31 @@
+{
+  "word": "apple tree",
+  "zh": "苹果树",
+  "ipa": "/ˈæpl triː/",
+  "example": {
+    "en": "The apple tree has a lot of fruit.",
+    "zh": "苹果树结了很多果子。"
+  },
+  "far": true,
+  "show": "walk",
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "mesh": {
+    "v": 1043,
+    "i": 5784,
+    "scale": 0.0001553392132328257
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 1043],
+      "i": [0, 5784],
+      "size": [3.994, 5.09, 4.395],
+      "at": [0, 0, 0],
+      "shadow": false
+    }
+  ]
+}

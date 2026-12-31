@@ -1,0 +1,36 @@
+{
+  "word": "door handle",
+  "zh": "门把手",
+  "ipa": "/ˈdɔːr ˌhændl/",
+  "example": {
+    "en": "Turn the door handle.",
+    "zh": "转动门把手。"
+  },
+  "place": {
+    "on": [
+      "wall"
+    ],
+    "height": 1.03
+  },
+  "thru": true,
+  "mesh": {
+    "v": 24,
+    "i": 72,
+    "scale": 0.0000023499252296517826
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 24],
+      "i": [0, 72],
+      "size": [0.154, 0.024, 0.084],
+      "at": [0, 0, 0],
+      "face": [-6.937, -0.022, 0, 1]
+    }
+  ],
+  "home": {
+    "on": "door",
+    "part": "m0",
+    "at": [6.937, 1.018, 0.022]
+  }
+}

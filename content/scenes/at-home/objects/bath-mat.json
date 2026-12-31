@@ -1,0 +1,27 @@
+{
+  "word": "bath mat",
+  "zh": "浴室地垫",
+  "ipa": "/ˈbæθ mæt/",
+  "example": {
+    "en": "Step onto the bath mat.",
+    "zh": "踩到浴室地垫上。"
+  },
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "home": {
+    "at": [10.63, 0, 1.795]
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/tiny-bathroom-mat.glb",
+      "size": [0.54, 0.03, 0.89],
+      "stretch": true,
+      "turn": 90
+    }
+  ],
+  "credit": "Isa Lousberg, Tiny Treats Bubbly Bathroom, CC0"
+}

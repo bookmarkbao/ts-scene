@@ -1,0 +1,65 @@
+{
+  "word": "tea infuser",
+  "zh": "泡茶器",
+  "ipa": "/ˈtiː ɪnˌfjuːzər/",
+  "example": {
+    "en": "Put the tea in the tea infuser.",
+    "zh": "把茶叶放进泡茶器。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [9.329, 0.91, 5.217],
+    "on": "countertop"
+  },
+  "parts": [
+    {
+      "shape": "sphere",
+      "color": "#9ba4aa",
+      "size": [0.046, 0.046, 0.046],
+      "at": [0, 0, 0],
+      "metal": 0.55,
+      "gloss": 0.55
+    },
+    {
+      "shape": "torus",
+      "color": "#8d9499",
+      "size": [0.05, 0.004, 0.05],
+      "at": [0, 0.021, 0],
+      "metal": 0.55,
+      "gloss": 0.55
+    },
+    {
+      "shape": "sphere",
+      "color": "#2b2e33",
+      "size": [0.004, 0.004, 0.004],
+      "at": [0, 0.03, 0.0195],
+      "repeat": {
+        "n": 10,
+        "turn": 36
+      }
+    },
+    {
+      "shape": "tube",
+      "color": "#9ba4aa",
+      "points": [
+        [0, 0.045, 0],
+        [0.02, 0.05, 0.01],
+        [0.03, 0.03, 0.03],
+        [0.05, 0.004, 0.03],
+        [0.065, 0.003, 0.015]
+      ],
+      "thick": 0.003,
+      "metal": 0.55,
+      "gloss": 0.55
+    }
+  ],
+  "action": {
+    "type": "pick"
+  }
+}

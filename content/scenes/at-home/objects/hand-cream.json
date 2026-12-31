@@ -1,0 +1,59 @@
+{
+  "word": "hand cream",
+  "zh": "护手霜",
+  "ipa": "/ˈhænd kriːm/",
+  "example": {
+    "en": "I use hand cream in winter.",
+    "zh": "我冬天用护手霜。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [11.522, 0.655, 2.241],
+    "on": "tray",
+    "ry": -90
+  },
+  "parts": [
+    {
+      "shape": "cyl",
+      "color": "#f6f1ee",
+      "size": [0.056, 0.03, 0.05],
+      "at": [0, 0, 0],
+      "gloss": 0.4
+    },
+    {
+      "shape": "loft",
+      "color": "#dc6a98",
+      "smooth": true,
+      "gloss": 0.45,
+      "rings": [
+        [0.028, 0.05, 0.044],
+        [0.034, 0.062, 0.052, 0, 0, 0.95],
+        [0.09, 0.07, 0.046, 0, 0, 0.9],
+        [0.15, 0.078, 0.024, 0, 0, 0.8],
+        [0.178, 0.08, 0.008, 0, 0, 0.6]
+      ]
+    },
+    {
+      "shape": "box",
+      "color": "#c95584",
+      "size": [0.082, 0.014, 0.006],
+      "at": [0, 0.176, 0]
+    },
+    {
+      "shape": "image",
+      "src": "images/label-hand.svg",
+      "size": [0.046, 0.062, 0],
+      "at": [0, 0.062, 0.0262],
+      "rot": [-6, 0, 0]
+    }
+  ],
+  "action": {
+    "type": "pick"
+  }
+}

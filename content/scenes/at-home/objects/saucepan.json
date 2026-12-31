@@ -1,0 +1,32 @@
+{
+  "word": "saucepan",
+  "zh": "小汤锅",
+  "ipa": "/ˈsɔːspæn/",
+  "example": {
+    "en": "Heat the soup in the saucepan.",
+    "zh": "用小汤锅热汤。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [10.32, 0.975, 4.98],
+    "on": "stovetop"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kaykit-restaurant-pan-006.glb",
+      "size": [0.34, 0.0933, 0.2],
+      "turn": 90
+    }
+  ],
+  "credit": "Kay Lousberg, KayKit Restaurant Bits, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

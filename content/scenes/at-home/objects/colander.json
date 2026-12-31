@@ -1,0 +1,93 @@
+{
+  "word": "colander",
+  "zh": "沥水篮",
+  "ipa": "/ˈkɑːləndər/",
+  "example": {
+    "en": "Drain the pasta in the colander.",
+    "zh": "用沥水篮沥干意面。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [9.2, 0.1, 5.036],
+    "on": "cabinets"
+  },
+  "parts": [
+    {
+      "shape": "loft",
+      "color": "#d8433b",
+      "smooth": true,
+      "wall": 0.006,
+      "gloss": 0.5,
+      "rings": [
+        [0.012, 0.14, 0.14],
+        [0.03, 0.2, 0.2],
+        [0.08, 0.262, 0.262],
+        [0.13, 0.28, 0.28]
+      ]
+    },
+    {
+      "shape": "torus",
+      "color": "#d8433b",
+      "size": [0.13, 0.014, 0.13],
+      "at": [0, 0, 0]
+    },
+    {
+      "shape": "torus",
+      "color": "#e6675a",
+      "size": [0.292, 0.012, 0.292],
+      "at": [0, 0.124, 0],
+      "gloss": 0.5
+    },
+    {
+      "shape": "sphere",
+      "color": "#5a1f1a",
+      "size": [0.009, 0.009, 0.005],
+      "at": [0, 0.05, 0.1175],
+      "repeat": {
+        "n": 18,
+        "turn": 20
+      }
+    },
+    {
+      "shape": "sphere",
+      "color": "#5a1f1a",
+      "size": [0.009, 0.009, 0.005],
+      "at": [0, 0.075, 0.1285],
+      "repeat": {
+        "n": 18,
+        "turn": 20
+      }
+    },
+    {
+      "shape": "sphere",
+      "color": "#5a1f1a",
+      "size": [0.009, 0.009, 0.005],
+      "at": [0, 0.1, 0.1345],
+      "repeat": {
+        "n": 18,
+        "turn": 20
+      }
+    },
+    {
+      "shape": "tube",
+      "color": "#d8433b",
+      "points": [
+        [0.14, 0.125, -0.03],
+        [0.162, 0.13, -0.02],
+        [0.162, 0.13, 0.02],
+        [0.14, 0.125, 0.03]
+      ],
+      "thick": 0.012,
+      "mirror": "x"
+    }
+  ],
+  "action": {
+    "type": "pick"
+  }
+}

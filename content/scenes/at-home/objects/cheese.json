@@ -1,0 +1,31 @@
+{
+  "word": "cheese",
+  "zh": "奶酪",
+  "ipa": "/tʃiːz/",
+  "example": {
+    "en": "I want cheese on my sandwich.",
+    "zh": "我的三明治要加奶酪。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [8.44, 0.786, 5],
+    "on": "fridge"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kaykit-restaurant-food-ingredient-cheese.glb",
+      "size": [0.2, 0.1024, 0.1478]
+    }
+  ],
+  "credit": "Kay Lousberg, KayKit Restaurant Bits, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

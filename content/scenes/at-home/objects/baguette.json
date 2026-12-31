@@ -1,0 +1,32 @@
+{
+  "word": "baguette",
+  "zh": "法棍",
+  "ipa": "/bæˈɡet/",
+  "example": {
+    "en": "This baguette is still warm.",
+    "zh": "这根法棍还是热的。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [7.087, 0.93, 7.98],
+    "on": "bread-box",
+    "ry": 90
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kenney-food-loaf-baguette.glb",
+      "size": [0.38, 0.1145, 0.1145]
+    }
+  ],
+  "credit": "Kenney, Kenney Food Kit, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

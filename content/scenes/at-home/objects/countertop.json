@@ -1,0 +1,42 @@
+{
+  "word": "countertop",
+  "zh": "台面",
+  "ipa": "/ˈkaʊntərtɑːp/",
+  "example": {
+    "en": "Wipe the countertop.",
+    "zh": "擦一下台面。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "surfaces": [
+    {
+      "kind": "counter",
+      "y": 0.05,
+      "x": [-1.5, 1.5],
+      "z": [-1.605, 1.605]
+    }
+  ],
+  "mesh": {
+    "v": 48,
+    "i": 72,
+    "scale": 0.00004959257789849544
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 48],
+      "i": [0, 72],
+      "size": [3.04, 0.05, 3.25],
+      "at": [0, 0, 0]
+    }
+  ],
+  "home": {
+    "at": [10.44, 0.86, 6.295],
+    "on": "cabinets"
+  }
+}

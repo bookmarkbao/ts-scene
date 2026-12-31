@@ -1,0 +1,31 @@
+{
+  "word": "ketchup",
+  "zh": "番茄酱",
+  "ipa": "/ˈketʃəp/",
+  "example": {
+    "en": "Do you want ketchup on your fries?",
+    "zh": "薯条要加番茄酱吗？"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [9.38, 0.91, 6.46],
+    "on": "kitchen-island"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kaykit-restaurant-ketchup.glb",
+      "size": [0.0847, 0.22, 0.0847]
+    }
+  ],
+  "credit": "Kay Lousberg, KayKit Restaurant Bits, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

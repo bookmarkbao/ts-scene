@@ -1,0 +1,40 @@
+{
+  "word": "blender",
+  "zh": "搅拌机",
+  "ipa": "/ˈblendər/",
+  "example": {
+    "en": "Make a smoothie in the blender.",
+    "zh": "用搅拌机打一杯奶昔。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [8.74, 0.91, 6.559],
+    "on": "kitchen-island"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kenney-furniture-kitchenblender.glb",
+      "size": [0.19, 0.3183, 0.1526],
+      "turn": 180
+    }
+  ],
+  "credit": "Kenney, Kenney Furniture Kit, CC0",
+  "action": {
+    "type": "toggle",
+    "label": [
+      "Turn on",
+      "Turn off"
+    ],
+    "say": [
+      "You turn on the blender.",
+      "You turn off the blender."
+    ]
+  }
+}

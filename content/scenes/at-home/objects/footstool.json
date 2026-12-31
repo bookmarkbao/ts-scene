@@ -1,0 +1,34 @@
+{
+  "word": "footstool",
+  "zh": "脚凳",
+  "ipa": "/ˈfʊtstuːl/",
+  "example": {
+    "en": "Put your feet on the footstool.",
+    "zh": "把脚放在脚凳上。"
+  },
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "home": {
+    "at": [5.36, 0.01, 8.34]
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kaykit-furniture-chair-stool.glb",
+      "size": [0.58, 0.4, 0.57],
+      "stretch": true
+    }
+  ],
+  "credit": "Kay Lousberg, KayKit Furniture Bits, CC0",
+  "surfaces": [
+    {
+      "kind": "seat",
+      "y": 0.4,
+      "x": [-0.275, 0.275],
+      "z": [-0.27, 0.27]
+    }
+  ]
+}

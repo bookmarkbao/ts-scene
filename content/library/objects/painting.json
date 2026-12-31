@@ -1,0 +1,36 @@
+{
+  "word": "painting",
+  "zh": "画",
+  "ipa": "/ˈpeɪntɪŋ/",
+  "example": {
+    "en": "There is a painting on the wall.",
+    "zh": "墙上有一幅画。"
+  },
+  "scenes": [
+    "kitchen",
+    "cafe"
+  ],
+  "aliases": [
+    "picture"
+  ],
+  "place": {
+    "on": [
+      "wall"
+    ],
+    "height": 1.7
+  },
+  "parts": [
+    {
+      "shape": "box",
+      "size": [0.9, 0.66, 0.03],
+      "at": [0, 0, 0],
+      "color": "#6a3a24"
+    },
+    {
+      "shape": "image",
+      "size": [0.82, 0.58, 0],
+      "at": [0, 0.04, 0.017],
+      "src": "images/painting.svg"
+    }
+  ]
+}

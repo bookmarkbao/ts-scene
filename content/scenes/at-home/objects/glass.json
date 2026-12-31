@@ -1,0 +1,29 @@
+{
+  "word": "glass",
+  "zh": "玻璃杯",
+  "ipa": "/ɡlæs/",
+  "example": {
+    "en": "Can I have a glass of water?",
+    "zh": "能给我一杯水吗？"
+  },
+  "lesson": "quantity",
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [9.152, 0.75, 8.755],
+    "on": "table-2"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kenney-food-glass.glb",
+      "size": [0.0702, 0.125, 0.0807]
+    }
+  ],
+  "credit": "Kenney, Kenney Food Kit, CC0"
+}

@@ -1,0 +1,39 @@
+{
+  "word": "tea",
+  "zh": "茶",
+  "ipa": "/tiː/",
+  "example": {
+    "en": "Would you like some tea?",
+    "zh": "你想喝茶吗？"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [7.189, 0.905, 9.82],
+    "on": "pantry",
+    "ry": 90
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/tiny-kitchen-container-kitchen-b-blue.glb",
+      "size": [0.14, 0.14, 0.14]
+    },
+    {
+      "shape": "image",
+      "src": "images/k-tea.svg",
+      "size": [0.064, 0.031, 0],
+      "at": [0, 0.036, 0.07150000000000001],
+      "bend": 0.07150000000000001
+    }
+  ],
+  "credit": "Isa Lousberg, Tiny Treats Charming Kitchen, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

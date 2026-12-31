@@ -1,0 +1,2409 @@
+{
+  "title": "At Home",
+  "zh": "在家",
+  "created": 1,
+  "room": {
+    "w": 12,
+    "d": 14.9,
+    "h": 2.6,
+    "shell": true,
+    "sun": 1,
+    "zones": [
+      [0.2, 4.75, 6.5, 10.1],
+      [5.42, 0.3, 7.55, 4.8],
+      [5.42, 4.3, 6.6, 5],
+      [-0.1, 0.2, 5, 4.25],
+      [4.9, 3.4, 5.6, 4.07],
+      [7.95, 0.2, 11.8, 4.35],
+      [7.4, 1.16, 8.1, 1.78],
+      [6.95, 4.85, 11.8, 10.1],
+      [6.4, 4.8, 7.1, 7.4],
+      [6.9, 4.2, 7.55, 5],
+      [0.2, 10.55, 4.1, 14.7],
+      [1.6, 10, 2.25, 10.7],
+      [12.4, 5.5, 13.6, 10.05],
+      [11.6, 8.35, 12.6, 9.5]
+    ],
+    "walls": [
+      [5.3, 0.06, 5.7, 0.06, 0],
+      [0.2, 10.24, 6.6, 10.24, 180],
+      [5.14, 3.1, 5.14, 0.3, 270],
+      [4.24, 14.6, 4.24, 10.6, 270],
+      [6.82, 10.1, 6.82, 7.7, 90],
+      [4.1, 14.88, 0.2, 14.88, 180]
+    ]
+  },
+  "view": {
+    "dir": [-0.16, 1.5, 0.8],
+    "target": [6.2, 0, 7.6],
+    "fit": 9.4
+  },
+  "rooms": [
+    {
+      "id": "living",
+      "title": "Living room",
+      "zh": "客厅",
+      "center": [3.4, 7.4],
+      "size": 6,
+      "walk": [6.2, 6.3, -1.88, -0.08],
+      "zones": [
+        [0.2, 4.75, 6.5, 10.1],
+        [5.42, 4.3, 6.6, 5]
+      ]
+    },
+    {
+      "id": "kitchen",
+      "title": "Kitchen",
+      "zh": "厨房",
+      "center": [9.4, 7.6],
+      "size": 6,
+      "walk": [7.7, 8.1, 0.95, -0.18],
+      "zones": [
+        [6.95, 4.85, 11.8, 10.1],
+        [6.4, 4.8, 7.1, 7.4],
+        [6.9, 4.2, 7.55, 5]
+      ]
+    },
+    {
+      "id": "bedroom",
+      "title": "Bedroom 1",
+      "zh": "卧室",
+      "center": [2.4, 2.3],
+      "size": 6,
+      "walk": [4.55, 3.3, -0.95, -0.12],
+      "zones": [
+        [-0.1, 0.2, 5, 4.25],
+        [4.9, 3.4, 5.6, 4.07]
+      ]
+    },
+    {
+      "id": "bedroom2",
+      "title": "Bedroom 2",
+      "zh": "小卧室",
+      "center": [2.1, 12.6],
+      "size": 6,
+      "walk": [2.6, 11.1, 3.7, -0.12],
+      "zones": [
+        [0.2, 10.55, 4.1, 14.7],
+        [1.6, 10, 2.25, 10.7]
+      ]
+    },
+    {
+      "id": "bathroom",
+      "title": "Bathroom",
+      "zh": "浴室",
+      "center": [9.9, 2.3],
+      "size": 6,
+      "walk": [8.75, 2.75, 1.62, -0.1],
+      "zones": [
+        [7.95, 0.2, 11.8, 4.35],
+        [7.4, 1.16, 8.1, 1.78]
+      ]
+    },
+    {
+      "id": "hall",
+      "title": "Entrance",
+      "zh": "玄关",
+      "center": [6.5, 2.4],
+      "size": 5,
+      "walk": [6.45, 0.95, 3.142, -0.06],
+      "zones": [
+        [5.42, 0.3, 7.55, 4.8]
+      ]
+    },
+    {
+      "id": "balcony",
+      "title": "Balcony",
+      "zh": "阳台",
+      "center": [13, 7.8],
+      "size": 5,
+      "walk": [12.9, 7.9, 1.57, -0.12],
+      "zones": [
+        [12.4, 5.5, 13.6, 10.05],
+        [11.6, 8.35, 12.6, 9.5]
+      ]
+    }
+  ],
+  "items": [
+    {
+      "object": "floor",
+      "at": [3.505, 0, 7.45],
+      "pin": true,
+      "plain": true
+    },
+    {
+      "object": "floor-2",
+      "at": [9.385, 0, 5.15],
+      "pin": true,
+      "plain": true
+    },
+    {
+      "object": "floor-3",
+      "at": [4.62, 0, 5.69],
+      "pin": true,
+      "plain": true
+    },
+    {
+      "object": "wall",
+      "at": [5.63, 0, -0.093],
+      "pin": true,
+      "plain": true
+    },
+    {
+      "object": "wall-2",
+      "at": [-0.833, 0, 2.12],
+      "pin": true,
+      "plain": true
+    },
+    {
+      "object": "wall-3",
+      "at": [-0.093, 0, 9.83],
+      "pin": true,
+      "plain": true
+    },
+    {
+      "object": "wall-4",
+      "at": [-0.5, 0, 4.463],
+      "pin": true,
+      "plain": true
+    },
+    {
+      "object": "wall-5",
+      "at": [12.093, 0, 5.15],
+      "pin": true,
+      "plain": true
+    },
+    {
+      "object": "wall-6",
+      "at": [8.28, 0, 10.373],
+      "pin": true,
+      "plain": true
+    },
+    {
+      "object": "wall-7",
+      "at": [2.15, 0, 14.993],
+      "pin": true,
+      "plain": true
+    },
+    {
+      "object": "wall-8",
+      "at": [4.393, 0, 12.73],
+      "pin": true,
+      "plain": true
+    },
+    {
+      "object": "wall-9",
+      "at": [6, 0, 5.203],
+      "pin": true,
+      "plain": true
+    },
+    {
+      "object": "wall-10",
+      "at": [6, 0, 5.227],
+      "pin": true,
+      "plain": true
+    },
+    {
+      "object": "ceiling",
+      "at": [5.63, 2.6, 7.45],
+      "pin": true,
+      "plain": true
+    },
+    {
+      "object": "window",
+      "at": [-0.805, 0.86, 0.825],
+      "pin": true,
+      "room": "bedroom"
+    },
+    {
+      "object": "window-2",
+      "at": [-0.065, 0.76, 6.1],
+      "pin": true,
+      "room": "living"
+    },
+    {
+      "object": "window-3",
+      "at": [-0.065, 0.76, 8.575],
+      "pin": true,
+      "room": "living"
+    },
+    {
+      "object": "window-4",
+      "at": [-0.065, 0.76, 12.45],
+      "pin": true,
+      "room": "bedroom2"
+    },
+    {
+      "object": "window-5",
+      "at": [12.065, 0.86, 2.4],
+      "pin": true,
+      "room": "bathroom"
+    },
+    {
+      "object": "window-6",
+      "at": [12.065, 0.91, 6.4],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "french-door",
+      "at": [12.105, 0.02, 8.925],
+      "pin": true,
+      "room": "balcony"
+    },
+    {
+      "object": "curtains",
+      "at": [0.177, 0.03, 5.18],
+      "pin": true,
+      "room": "living",
+      "ry": 90
+    },
+    {
+      "object": "curtains-2",
+      "at": [0.177, 0.03, 7.081],
+      "pin": true,
+      "room": "living",
+      "ry": 90
+    },
+    {
+      "object": "curtains-3",
+      "at": [0.177, 0.03, 7.661],
+      "pin": true,
+      "room": "living",
+      "ry": 90
+    },
+    {
+      "object": "curtains-4",
+      "at": [0.177, 0.03, 9.5],
+      "pin": true,
+      "room": "living",
+      "ry": 90
+    },
+    {
+      "object": "curtains-5",
+      "at": [0.165, 0.03, 11.48],
+      "pin": true,
+      "room": "bedroom2"
+    },
+    {
+      "object": "curtains-6",
+      "at": [0.165, 0.03, 13.42],
+      "pin": true,
+      "room": "bedroom2"
+    },
+    {
+      "object": "curtain-rod",
+      "at": [0.17, 2.385, 9.325],
+      "pin": true,
+      "room": "living"
+    },
+    {
+      "object": "door",
+      "at": [6.47, 0, -0.02],
+      "pin": true,
+      "room": "hall"
+    },
+    {
+      "object": "door-handle",
+      "at": [6.937, 1.018, 0.022],
+      "pin": true,
+      "room": "hall"
+    },
+    {
+      "object": "door-lock",
+      "at": [7, 1.12, -0.015],
+      "pin": true,
+      "room": "hall"
+    },
+    {
+      "object": "peephole",
+      "at": [6.47, 1.6, -0.02],
+      "pin": true,
+      "room": "hall"
+    },
+    {
+      "object": "key-rack",
+      "at": [5.52, 1.5, 0.025],
+      "pin": true,
+      "room": "hall"
+    },
+    {
+      "object": "keys",
+      "at": [5.52, 1.365, 0.05],
+      "pin": true,
+      "room": "hall"
+    },
+    {
+      "object": "doormat",
+      "at": [6.475, 0, 0.485],
+      "pin": true,
+      "room": "hall"
+    },
+    {
+      "object": "umbrella-stand",
+      "at": [7.42, 0, 0.27],
+      "pin": true,
+      "room": "hall"
+    },
+    {
+      "object": "umbrella",
+      "at": [7.44, 0.2, 0.298],
+      "pin": true,
+      "room": "hall"
+    },
+    {
+      "object": "rug",
+      "at": [6.47, 0, 2.845],
+      "pin": true,
+      "room": "hall"
+    },
+    {
+      "object": "shoe-rack",
+      "at": [5.46, 0, 1.731],
+      "pin": true,
+      "room": "hall"
+    },
+    {
+      "object": "shoes",
+      "at": [5.47, 0.38, 1.74],
+      "pin": true,
+      "room": "hall"
+    },
+    {
+      "object": "coat-rack",
+      "at": [5.336, 1.62, 1.325],
+      "pin": true,
+      "room": "hall"
+    },
+    {
+      "object": "coat",
+      "at": [5.41, 0.62, 0.6],
+      "pin": true,
+      "room": "hall",
+      "ry": 90
+    },
+    {
+      "object": "shopping-bag",
+      "at": [5.393, 0.82, 1.6],
+      "pin": true,
+      "room": "hall",
+      "ry": 90
+    },
+    {
+      "object": "mirror",
+      "at": [7.675, 0.35, 2.85],
+      "pin": true,
+      "room": "hall",
+      "ry": -90
+    },
+    {
+      "object": "drying-rack",
+      "at": [8.4, 0.9, 1.18],
+      "pin": true,
+      "room": "bathroom"
+    },
+    {
+      "object": "cabinet",
+      "at": [8.38, 0.05, 0.74],
+      "pin": true,
+      "room": "bathroom"
+    },
+    {
+      "object": "fabric-softener",
+      "at": [8.2, 0.1, 1.18],
+      "pin": true,
+      "room": "bathroom"
+    },
+    {
+      "object": "bucket",
+      "at": [8.58, 0.08, 1.16],
+      "pin": true,
+      "room": "bathroom"
+    },
+    {
+      "object": "clothespins",
+      "at": [8.275, 1.12, 1.22],
+      "pin": true,
+      "room": "bathroom"
+    },
+    {
+      "object": "cloth",
+      "at": [8.475, 1, 1.075],
+      "pin": true,
+      "room": "bathroom"
+    },
+    {
+      "object": "shelf",
+      "at": [9.68, 1.26, 0.17],
+      "pin": true,
+      "room": "bathroom"
+    },
+    {
+      "object": "hair-dryer",
+      "at": [10.083, 1.459, 0.198],
+      "pin": true,
+      "room": "bathroom"
+    },
+    {
+      "object": "brush",
+      "at": [9.706, 1.46, 0.183],
+      "pin": true,
+      "room": "bathroom"
+    },
+    {
+      "object": "body-wash",
+      "at": [9.2, 1.46, 0.162],
+      "pin": true,
+      "room": "bathroom"
+    },
+    {
+      "object": "washing-machine",
+      "at": [9.29, 0.02, 0.381],
+      "pin": true,
+      "room": "bathroom"
+    },
+    {
+      "object": "laundry-detergent",
+      "at": [9.427, 0.86, 0.295],
+      "pin": true,
+      "room": "bathroom"
+    },
+    {
+      "object": "basket",
+      "at": [10.05, 0, 0.386],
+      "pin": true,
+      "room": "bathroom"
+    },
+    {
+      "object": "bathrobe",
+      "at": [10.821, 0.667, 0.137],
+      "pin": true,
+      "room": "bathroom"
+    },
+    {
+      "object": "hook",
+      "at": [10.821, 1.848, 0.075],
+      "pin": true,
+      "room": "bathroom"
+    },
+    {
+      "object": "toilet",
+      "at": [11.578, 0, 0.51],
+      "pin": true,
+      "room": "bathroom",
+      "ry": -90
+    },
+    {
+      "object": "tissue-box",
+      "at": [11.83, 0.87, 0.47],
+      "pin": true,
+      "room": "bathroom",
+      "ry": -90
+    },
+    {
+      "object": "toilet-paper",
+      "at": [11.874, 0.705, 1.031],
+      "pin": true,
+      "room": "bathroom",
+      "ry": -90
+    },
+    {
+      "object": "toilet-brush",
+      "at": [11.05, 0, 0.192],
+      "pin": true,
+      "room": "bathroom"
+    },
+    {
+      "object": "bathtub",
+      "at": [11.444, 0.02, 1.84],
+      "pin": true,
+      "room": "bathroom",
+      "ry": -90
+    },
+    {
+      "object": "tray",
+      "at": [11.45, 0.63, 2.23],
+      "pin": true,
+      "room": "bathroom",
+      "ry": -90
+    },
+    {
+      "object": "shampoo",
+      "at": [11.381, 0.655, 2.201],
+      "pin": true,
+      "room": "bathroom",
+      "ry": -90
+    },
+    {
+      "object": "hand-cream",
+      "at": [11.522, 0.655, 2.241],
+      "pin": true,
+      "room": "bathroom",
+      "ry": -90
+    },
+    {
+      "object": "loofah",
+      "at": [11.68, 0.65, 2.22],
+      "pin": true,
+      "room": "bathroom"
+    },
+    {
+      "object": "shower",
+      "at": [11.735, 0.396, 1.4],
+      "pin": true,
+      "room": "bathroom",
+      "ry": -90
+    },
+    {
+      "object": "bath-mat",
+      "at": [10.63, 0, 1.795],
+      "pin": true,
+      "room": "bathroom"
+    },
+    {
+      "object": "bathroom-scale",
+      "at": [10.64, 0, 2.64],
+      "pin": true,
+      "room": "bathroom"
+    },
+    {
+      "object": "bathroom-sink",
+      "at": [11.7, 0, 3.36],
+      "pin": true,
+      "room": "bathroom",
+      "ry": -90
+    },
+    {
+      "object": "faucet",
+      "at": [11.839, 0.75, 3.36],
+      "pin": true,
+      "room": "bathroom"
+    },
+    {
+      "object": "soap",
+      "at": [11.84, 0.87, 3.12],
+      "pin": true,
+      "room": "bathroom"
+    },
+    {
+      "object": "mirror-2",
+      "at": [11.962, 1.35, 3.36],
+      "pin": true,
+      "room": "bathroom",
+      "ry": -90
+    },
+    {
+      "object": "shelf-2",
+      "at": [11.91, 1.17, 3.36],
+      "pin": true,
+      "room": "bathroom",
+      "ry": -90
+    },
+    {
+      "object": "toothbrush",
+      "at": [11.886, 1.185, 3.559],
+      "pin": true,
+      "room": "bathroom",
+      "ry": -90
+    },
+    {
+      "object": "toothpaste",
+      "at": [11.893, 1.187, 3.241],
+      "pin": true,
+      "room": "bathroom",
+      "ry": -90
+    },
+    {
+      "object": "medicine-cabinet",
+      "at": [11.858, 1.35, 4.09],
+      "pin": true,
+      "room": "bathroom"
+    },
+    {
+      "object": "cotton-pads",
+      "at": [11.88, 1.38, 3.95],
+      "pin": true,
+      "room": "bathroom",
+      "ry": -90
+    },
+    {
+      "object": "q-tips",
+      "at": [11.88, 1.38, 4.22],
+      "pin": true,
+      "room": "bathroom"
+    },
+    {
+      "object": "razor",
+      "at": [11.879, 1.686, 3.953],
+      "pin": true,
+      "room": "bathroom",
+      "ry": -90
+    },
+    {
+      "object": "comb",
+      "at": [11.88, 1.69, 4.2],
+      "pin": true,
+      "room": "bathroom"
+    },
+    {
+      "object": "towel",
+      "at": [11.74, 0.62, 4.519],
+      "pin": true,
+      "room": "bathroom",
+      "ry": 180
+    },
+    {
+      "object": "towel-holder",
+      "at": [11.74, 1.057, 4.514],
+      "pin": true,
+      "room": "bathroom",
+      "ry": 180
+    },
+    {
+      "object": "picture",
+      "at": [10.9, 1.45, 4.514],
+      "pin": true,
+      "room": "bathroom"
+    },
+    {
+      "object": "broom",
+      "at": [9.9, 0, 4.457],
+      "pin": true,
+      "room": "bathroom"
+    },
+    {
+      "object": "dustpan",
+      "at": [9.5, 0.62, 4.49],
+      "pin": true,
+      "room": "bathroom"
+    },
+    {
+      "object": "mop",
+      "at": [9.05, 0, 4.43],
+      "pin": true,
+      "room": "bathroom"
+    },
+    {
+      "object": "cabinet-2",
+      "at": [8.05, 0.02, 2.75],
+      "pin": true,
+      "room": "bathroom",
+      "ry": 90
+    },
+    {
+      "object": "toolbox",
+      "at": [8.06, 0.7, 2.735],
+      "pin": true,
+      "room": "bathroom",
+      "ry": 90
+    },
+    {
+      "object": "hammer",
+      "at": [8.02, 0.84, 2.66],
+      "pin": true,
+      "room": "bathroom",
+      "ry": 90
+    },
+    {
+      "object": "screwdriver",
+      "at": [8.119, 0.84, 2.74],
+      "pin": true,
+      "room": "bathroom",
+      "ry": 90
+    },
+    {
+      "object": "pants",
+      "at": [9.225, 0.012, 1.115],
+      "pin": true,
+      "room": "bathroom"
+    },
+    {
+      "object": "t-shirt",
+      "at": [10.21, 0.013, 1.12],
+      "pin": true,
+      "room": "bathroom"
+    },
+    {
+      "object": "skirt",
+      "at": [9.83, 0.012, 1.54],
+      "pin": true,
+      "room": "bathroom"
+    },
+    {
+      "object": "ceiling-light",
+      "at": [9.9, 2.48, 2.3],
+      "pin": true,
+      "room": "bathroom"
+    },
+    {
+      "object": "rug-2",
+      "at": [3.84, 0, 7.09],
+      "pin": true,
+      "room": "living"
+    },
+    {
+      "object": "sofa",
+      "at": [3.77, 0, 5.19],
+      "pin": true,
+      "room": "living"
+    },
+    {
+      "object": "cushion",
+      "at": [3.77, 0.41, 5.06],
+      "pin": true,
+      "room": "living",
+      "ry": 0
+    },
+    {
+      "object": "coffee-table",
+      "at": [3.83, 0, 6.98],
+      "pin": true,
+      "room": "living"
+    },
+    {
+      "object": "book",
+      "at": [3.502, 0.353, 6.95],
+      "pin": true,
+      "room": "living"
+    },
+    {
+      "object": "remote-control",
+      "at": [3.42, 0.45, 7.25],
+      "pin": true,
+      "room": "living"
+    },
+    {
+      "object": "toy-box",
+      "at": [4.15, 0.45, 6.969],
+      "pin": true,
+      "room": "living"
+    },
+    {
+      "object": "ceiling-light-2",
+      "at": [3.702, 1.869, 6.64],
+      "pin": true,
+      "room": "living"
+    },
+    {
+      "object": "footstool",
+      "at": [5.36, 0.01, 8.34],
+      "pin": true,
+      "room": "living"
+    },
+    {
+      "object": "armchair",
+      "at": [6.205, 0, 8.3],
+      "pin": true,
+      "room": "living",
+      "ry": -90
+    },
+    {
+      "object": "side-table",
+      "at": [6.4, -0.002, 9.16],
+      "pin": true,
+      "room": "living",
+      "ry": -90
+    },
+    {
+      "object": "magazine",
+      "at": [6.412, 0.45, 9.126],
+      "pin": true,
+      "room": "living",
+      "ry": -90
+    },
+    {
+      "object": "tv-stand",
+      "at": [3.62, 0, 10.01],
+      "pin": true,
+      "room": "living",
+      "ry": 180
+    },
+    {
+      "object": "television",
+      "at": [3.61, 0.513, 9.99],
+      "pin": true,
+      "room": "living",
+      "ry": 180
+    },
+    {
+      "object": "game-console",
+      "at": [3.425, 0.02, 9.476],
+      "pin": true,
+      "room": "living",
+      "ry": 180
+    },
+    {
+      "object": "controller",
+      "at": [3.851, 0.015, 9.434],
+      "pin": true,
+      "room": "living",
+      "ry": 180
+    },
+    {
+      "object": "sideboard",
+      "at": [5.32, 0, 10.04],
+      "pin": true,
+      "room": "living",
+      "ry": 180
+    },
+    {
+      "object": "record-player",
+      "at": [5.01, 0.84, 10.05],
+      "pin": true,
+      "room": "living",
+      "ry": 180
+    },
+    {
+      "object": "vinyl-record",
+      "at": [5.05, 0.937, 10.05],
+      "pin": true,
+      "room": "living",
+      "ry": 180
+    },
+    {
+      "object": "speaker",
+      "at": [5.63, 0.84, 10.06],
+      "pin": true,
+      "room": "living",
+      "ry": 180
+    },
+    {
+      "object": "guitar",
+      "at": [6.4, 0.046, 10.177],
+      "pin": true,
+      "room": "living",
+      "ry": 180
+    },
+    {
+      "object": "calendar",
+      "at": [6.662, 1.18, 8.925],
+      "pin": true,
+      "room": "living",
+      "ry": -90
+    },
+    {
+      "object": "lamp",
+      "at": [2.2, 0, 4.979],
+      "pin": true,
+      "room": "living"
+    },
+    {
+      "object": "bookcase",
+      "at": [0.97, 0, 4.82],
+      "pin": true,
+      "room": "living"
+    },
+    {
+      "object": "books",
+      "at": [0.963, 0.095, 4.805],
+      "pin": true,
+      "room": "living"
+    },
+    {
+      "object": "board-game",
+      "at": [0.575, 0.915, 4.79],
+      "pin": true,
+      "room": "living"
+    },
+    {
+      "object": "dictionary",
+      "at": [0.599, 0.505, 4.836],
+      "pin": true,
+      "room": "living"
+    },
+    {
+      "object": "photo-frame",
+      "at": [0.7, 1.325, 4.936],
+      "pin": true,
+      "room": "living"
+    },
+    {
+      "object": "candle",
+      "at": [0.38, 1.325, 4.862],
+      "pin": true,
+      "room": "living"
+    },
+    {
+      "object": "vase",
+      "at": [0.458, 1.78, 4.8],
+      "pin": true,
+      "room": "living"
+    },
+    {
+      "object": "painting",
+      "at": [3.75, 1.15, 4.595],
+      "pin": true,
+      "room": "living"
+    },
+    {
+      "object": "side-table-2",
+      "at": [0.36, 0, 6.19],
+      "pin": true,
+      "room": "living",
+      "ry": 90
+    },
+    {
+      "object": "sticky-notes",
+      "at": [0.298, 0.72, 6.454],
+      "pin": true,
+      "room": "living",
+      "ry": 90
+    },
+    {
+      "object": "tape",
+      "at": [0.45, 0.72, 6.456],
+      "pin": true,
+      "room": "living",
+      "ry": 90
+    },
+    {
+      "object": "glue-stick",
+      "at": [0.317, 0.72, 6.02],
+      "pin": true,
+      "room": "living",
+      "ry": 90
+    },
+    {
+      "object": "magnifying-glass",
+      "at": [0.4, 0.243, 6.18],
+      "pin": true,
+      "room": "living",
+      "ry": 90
+    },
+    {
+      "object": "envelope",
+      "at": [0.38, 0.243, 6.435],
+      "pin": true,
+      "room": "living",
+      "ry": 90
+    },
+    {
+      "object": "table",
+      "at": [0.51, 0, 7.575],
+      "pin": true,
+      "room": "living",
+      "ry": 90
+    },
+    {
+      "object": "chessboard",
+      "at": [0.5, 0.76, 7.89],
+      "pin": true,
+      "room": "living",
+      "ry": 90
+    },
+    {
+      "object": "die",
+      "at": [0.548, 0.76, 7.423],
+      "pin": true,
+      "room": "living",
+      "ry": 90
+    },
+    {
+      "object": "postcard",
+      "at": [0.414, 0.76, 7.201],
+      "pin": true,
+      "room": "living",
+      "ry": 90
+    },
+    {
+      "object": "jigsaw-puzzle",
+      "at": [0.51, 0.256, 7.6],
+      "pin": true,
+      "room": "living",
+      "ry": 90
+    },
+    {
+      "object": "fan",
+      "at": [1.069, 0, 8.41],
+      "pin": true,
+      "room": "living"
+    },
+    {
+      "object": "stool",
+      "at": [0.42, -0.002, 8.75],
+      "pin": true,
+      "room": "living",
+      "ry": 90
+    },
+    {
+      "object": "spray-bottle",
+      "at": [0.401, 0.53, 8.759],
+      "pin": true,
+      "room": "living",
+      "ry": 90
+    },
+    {
+      "object": "plant",
+      "at": [0.595, 0, 9.599],
+      "pin": true,
+      "room": "living",
+      "ry": 90
+    },
+    {
+      "object": "watering-can",
+      "at": [1.11, 0, 9.3],
+      "pin": true,
+      "room": "living"
+    },
+    {
+      "object": "clock",
+      "at": [0.04, 1.95, 7.37],
+      "pin": true,
+      "room": "living",
+      "ry": 90
+    },
+    {
+      "object": "light-switch",
+      "at": [6.675, 1.1, 7.84],
+      "pin": true,
+      "room": "living",
+      "ry": -90
+    },
+    {
+      "object": "outlet",
+      "at": [1.15, 0.3, 10.254],
+      "pin": true,
+      "room": "living",
+      "ry": 180
+    },
+    {
+      "object": "rug-3",
+      "at": [2.755, 0, 1.915],
+      "pin": true,
+      "room": "bedroom"
+    },
+    {
+      "object": "bed",
+      "at": [2.56, 0, 1.2],
+      "pin": true,
+      "room": "bedroom"
+    },
+    {
+      "object": "blanket",
+      "at": [2.56, 0.305, 1.68],
+      "pin": true,
+      "room": "bedroom",
+      "ry": 0
+    },
+    {
+      "object": "pillow",
+      "at": [2.56, 0.7, 0.8],
+      "pin": true,
+      "room": "bedroom",
+      "ry": 0
+    },
+    {
+      "object": "shelf-3",
+      "at": [2.475, 1.4, 0.155],
+      "pin": true,
+      "room": "bedroom"
+    },
+    {
+      "object": "comic-book",
+      "at": [2.246, 1.631, 0.135],
+      "pin": true,
+      "room": "bedroom"
+    },
+    {
+      "object": "camera",
+      "at": [2.997, 1.62, 0.141],
+      "pin": true,
+      "room": "bedroom"
+    },
+    {
+      "object": "nightstand",
+      "at": [3.81, 0.01, 0.275],
+      "pin": true,
+      "room": "bedroom"
+    },
+    {
+      "object": "alarm-clock",
+      "at": [3.701, 0.565, 0.281],
+      "pin": true,
+      "room": "bedroom"
+    },
+    {
+      "object": "plant-2",
+      "at": [3.899, 0.54, 0.256],
+      "pin": true,
+      "room": "bedroom"
+    },
+    {
+      "object": "slippers",
+      "at": [3.95, 0.015, 1],
+      "pin": true,
+      "room": "bedroom"
+    },
+    {
+      "object": "backpack",
+      "at": [3.9, 0, 2.438],
+      "pin": true,
+      "room": "bedroom"
+    },
+    {
+      "object": "dresser",
+      "at": [4.83, 0.01, 1.81],
+      "pin": true,
+      "room": "bedroom",
+      "ry": -90
+    },
+    {
+      "object": "socks",
+      "at": [4.8, 0.645, 1.6],
+      "pin": true,
+      "room": "bedroom",
+      "ry": -90
+    },
+    {
+      "object": "scarf",
+      "at": [4.8, 0.645, 2.05],
+      "pin": true,
+      "room": "bedroom",
+      "ry": -90
+    },
+    {
+      "object": "glasses",
+      "at": [4.736, 0.817, 2.03],
+      "pin": true,
+      "room": "bedroom",
+      "ry": -90
+    },
+    {
+      "object": "perfume",
+      "at": [4.866, 0.82, 1.4],
+      "pin": true,
+      "room": "bedroom",
+      "ry": -90
+    },
+    {
+      "object": "hairbrush",
+      "at": [4.75, 0.823, 1.679],
+      "pin": true,
+      "room": "bedroom",
+      "ry": -90
+    },
+    {
+      "object": "watch",
+      "at": [4.806, 0.8315, 1.9],
+      "pin": true,
+      "room": "bedroom",
+      "ry": -90
+    },
+    {
+      "object": "wallet",
+      "at": [4.968, 0.82, 2.225],
+      "pin": true,
+      "room": "bedroom",
+      "ry": -90
+    },
+    {
+      "object": "suitcase",
+      "at": [4.918, 0.05, 2.779],
+      "pin": true,
+      "room": "bedroom",
+      "ry": -90
+    },
+    {
+      "object": "wardrobe",
+      "at": [-0.31, 0, 3.35],
+      "pin": true,
+      "room": "bedroom"
+    },
+    {
+      "object": "shirt",
+      "at": [-0.36, 0.83, 2.585],
+      "pin": true,
+      "room": "bedroom"
+    },
+    {
+      "object": "sweater",
+      "at": [-0.36, 0.83, 2.837],
+      "pin": true,
+      "room": "bedroom"
+    },
+    {
+      "object": "jeans",
+      "at": [-0.36, 0.83, 3.084],
+      "pin": true,
+      "room": "bedroom"
+    },
+    {
+      "object": "cap",
+      "at": [-0.36, 0.1005, 3.6],
+      "pin": true,
+      "room": "bedroom",
+      "ry": 90
+    },
+    {
+      "object": "hanger",
+      "at": [-0.36, 1.451, 3.7],
+      "pin": true,
+      "room": "bedroom"
+    },
+    {
+      "object": "hat",
+      "at": [-0.358, 1.73, 2.801],
+      "pin": true,
+      "room": "bedroom",
+      "ry": 90
+    },
+    {
+      "object": "desk",
+      "at": [-0.3, 0, 1.18],
+      "pin": true,
+      "room": "bedroom",
+      "ry": 90
+    },
+    {
+      "object": "computer",
+      "at": [-0.318, 0.765, 1.1],
+      "pin": true,
+      "room": "bedroom",
+      "ry": 90
+    },
+    {
+      "object": "desk-lamp",
+      "at": [-0.449, 0.76, 0.54],
+      "pin": true,
+      "room": "bedroom",
+      "ry": 90
+    },
+    {
+      "object": "printer",
+      "at": [-0.4, 0.76, 2.05],
+      "pin": true,
+      "room": "bedroom",
+      "ry": 90
+    },
+    {
+      "object": "sheets-of-paper",
+      "at": [-0.05, 0.76, 0.296],
+      "pin": true,
+      "room": "bedroom"
+    },
+    {
+      "object": "notebook",
+      "at": [-0.05, 0.767, 0.688],
+      "pin": true,
+      "room": "bedroom",
+      "ry": 90
+    },
+    {
+      "object": "pencil",
+      "at": [-0.06, 0.7852, 1.53],
+      "pin": true,
+      "room": "bedroom",
+      "ry": 90
+    },
+    {
+      "object": "sketchbook",
+      "at": [-0.09, 0.767, 1.518],
+      "pin": true,
+      "room": "bedroom",
+      "ry": 90
+    },
+    {
+      "object": "phone",
+      "at": [0.021, 0.76, 1.18],
+      "pin": true,
+      "room": "bedroom",
+      "ry": 90
+    },
+    {
+      "object": "scissors",
+      "at": [0.068, 0.775, 0.883],
+      "pin": true,
+      "room": "bedroom",
+      "ry": 90
+    },
+    {
+      "object": "headphones",
+      "at": [-0.398, 0.752, 1.78],
+      "pin": true,
+      "room": "bedroom",
+      "ry": 90
+    },
+    {
+      "object": "watercolor-set",
+      "at": [-0.373, 0.76, 0.29],
+      "pin": true,
+      "room": "bedroom",
+      "ry": 90
+    },
+    {
+      "object": "calculator",
+      "at": [-0.238, 0.76, 1.42],
+      "pin": true,
+      "room": "bedroom",
+      "ry": 90
+    },
+    {
+      "object": "office-chair",
+      "at": [0.587, 0, 1.2],
+      "pin": true,
+      "room": "bedroom"
+    },
+    {
+      "object": "ironing-board",
+      "at": [2.43, 0.003, 4.05],
+      "pin": true,
+      "room": "bedroom",
+      "ry": 180
+    },
+    {
+      "object": "iron",
+      "at": [2.758, 0.884, 4.025],
+      "pin": true,
+      "room": "bedroom",
+      "ry": 180
+    },
+    {
+      "object": "vacuum-cleaner",
+      "at": [4.7, 0.02, 4.154],
+      "pin": true,
+      "room": "bedroom",
+      "ry": 180
+    },
+    {
+      "object": "ceiling-light-3",
+      "at": [2.4, 2.48, 2.2],
+      "pin": true,
+      "room": "bedroom"
+    },
+    {
+      "object": "rug-4",
+      "at": [1.35, 0, 12.64],
+      "pin": true,
+      "room": "bedroom2"
+    },
+    {
+      "object": "bed-2",
+      "at": [3.068, 0, 12.651],
+      "pin": true,
+      "room": "bedroom2",
+      "ry": -90
+    },
+    {
+      "object": "blanket-2",
+      "at": [2.63, 0.305, 12.65],
+      "pin": true,
+      "room": "bedroom2",
+      "ry": -90
+    },
+    {
+      "object": "pillow-2",
+      "at": [3.5, 0.7, 12.65],
+      "pin": true,
+      "room": "bedroom2",
+      "ry": -90
+    },
+    {
+      "object": "nightstand-2",
+      "at": [4.03, 0.01, 11.42],
+      "pin": true,
+      "room": "bedroom2",
+      "ry": -90
+    },
+    {
+      "object": "lamp-2",
+      "at": [4.053, 0.54, 11.36],
+      "pin": true,
+      "room": "bedroom2",
+      "ry": -90
+    },
+    {
+      "object": "nightstand-3",
+      "at": [4.03, 0.01, 13.9],
+      "pin": true,
+      "room": "bedroom2",
+      "ry": -90
+    },
+    {
+      "object": "lamp-3",
+      "at": [4.053, 0.54, 13.98],
+      "pin": true,
+      "room": "bedroom2",
+      "ry": -90
+    },
+    {
+      "object": "book-2",
+      "at": [3.955, 0.472, 13.81],
+      "pin": true,
+      "room": "bedroom2",
+      "ry": -90
+    },
+    {
+      "object": "photo-frame-2",
+      "at": [3.867, 0.54, 11.56],
+      "pin": true,
+      "room": "bedroom2",
+      "ry": -90
+    },
+    {
+      "object": "dressing-table",
+      "at": [0.7, 0, 10.65],
+      "pin": true,
+      "room": "bedroom2"
+    },
+    {
+      "object": "vase-2",
+      "at": [0.238, 0.76, 10.599],
+      "pin": true,
+      "room": "bedroom2",
+      "ry": 90
+    },
+    {
+      "object": "paintbrushes",
+      "at": [1.065, 0.756, 10.746],
+      "pin": true,
+      "room": "bedroom2"
+    },
+    {
+      "object": "footstool-2",
+      "at": [0.75, 0, 11.35],
+      "pin": true,
+      "room": "bedroom2"
+    },
+    {
+      "object": "radiator",
+      "at": [3.116, 0.09, 10.457],
+      "pin": true,
+      "room": "bedroom2"
+    },
+    {
+      "object": "wardrobe-2",
+      "at": [0.76, 0.1, 14.52],
+      "pin": true,
+      "room": "bedroom2"
+    },
+    {
+      "object": "fridge",
+      "at": [8.37, 0.04, 5.117],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "milk",
+      "at": [8.06, 1.195, 4.86],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 0
+    },
+    {
+      "object": "apple-juice",
+      "at": [8.2, 1.195, 4.86],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "beer",
+      "at": [8.42, 1.195, 4.86],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 0
+    },
+    {
+      "object": "cake",
+      "at": [8.16, 1.195, 5.09],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 0
+    },
+    {
+      "object": "strawberries",
+      "at": [8.48, 1.195, 5.1],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 0
+    },
+    {
+      "object": "yogurt",
+      "at": [8.66, 1.195, 4.88],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "eggs",
+      "at": [8.16, 0.786, 5],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 0
+    },
+    {
+      "object": "cheese",
+      "at": [8.44, 0.786, 5],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 0
+    },
+    {
+      "object": "butter",
+      "at": [8.66, 0.786, 5],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 0
+    },
+    {
+      "object": "lettuce",
+      "at": [8.11, 0.235, 4.89],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 0
+    },
+    {
+      "object": "tomato",
+      "at": [8.62, 0.235, 5.08],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 0
+    },
+    {
+      "object": "bell-pepper",
+      "at": [8.55, 0.235, 4.87],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 0
+    },
+    {
+      "object": "broccoli",
+      "at": [8.36, 0.235, 4.87],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 0
+    },
+    {
+      "object": "cucumber",
+      "at": [8.14, 0.235, 5.13],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 0
+    },
+    {
+      "object": "carrot",
+      "at": [8.4, 0.235, 5.1],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 0
+    },
+    {
+      "object": "countertop",
+      "at": [10.44, 0.86, 6.295],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "cabinets",
+      "at": [10.44, 0, 6.29],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "colander",
+      "at": [9.2, 0.1, 5.036],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "measuring-cup",
+      "at": [9.537, 0.11, 5.033],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "tiles",
+      "at": [10.45, 0.92, 4.678],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "kitchen-cabinet",
+      "at": [9.37, 1.42, 4.869],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "mugs",
+      "at": [9.22, 1.45, 4.857],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "plates",
+      "at": [9.6, 1.45, 4.86],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "bowls",
+      "at": [9.15, 1.74, 4.86],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "teapot",
+      "at": [9.571, 1.75, 4.859],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "range-hood",
+      "at": [10.12, 1.324, 4.94],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "stovetop",
+      "at": [10.12, 0.91, 5.07],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "oven",
+      "at": [10.13, 0.1, 5.091],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "roast-chicken",
+      "at": [10.05, 0.478, 5.03],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 0
+    },
+    {
+      "object": "frying-pan",
+      "at": [9.95, 0.975, 5.17],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 0
+    },
+    {
+      "object": "saucepan",
+      "at": [10.32, 0.975, 4.98],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 0
+    },
+    {
+      "object": "lid",
+      "at": [10.62, 0.91, 5.002],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "coffee-machine",
+      "at": [9.19, 0.91, 4.89],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "kettle",
+      "at": [9.585, 0.91, 4.954],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "tea-infuser",
+      "at": [9.329, 0.91, 5.217],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "oven-mitt",
+      "at": [10.72, 1.115, 4.718],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "dish-towel",
+      "at": [10.985, 1, 4.709],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "ladle",
+      "at": [11.201, 1.005, 4.739],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "rail",
+      "at": [10.985, 1.335, 4.735],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "whisk",
+      "at": [11.062, 0.913, 4.997],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "kitchen-tongs",
+      "at": [10.737, 0.925, 5.195],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "rolling-pin",
+      "at": [11.001, 0.912, 5.27],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "utensil-holder",
+      "at": [11.519, 0.91, 4.945],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "spatula",
+      "at": [11.552, 0.949, 4.934],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "oil",
+      "at": [11.741, 0.91, 4.873],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "grater",
+      "at": [11.72, 0.91, 5.18],
+      "pin": true,
+      "room": "kitchen",
+      "ry": -90
+    },
+    {
+      "object": "kitchen-sink",
+      "at": [11.639, 0.89, 6.29],
+      "pin": true,
+      "room": "kitchen",
+      "ry": -90
+    },
+    {
+      "object": "sponge",
+      "at": [11.43, 0.925, 6.699],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "dish-soap",
+      "at": [11.692, 0.91, 6.759],
+      "pin": true,
+      "room": "kitchen",
+      "ry": -90
+    },
+    {
+      "object": "toaster",
+      "at": [11.603, 0.91, 7.05],
+      "pin": true,
+      "room": "kitchen",
+      "ry": -90
+    },
+    {
+      "object": "microwave",
+      "at": [11.7, 0.92, 7.57],
+      "pin": true,
+      "room": "kitchen",
+      "ry": -90
+    },
+    {
+      "object": "kitchen-island",
+      "at": [9.37, 0, 6.72],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "blender",
+      "at": [8.74, 0.91, 6.559],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "tomato-sauce",
+      "at": [9.221, 0.91, 6.451],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "ketchup",
+      "at": [9.38, 0.91, 6.46],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "mustard",
+      "at": [9.52, 0.91, 6.48],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "pineapple",
+      "at": [10.022, 0.91, 6.5],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "cutting-board",
+      "at": [9.321, 0.91, 6.861],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "knife",
+      "at": [9.29, 0.934, 6.822],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "peeler",
+      "at": [8.995, 0.91, 6.866],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "fruit-bowl",
+      "at": [9.84, 0.91, 6.86],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "lemon",
+      "at": [9.76, 0.935, 6.88],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "orange",
+      "at": [9.9, 0.935, 6.92],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "pear",
+      "at": [9.86, 0.915, 6.78],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "table-2",
+      "at": [9.64, 0, 8.9],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "chair",
+      "at": [9.32, 0, 8.295],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "chair-2",
+      "at": [9.96, 0, 8.295],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "chair-3",
+      "at": [9.32, 0, 9.505],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 180
+    },
+    {
+      "object": "chair-4",
+      "at": [9.96, 0, 9.505],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 180
+    },
+    {
+      "object": "bowl",
+      "at": [9.37, 0.75, 8.691],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "banana",
+      "at": [9.877, 0.75, 8.676],
+      "pin": true,
+      "room": "kitchen",
+      "ry": -12
+    },
+    {
+      "object": "plate",
+      "at": [9.957, 0.75, 9.107],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "spoon",
+      "at": [10.13, 0.75, 9.109],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "fork",
+      "at": [9.794, 0.75, 9.109],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "glass",
+      "at": [9.152, 0.75, 8.755],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "honey",
+      "at": [9.203, 0.75, 9.069],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "salt",
+      "at": [9.572, 0.746, 8.9],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "pepper",
+      "at": [9.708, 0.746, 8.9],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "bread",
+      "at": [9.406, 0.75, 9.129],
+      "pin": true,
+      "room": "kitchen",
+      "ry": -10
+    },
+    {
+      "object": "apple",
+      "at": [10.101, 0.75, 8.722],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "countertop-2",
+      "at": [7.09, 0, 8.31],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "bread-box",
+      "at": [7.066, 0.91, 7.98],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 90
+    },
+    {
+      "object": "baguette",
+      "at": [7.087, 0.93, 7.98],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 90
+    },
+    {
+      "object": "tray-2",
+      "at": [7.05, 0.91, 8.62],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 90
+    },
+    {
+      "object": "avocado",
+      "at": [7.013, 0.93, 8.521],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 90
+    },
+    {
+      "object": "kiwi",
+      "at": [7.104, 0.935, 8.515],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 90
+    },
+    {
+      "object": "peach",
+      "at": [7.098, 0.935, 8.704],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 90
+    },
+    {
+      "object": "blueberries",
+      "at": [6.982, 0.935, 8.721],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 90
+    },
+    {
+      "object": "pantry",
+      "at": [7.135, 0, 9.5],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "cereal",
+      "at": [7.187, 1.285, 9.2],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 90
+    },
+    {
+      "object": "flour",
+      "at": [7.184, 1.285, 9.45],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 90
+    },
+    {
+      "object": "cookies",
+      "at": [7.215, 1.285, 9.75],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 90
+    },
+    {
+      "object": "pasta",
+      "at": [7.16, 0.905, 9.201],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 90
+    },
+    {
+      "object": "rice",
+      "at": [7.18, 0.905, 9.42],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 90
+    },
+    {
+      "object": "sugar",
+      "at": [7.193, 0.905, 9.62],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 90
+    },
+    {
+      "object": "tea",
+      "at": [7.189, 0.905, 9.82],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 90
+    },
+    {
+      "object": "coffee",
+      "at": [7.185, 0.525, 9.22],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 90
+    },
+    {
+      "object": "jam",
+      "at": [7.19, 0.525, 9.451],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 90
+    },
+    {
+      "object": "chocolate",
+      "at": [7.199, 0.525, 9.65],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 90
+    },
+    {
+      "object": "can",
+      "at": [7.196, 0.525, 9.84],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 90
+    },
+    {
+      "object": "vinegar",
+      "at": [7.177, 1.665, 9.2],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 90
+    },
+    {
+      "object": "trash-can",
+      "at": [7.62, 0, 10.084],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 180
+    },
+    {
+      "object": "cart",
+      "at": [8.559, 0, 10.059],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 180
+    },
+    {
+      "object": "citrus-juicer",
+      "at": [8.502, 0.755, 10.055],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 180
+    },
+    {
+      "object": "kitchen-scale",
+      "at": [8.755, 0.745, 10.065],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 180
+    },
+    {
+      "object": "funnel",
+      "at": [8.289, 0.745, 9.997],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 180
+    },
+    {
+      "object": "kitchen-timer",
+      "at": [8.3, 0.745, 10.154],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 180
+    },
+    {
+      "object": "spray-bottle-2",
+      "at": [8.409, 0.325, 10.064],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 180
+    },
+    {
+      "object": "crate",
+      "at": [9.24, 0.02, 10.07],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 180
+    },
+    {
+      "object": "potatoes",
+      "at": [9.146, 0.06, 10.072],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 180
+    },
+    {
+      "object": "onion",
+      "at": [9.358, 0.055, 10.07],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 180
+    },
+    {
+      "object": "garlic",
+      "at": [9.311, 0.07, 10.14],
+      "pin": true,
+      "room": "kitchen",
+      "ry": 180
+    },
+    {
+      "object": "ceiling-light-4",
+      "at": [9.64, 1.688, 8.9],
+      "pin": true,
+      "room": "kitchen"
+    },
+    {
+      "object": "balcony",
+      "at": [13.055, -0.12, 7.775],
+      "pin": true,
+      "room": "balcony"
+    },
+    {
+      "object": "railing",
+      "at": [13.04, 0, 7.78],
+      "pin": true,
+      "room": "balcony"
+    },
+    {
+      "object": "table-3",
+      "at": [13.05, 0, 6.25],
+      "pin": true,
+      "room": "balcony"
+    },
+    {
+      "object": "chair-5",
+      "at": [13.08, -0.007, 5.659],
+      "pin": true,
+      "room": "balcony"
+    },
+    {
+      "object": "chair-6",
+      "at": [13.08, -0.007, 6.971],
+      "pin": true,
+      "room": "balcony"
+    },
+    {
+      "object": "basil",
+      "at": [13.03, 0.71, 6.239],
+      "pin": true,
+      "room": "balcony",
+      "ry": -90
+    },
+    {
+      "object": "window-boxes",
+      "at": [13.95, 0.62, 6.335],
+      "pin": true,
+      "room": "balcony"
+    },
+    {
+      "object": "geraniums",
+      "at": [13.984, 0.79, 6.335],
+      "pin": true,
+      "room": "balcony",
+      "ry": -90
+    },
+    {
+      "object": "window-boxes-2",
+      "at": [13.95, 0.62, 7.765],
+      "pin": true,
+      "room": "balcony"
+    },
+    {
+      "object": "geraniums-2",
+      "at": [13.984, 0.79, 7.765],
+      "pin": true,
+      "room": "balcony",
+      "ry": -90
+    },
+    {
+      "object": "window-boxes-3",
+      "at": [13.95, 0.62, 9.17],
+      "pin": true,
+      "room": "balcony"
+    },
+    {
+      "object": "geraniums-3",
+      "at": [13.984, 0.79, 9.17],
+      "pin": true,
+      "room": "balcony",
+      "ry": -90
+    },
+    {
+      "object": "lawn",
+      "at": [36.25, -3.2, 7.5],
+      "pin": true,
+      "room": "balcony"
+    },
+    {
+      "object": "street",
+      "at": [-15.6, -3.2, 7],
+      "pin": true,
+      "room": "balcony"
+    },
+    {
+      "object": "path",
+      "at": [23.5, -3.19, 7.9],
+      "pin": true,
+      "room": "balcony"
+    },
+    {
+      "object": "wall-11",
+      "at": [31.2, -3.2, 9],
+      "pin": true,
+      "plain": true
+    },
+    {
+      "object": "gate",
+      "at": [31.175, -3.2, 7.9],
+      "pin": true,
+      "room": "balcony"
+    },
+    {
+      "object": "houses",
+      "at": [41.5, -3.2, 4.5],
+      "pin": true,
+      "room": "balcony"
+    },
+    {
+      "object": "shed",
+      "at": [23, -3.2, 15.75],
+      "pin": true,
+      "room": "balcony"
+    },
+    {
+      "object": "greenhouse",
+      "at": [18.5, -3.2, -6],
+      "pin": true,
+      "room": "balcony"
+    },
+    {
+      "object": "tree",
+      "at": [21.763, -3.2, 11.597],
+      "pin": true,
+      "room": "balcony"
+    },
+    {
+      "object": "apple-tree",
+      "at": [23.874, -3.2, 1.598],
+      "pin": true,
+      "room": "balcony"
+    },
+    {
+      "object": "bushes",
+      "at": [29.8, -3.4, 6.25],
+      "pin": true,
+      "room": "balcony"
+    },
+    {
+      "object": "hedge",
+      "at": [37, -3.2, 19.7],
+      "pin": true,
+      "room": "balcony"
+    },
+    {
+      "object": "vegetable-garden",
+      "at": [19.5, -3.2, 3.5],
+      "pin": true,
+      "room": "balcony"
+    },
+    {
+      "object": "swing",
+      "at": [26, -3.215, 11.7],
+      "pin": true,
+      "room": "balcony"
+    },
+    {
+      "object": "bench",
+      "at": [23.575, -3.2, 10],
+      "pin": true,
+      "room": "balcony"
+    },
+    {
+      "object": "wheelbarrow",
+      "at": [18.2, -3, 6],
+      "pin": true,
+      "room": "balcony"
+    },
+    {
+      "object": "flowers",
+      "at": [30.6, -3.09, 8.45],
+      "pin": true,
+      "room": "balcony"
+    },
+    {
+      "object": "building",
+      "at": [13.175, -3.2, 3.9],
+      "pin": true,
+      "room": "balcony"
+    },
+    {
+      "object": "hills",
+      "at": [77.5, -22.2, 15.226],
+      "pin": true,
+      "room": "balcony"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "word": "mustard",
+  "zh": "芥末酱",
+  "ipa": "/ˈmʌstərd/",
+  "example": {
+    "en": "The mustard is yellow.",
+    "zh": "芥末酱是黄色的。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [9.52, 0.91, 6.48],
+    "on": "kitchen-island"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kaykit-restaurant-mustard.glb",
+      "size": [0.0712, 0.185, 0.0712]
+    }
+  ],
+  "credit": "Kay Lousberg, KayKit Restaurant Bits, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

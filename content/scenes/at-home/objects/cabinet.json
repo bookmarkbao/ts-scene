@@ -1,0 +1,66 @@
+{
+  "word": "cabinet",
+  "zh": "柜子",
+  "ipa": "/ˈkæbɪnət/",
+  "example": {
+    "en": "The towels are in the cabinet.",
+    "zh": "毛巾在柜子里。"
+  },
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "holds": true,
+  "surfaces": [
+    {
+      "kind": "shelf",
+      "y": 0.85,
+      "x": [-0.52, 0.52],
+      "z": [-0.68, 0.68]
+    }
+  ],
+  "action": {
+    "type": "open",
+    "label": [
+      "Open",
+      "Close"
+    ],
+    "say": [
+      "You open the cabinet.",
+      "You close the cabinet."
+    ],
+    "move": [
+      {
+        "part": "m0",
+        "pivot": [-0.48, -0.05, 0.66],
+        "rot": [0, -97.403, 0]
+      }
+    ]
+  },
+  "mesh": {
+    "v": 170,
+    "i": 408,
+    "scale": 0.000025940733054597613
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 82],
+      "i": [0, 264],
+      "size": [0.96, 0.78, 0.079],
+      "at": [0, 0.02, 0.66],
+      "name": "m0"
+    },
+    {
+      "shape": "mesh",
+      "v": [82, 88],
+      "i": [264, 144],
+      "size": [1.08, 0.85, 1.38],
+      "at": [0, 0, -0.01]
+    }
+  ],
+  "home": {
+    "at": [8.38, 0.05, 0.74]
+  }
+}

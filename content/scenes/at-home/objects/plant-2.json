@@ -1,0 +1,28 @@
+{
+  "word": "plant",
+  "zh": "植物",
+  "ipa": "/plænt/",
+  "example": {
+    "en": "This plant needs water.",
+    "zh": "这盆植物要浇水了。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [3.899, 0.54, 0.256],
+    "on": "nightstand"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/tiny-bathroom-plant.glb",
+      "size": [0.24, 0.1857, 0.24]
+    }
+  ],
+  "credit": "Isa Lousberg, Tiny Treats Bubbly Bathroom, CC0"
+}

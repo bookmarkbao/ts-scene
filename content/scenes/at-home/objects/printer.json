@@ -1,0 +1,97 @@
+{
+  "word": "printer",
+  "zh": "打印机",
+  "ipa": "/ˈprɪntər/",
+  "example": {
+    "en": "The printer is out of paper.",
+    "zh": "打印机没纸了。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [-0.4, 0.76, 2.05],
+    "on": "desk",
+    "ry": 90
+  },
+  "parts": [
+    {
+      "shape": "loft",
+      "color": "#eceef0",
+      "smooth": false,
+      "rings": [
+        [0, 0.4, 0.34, 0, -0.04, 0.2],
+        [0.02, 0.42, 0.36, 0, -0.04, 0.2],
+        [0.15, 0.42, 0.36, 0, -0.04, 0.2],
+        [0.17, 0.39, 0.33, 0, -0.04, 0.2]
+      ],
+      "gloss": 0.35
+    },
+    {
+      "shape": "rbox",
+      "color": "#2b2e33",
+      "size": [0.33, 0.05, 0.02],
+      "at": [0, 0.05, 0.135],
+      "r": 0.004
+    },
+    {
+      "shape": "rbox",
+      "color": "#dfe3e6",
+      "size": [0.3, 0.008, 0.16],
+      "at": [0, 0.03, 0.2],
+      "r": 0.003
+    },
+    {
+      "shape": "rbox",
+      "color": "#ffffff",
+      "size": [0.21, 0.004, 0.18],
+      "at": [0, 0.038, 0.2],
+      "r": 0.001
+    },
+    {
+      "shape": "image",
+      "src": "images/h-sheet.svg",
+      "size": [0.2, 0.17, 0],
+      "at": [0, -0.0425, 0.2],
+      "rot": [-90, 0, 0]
+    },
+    {
+      "shape": "rbox",
+      "color": "#ffffff",
+      "size": [0.22, 0.13, 0.004],
+      "at": [0, 0.15, -0.17],
+      "r": 0.001,
+      "rot": [0, 0, 0]
+    },
+    {
+      "shape": "rbox",
+      "color": "#2b2e33",
+      "size": [0.12, 0.008, 0.05],
+      "at": [0.12, 0.166, 0.06],
+      "r": 0.003
+    },
+    {
+      "shape": "sphere",
+      "color": "#7ee29a",
+      "size": [0.01, 0.006, 0.01],
+      "at": [0.16, 0.173, 0.06],
+      "glow": 1,
+      "when": "on"
+    }
+  ],
+  "action": {
+    "type": "toggle",
+    "label": [
+      "Turn on",
+      "Turn off"
+    ],
+    "say": [
+      "You turn on the printer.",
+      "You turn off the printer."
+    ]
+  }
+}

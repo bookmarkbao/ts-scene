@@ -1,0 +1,97 @@
+{
+  "word": "washing machine",
+  "zh": "洗衣机",
+  "ipa": "/ˈwɑːʃɪŋ məˌʃiːn/",
+  "example": {
+    "en": "The clothes are in the washing machine.",
+    "zh": "衣服在洗衣机里。"
+  },
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "home": {
+    "at": [9.29, 0.02, 0.381]
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/quaternius-house-bathroom-washingmachine.glb",
+      "size": [0.66, 0.84, 0.64],
+      "stretch": true
+    },
+    {
+      "shape": "torus",
+      "color": "#d5dade",
+      "size": [0.42, 0.05, 0.42],
+      "at": [0, 0.4, 0.325],
+      "rot": [90, 0, 0],
+      "metal": 0.55,
+      "gloss": 0.55
+    },
+    {
+      "shape": "cyl",
+      "color": "#2c3a44",
+      "size": [0.36, 0.02, 0.36],
+      "at": [0, 0.4, 0.318],
+      "rot": [90, 0, 0],
+      "gloss": 0.8
+    },
+    {
+      "shape": "sphere",
+      "color": "#3b7cc4",
+      "size": [0.15, 0.09, 0.03],
+      "at": [-0.07, 0.30500000000000005, 0.337],
+      "name": "m"
+    },
+    {
+      "shape": "sphere",
+      "color": "#d8433b",
+      "size": [0.13, 0.08, 0.03],
+      "at": [0.06, 0.30000000000000004, 0.337],
+      "name": "m"
+    },
+    {
+      "shape": "sphere",
+      "color": "#f4cf3f",
+      "size": [0.12, 0.07, 0.03],
+      "at": [0, 0.395, 0.337],
+      "name": "m"
+    },
+    {
+      "shape": "sphere",
+      "color": "#fbfaf6",
+      "size": [0.08, 0.07, 0.03],
+      "at": [0.08, 0.405, 0.337],
+      "name": "m"
+    },
+    {
+      "shape": "sphere",
+      "color": "#bfe0ee",
+      "size": [0.36, 0.36, 0.07],
+      "at": [0, 0.22, 0.33],
+      "opacity": 0.22,
+      "gloss": 0.9
+    }
+  ],
+  "credit": "Quaternius, Quaternius Ultimate House Interior Pack, CC0",
+  "action": {
+    "type": "toggle",
+    "label": [
+      "Start the machine",
+      "Cycle running…"
+    ],
+    "say": [
+      "You start the machine. It washes the laundry already inside. The door stays closed.",
+      "The machine stops."
+    ],
+    "move": [
+      {
+        "part": "m",
+        "pivot": [0, 0.4, 0.337],
+        "spin": [0, 0, 2.6]
+      }
+    ]
+  }
+}

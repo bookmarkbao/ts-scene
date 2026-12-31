@@ -1,0 +1,32 @@
+{
+  "word": "frying pan",
+  "zh": "平底锅",
+  "ipa": "/ˈfraɪɪŋ pæn/",
+  "example": {
+    "en": "Fry the eggs in the frying pan.",
+    "zh": "用平底锅煎鸡蛋。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [9.95, 0.975, 5.17],
+    "on": "stovetop"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kaykit-restaurant-pan-b.glb",
+      "size": [0.46, 0.0767, 0.3067],
+      "turn": 270
+    }
+  ],
+  "credit": "Kay Lousberg, KayKit Restaurant Bits, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

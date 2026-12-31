@@ -1,0 +1,31 @@
+{
+  "word": "cake",
+  "zh": "蛋糕",
+  "ipa": "/keɪk/",
+  "example": {
+    "en": "She is cutting the cake.",
+    "zh": "她正在切蛋糕。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [8.16, 1.195, 5.09],
+    "on": "fridge"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kenney-food-cake.glb",
+      "size": [0.26, 0.1111, 0.26]
+    }
+  ],
+  "credit": "Kenney, Kenney Food Kit, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

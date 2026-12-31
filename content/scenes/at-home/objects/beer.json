@@ -1,0 +1,38 @@
+{
+  "word": "beer",
+  "zh": "啤酒",
+  "ipa": "/bɪr/",
+  "example": {
+    "en": "There is one beer left.",
+    "zh": "还剩一瓶啤酒。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [8.42, 1.195, 4.86],
+    "on": "fridge"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/quaternius-food-bottle1.glb",
+      "size": [0.0751, 0.26, 0.0751],
+      "at": [-0.05, 0, 0]
+    },
+    {
+      "shape": "model",
+      "src": "models/quaternius-food-bottle1.glb",
+      "size": [0.0751, 0.26, 0.0751],
+      "at": [0.05, 0, 0]
+    }
+  ],
+  "credit": "Quaternius, Quaternius Ultimate Food Pack, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

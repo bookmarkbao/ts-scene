@@ -1,0 +1,32 @@
+{
+  "word": "bread",
+  "zh": "面包",
+  "ipa": "/bred/",
+  "example": {
+    "en": "I bought fresh bread.",
+    "zh": "我买了新鲜面包。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [9.406, 0.75, 9.129],
+    "on": "table-2",
+    "ry": -10
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kenney-food-bread.glb",
+      "size": [0.15, 0.0136, 0.1242]
+    }
+  ],
+  "credit": "Kenney, Kenney Food Kit, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

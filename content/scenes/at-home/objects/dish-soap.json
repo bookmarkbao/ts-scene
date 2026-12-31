@@ -1,0 +1,66 @@
+{
+  "word": "dish soap",
+  "zh": "洗洁精",
+  "ipa": "/ˈdɪʃ soʊp/",
+  "example": {
+    "en": "We are out of dish soap.",
+    "zh": "洗洁精用完了。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [11.692, 0.91, 6.759],
+    "on": "countertop",
+    "ry": -90
+  },
+  "parts": [
+    {
+      "shape": "loft",
+      "color": "#5fc27e",
+      "smooth": true,
+      "opacity": 0.85,
+      "gloss": 0.7,
+      "rings": [
+        [0, 0.05, 0.036],
+        [0.008, 0.064, 0.046, 0, 0, 0.8],
+        [0.07, 0.068, 0.048, 0, 0, 0.8],
+        [0.115, 0.056, 0.042],
+        [0.14, 0.028, 0.028],
+        [0.15, 0.026, 0.026]
+      ]
+    },
+    {
+      "shape": "cyl",
+      "color": "#fbfaf6",
+      "size": [0.034, 0.022, 0.034],
+      "at": [0, 0.15, 0]
+    },
+    {
+      "shape": "cyl",
+      "color": "#fbfaf6",
+      "size": [0.014, 0.016, 0.014],
+      "at": [0, 0.172, 0]
+    },
+    {
+      "shape": "rbox",
+      "color": "#fbfaf6",
+      "size": [0.05, 0.012, 0.016],
+      "at": [0.012, 0.186, 0],
+      "r": 0.005
+    },
+    {
+      "shape": "image",
+      "src": "images/k-soap.svg",
+      "size": [0.05, 0.05, 0],
+      "at": [0, 0.028, 0.0252]
+    }
+  ],
+  "action": {
+    "type": "pick"
+  }
+}

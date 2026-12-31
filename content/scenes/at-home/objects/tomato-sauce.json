@@ -1,0 +1,38 @@
+{
+  "word": "tomato sauce",
+  "zh": "番茄酱汁",
+  "ipa": "/təˌmeɪtoʊ ˈsɔːs/",
+  "example": {
+    "en": "I like pasta with tomato sauce.",
+    "zh": "我喜欢番茄酱意面。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [9.221, 0.91, 6.451],
+    "on": "kitchen-island"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/quaternius-food-jar-large.glb",
+      "size": [0.1339, 0.135, 0.1274]
+    },
+    {
+      "shape": "image",
+      "src": "images/k-sauce.svg",
+      "size": [0.06, 0.055, 0],
+      "at": [0, 0.022, 0.06455431034482759],
+      "bend": 0.06455431034482759
+    }
+  ],
+  "credit": "Quaternius, Quaternius Ultimate Food Pack, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

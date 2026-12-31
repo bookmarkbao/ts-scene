@@ -1,0 +1,31 @@
+{
+  "word": "oil",
+  "zh": "油",
+  "ipa": "/ɔɪl/",
+  "example": {
+    "en": "Put a little oil in the pan.",
+    "zh": "锅里放一点油。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [11.741, 0.91, 4.873],
+    "on": "countertop"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kenney-food-bottle-oil.glb",
+      "size": [0.072, 0.32, 0.072]
+    }
+  ],
+  "credit": "Kenney, Kenney Food Kit, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

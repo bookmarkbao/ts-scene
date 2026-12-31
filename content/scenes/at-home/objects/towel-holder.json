@@ -1,0 +1,48 @@
+{
+  "word": "towel holder",
+  "zh": "毛巾架",
+  "ipa": "/ˈtaʊəl ˌhoʊldər/",
+  "example": {
+    "en": "Hang it on the towel holder.",
+    "zh": "把它挂在毛巾架上。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [11.74, 1.057, 4.514],
+    "ry": 180
+  },
+  "parts": [
+    {
+      "shape": "torus",
+      "color": "#9ba4aa",
+      "size": [0.19, 0.016, 0.19],
+      "at": [0, 0.095, 0.012],
+      "rot": [90, 0, 0],
+      "metal": 0.55,
+      "gloss": 0.55
+    },
+    {
+      "shape": "cyl",
+      "color": "#9ba4aa",
+      "size": [0.055, 0.014, 0.055],
+      "at": [0, 0.18, -0.026],
+      "rot": [90, 0, 0],
+      "metal": 0.55,
+      "gloss": 0.55
+    },
+    {
+      "shape": "sphere",
+      "color": "#9ba4aa",
+      "size": [0.034, 0.034, 0.04],
+      "at": [0, 0.165, 0],
+      "metal": 0.55,
+      "gloss": 0.55
+    }
+  ]
+}

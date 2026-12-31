@@ -1,0 +1,16 @@
+{
+  "word": "umbrella",
+  "zh": "雨伞",
+  "ipa": "/ʌmˈbrelə/",
+  "example": { "en": "Take an umbrella. It is raining.", "zh": "带把伞吧，下雨了。" },
+  "scenes": ["cafe"],
+  "place": { "on": ["floor"] },
+  "action": { "type": "pick" },
+  "parts": [
+    { "shape": "cyl", "size": [0.9, 0.2, 0.9], "at": [0, 0.62, 0], "color": "#3f78c0", "top": 0.06, "seg": 8 },
+    { "shape": "cyl", "size": [0.92, 0.03, 0.92], "at": [0, 0.595, 0], "color": "#2f5f9e", "top": 0.98, "seg": 8 },
+    { "shape": "cyl", "size": [0.018, 0.78, 0.018], "at": [0, 0.08, 0], "color": "#8b949c", "metal": 0.5 },
+    { "shape": "cyl", "size": [0.02, 0.07, 0.02], "at": [0, 0.81, 0], "color": "#c3cad0", "top": 0.4, "metal": 0.5 },
+    { "shape": "tube", "points": [[0, 0.16, 0], [0, 0.05, 0], [0.035, 0.014, 0], [0.075, 0.05, 0]], "thick": 0.028, "color": "#7a4a30" }
+  ]
+}

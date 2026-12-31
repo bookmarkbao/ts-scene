@@ -1,0 +1,37 @@
+{
+  "word": "loofah",
+  "zh": "沐浴球",
+  "ipa": "/ˈluːfə/",
+  "example": {
+    "en": "Wash your back with a loofah.",
+    "zh": "用沐浴球搓背。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "action": {
+    "type": "pick"
+  },
+  "mesh": {
+    "v": 42,
+    "i": 240,
+    "scale": 0.0000030518509475997184
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 42],
+      "i": [0, 240],
+      "size": [0.114, 0.1, 0.109],
+      "at": [0, 0, 0]
+    }
+  ],
+  "home": {
+    "at": [11.68, 0.65, 2.22],
+    "on": "tray"
+  }
+}

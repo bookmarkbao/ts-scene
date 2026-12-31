@@ -1,0 +1,31 @@
+{
+  "word": "knife",
+  "zh": "刀",
+  "ipa": "/naɪf/",
+  "example": {
+    "en": "Be careful with the knife.",
+    "zh": "用刀要小心。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [9.29, 0.934, 6.822],
+    "on": "cutting-board"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kenney-food-cooking-knife.glb",
+      "size": [0.33, 0.0184, 0.0613]
+    }
+  ],
+  "credit": "Kenney, Kenney Food Kit, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

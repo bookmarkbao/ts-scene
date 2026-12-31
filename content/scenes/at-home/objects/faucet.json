@@ -1,0 +1,54 @@
+{
+  "word": "faucet",
+  "zh": "水龙头",
+  "ipa": "/ˈfɔːsɪt/",
+  "example": {
+    "en": "Turn off the faucet.",
+    "zh": "关上水龙头。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "action": {
+    "type": "toggle",
+    "label": [
+      "Turn on",
+      "Turn off"
+    ],
+    "say": [
+      "You turn on the faucet.",
+      "You turn off the faucet."
+    ]
+  },
+  "mesh": {
+    "v": 138,
+    "i": 408,
+    "scale": 0.000010791344950710036
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 26],
+      "i": [0, 72],
+      "size": [0.024, 0.28, 0.021],
+      "at": [-0.079, 0, 0],
+      "when": "on",
+      "shadow": false
+    },
+    {
+      "shape": "mesh",
+      "v": [26, 112],
+      "i": [72, 336],
+      "size": [0.18, 0.234, 0.3],
+      "at": [0.001, 0.12, 0]
+    }
+  ],
+  "home": {
+    "at": [11.839, 0.75, 3.36],
+    "on": "bathroom-sink"
+  }
+}

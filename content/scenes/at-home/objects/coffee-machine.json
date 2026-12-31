@@ -1,0 +1,149 @@
+{
+  "word": "coffee machine",
+  "zh": "咖啡机",
+  "ipa": "/ˈkɔːfi məˌʃiːn/",
+  "example": {
+    "en": "The coffee machine is broken.",
+    "zh": "咖啡机坏了。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [9.19, 0.91, 4.89],
+    "on": "countertop"
+  },
+  "parts": [
+    {
+      "shape": "rbox",
+      "color": "#c9402f",
+      "size": [0.22, 0.3, 0.16],
+      "at": [0, 0, -0.05],
+      "r": 0.02,
+      "gloss": 0.5
+    },
+    {
+      "shape": "rbox",
+      "color": "#c9402f",
+      "size": [0.22, 0.085, 0.18],
+      "at": [0, 0.215, 0.03],
+      "r": 0.02,
+      "gloss": 0.5
+    },
+    {
+      "shape": "rbox",
+      "color": "#2b2e33",
+      "size": [0.2, 0.035, 0.15],
+      "at": [0, 0, 0.055],
+      "r": 0.01
+    },
+    {
+      "shape": "rbox",
+      "color": "#8d9499",
+      "size": [0.17, 0.005, 0.12],
+      "at": [0, 0.034, 0.06],
+      "r": 0.002
+    },
+    {
+      "shape": "box",
+      "color": "#2b2e33",
+      "size": [0.004, 0.002, 0.11],
+      "at": [-0.06, 0.0385, 0.06],
+      "repeat": {
+        "n": 7,
+        "step": [0.02, 0, 0]
+      }
+    },
+    {
+      "shape": "cyl",
+      "color": "#a3abb0",
+      "size": [0.075, 0.034, 0.075],
+      "at": [0, 0.185, 0.06],
+      "metal": 0.55,
+      "gloss": 0.55
+    },
+    {
+      "shape": "cyl",
+      "color": "#9aa1a5",
+      "size": [0.06, 0.02, 0.06],
+      "at": [0, 0.17, 0.06],
+      "metal": 0.55,
+      "gloss": 0.55
+    },
+    {
+      "shape": "tube",
+      "color": "#2b2e33",
+      "points": [
+        [0, 0.182, 0.09],
+        [0, 0.18, 0.13],
+        [0, 0.175, 0.165]
+      ],
+      "thick": [0.018, 0.022, 0.026]
+    },
+    {
+      "shape": "model",
+      "src": "models/tiny-kitchen-mug-yellow.glb",
+      "size": [0.068, 0.0465, 0.0498],
+      "at": [0, 0.039, 0.06]
+    },
+    {
+      "shape": "cyl",
+      "color": "#e9e6df",
+      "size": [0.026, 0.008, 0.026],
+      "at": [-0.06, 0.25, 0.121],
+      "rot": [90, 0, 0]
+    },
+    {
+      "shape": "cyl",
+      "color": "#e9e6df",
+      "size": [0.026, 0.008, 0.026],
+      "at": [0.06, 0.25, 0.121],
+      "rot": [90, 0, 0]
+    },
+    {
+      "shape": "cyl",
+      "color": "#fbfaf6",
+      "size": [0.045, 0.006, 0.045],
+      "at": [0, 0.24, 0.12],
+      "rot": [90, 0, 0]
+    },
+    {
+      "shape": "sphere",
+      "color": "#7ee29a",
+      "size": [0.01, 0.01, 0.006],
+      "at": [0.09, 0.28, 0.12],
+      "glow": 1,
+      "when": "on"
+    },
+    {
+      "shape": "cyl",
+      "color": "#5a3420",
+      "size": [0.006, 0.095, 0.006],
+      "at": [0, 0.08, 0.06],
+      "when": "on"
+    },
+    {
+      "shape": "rbox",
+      "color": "#33373b",
+      "size": [0.19, 0.012, 0.15],
+      "at": [0, 0.298, -0.03],
+      "r": 0.005
+    }
+  ],
+  "credit": "Isa Lousberg, Tiny Treats Charming Kitchen, CC0",
+  "action": {
+    "type": "toggle",
+    "label": [
+      "Turn on",
+      "Turn off"
+    ],
+    "say": [
+      "You turn on the coffee machine.",
+      "You turn off the coffee machine."
+    ]
+  }
+}

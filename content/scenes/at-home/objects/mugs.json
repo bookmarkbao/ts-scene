@@ -1,0 +1,44 @@
+{
+  "word": "mugs",
+  "zh": "马克杯",
+  "ipa": "/mʌɡz/",
+  "example": {
+    "en": "The mugs are on the shelf.",
+    "zh": "马克杯在架子上。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [9.22, 1.45, 4.857],
+    "on": "kitchen-cabinet"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/tiny-kitchen-mug-red.glb",
+      "size": [0.115, 0.0786, 0.0842],
+      "at": [-0.125, 0, 0]
+    },
+    {
+      "shape": "model",
+      "src": "models/tiny-kitchen-mug-yellow.glb",
+      "size": [0.115, 0.0786, 0.0842],
+      "at": [0, 0, 0]
+    },
+    {
+      "shape": "model",
+      "src": "models/tiny-kitchen-mug-blue.glb",
+      "size": [0.115, 0.0786, 0.0842],
+      "at": [0.125, 0, 0]
+    }
+  ],
+  "credit": "Isa Lousberg, Tiny Treats Charming Kitchen, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

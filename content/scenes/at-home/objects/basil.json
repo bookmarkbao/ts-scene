@@ -1,0 +1,38 @@
+{
+  "word": "basil",
+  "zh": "罗勒",
+  "ipa": "/ˈbeɪzl/",
+  "example": {
+    "en": "Add some fresh basil.",
+    "zh": "加点新鲜罗勒。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [13.03, 0.71, 6.239],
+    "on": "table-3",
+    "ry": -90
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/trio-household-potted-plant.glb",
+      "size": [0.29, 0.2317, 0.2276]
+    }
+  ],
+  "credit": "CreativeTrio, Household Props 001, CC0",
+  "action": {
+    "type": "do",
+    "label": [
+      "Smell the basil"
+    ],
+    "say": [
+      "You smell the basil."
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+/* 滚动条，全局生效，新写的滚动区不用另外处理。做法来自 ts-tutor-h5-tifen 的 ScrollArea.vue：
+   手机上不显示；电脑上平时透明，鼠标移进这块区域才出现，轨道一直透明。
+   不写 scrollbar-color：Chrome 121 起写了它，下面的 ::-webkit-scrollbar 就全部失效 */
+@property --thumb { syntax: '<color>'; inherits: true; initial-value: transparent; }
+* { --thumb: transparent; scrollbar-width: none; }
+::-webkit-scrollbar { display: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  * { scrollbar-width: auto; }
+  *:hover { --thumb: rgba(62, 48, 38, .26); }
+  ::-webkit-scrollbar { display: block; width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+  /* 透明边框让滑块看起来细一些，能抓的范围不变 */
+  ::-webkit-scrollbar-thumb { min-height: 48px; border: 2px solid transparent; border-radius: 99px; background: var(--thumb) content-box; }
+  ::-webkit-scrollbar-thumb:hover { background-color: rgba(62, 48, 38, .46); }
+  .panel, .card { transition: --thumb .16s; }
+  /* 位置始终留着，出现时内容不会左右跳；上下让开圆角 */
+  .panel { padding-right: 8px; scrollbar-gutter: stable; }
+  .panel::-webkit-scrollbar-track, .card::-webkit-scrollbar-track { margin: 18px 0; }
+  @supports not selector(::-webkit-scrollbar) { * { scrollbar-width: thin; scrollbar-color: var(--thumb) transparent; } }
+}

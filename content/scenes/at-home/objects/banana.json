@@ -1,0 +1,41 @@
+{
+  "word": "banana",
+  "zh": "香蕉",
+  "ipa": "/bəˈnænə/",
+  "example": {
+    "en": "Monkeys like bananas.",
+    "zh": "猴子喜欢香蕉。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [9.877, 0.75, 8.676],
+    "on": "table-2",
+    "ry": -12
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kenney-food-banana.glb",
+      "size": [0.21, 0.0653, 0.046],
+      "turn": 90,
+      "at": [0, 0, -0.03]
+    },
+    {
+      "shape": "model",
+      "src": "models/kenney-food-banana.glb",
+      "size": [0.21, 0.0653, 0.046],
+      "turn": 90,
+      "at": [0.012, 0, 0.022]
+    }
+  ],
+  "credit": "Kenney, Kenney Food Kit, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

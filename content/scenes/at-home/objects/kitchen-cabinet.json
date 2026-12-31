@@ -1,0 +1,73 @@
+{
+  "word": "kitchen cabinet",
+  "zh": "厨房吊柜",
+  "ipa": "/ˈkɪtʃɪn ˌkæbɪnət/",
+  "example": {
+    "en": "The plates are in the kitchen cabinet.",
+    "zh": "盘子在厨房吊柜里。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "holds": true,
+  "action": {
+    "type": "open",
+    "label": [
+      "Open",
+      "Close"
+    ],
+    "say": [
+      "You open the kitchen cabinet.",
+      "You close the kitchen cabinet."
+    ],
+    "move": [
+      {
+        "part": "m0",
+        "pivot": [-0.43, -1.42, 0.151],
+        "rot": [0, -103.132, 0]
+      },
+      {
+        "part": "m1",
+        "pivot": [0.43, -1.42, 0.151],
+        "rot": [0, 103.132, 0]
+      }
+    ]
+  },
+  "mesh": {
+    "v": 320,
+    "i": 780,
+    "scale": 0.000020447401348918115
+  },
+  "parts": [
+    {
+      "shape": "mesh",
+      "v": [0, 82],
+      "i": [0, 264],
+      "size": [0.422, 0.61, 0.057],
+      "at": [-0.215, 0.01, 0.18],
+      "name": "m0"
+    },
+    {
+      "shape": "mesh",
+      "v": [82, 82],
+      "i": [264, 264],
+      "size": [0.422, 0.61, 0.057],
+      "at": [0.215, 0.01, 0.18],
+      "name": "m1"
+    },
+    {
+      "shape": "mesh",
+      "v": [164, 156],
+      "i": [528, 252],
+      "size": [0.92, 0.67, 0.4],
+      "at": [0, 0, -0.009]
+    }
+  ],
+  "home": {
+    "at": [9.37, 1.42, 4.869]
+  }
+}

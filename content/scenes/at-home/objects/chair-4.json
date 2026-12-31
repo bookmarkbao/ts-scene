@@ -1,0 +1,41 @@
+{
+  "word": "chair",
+  "zh": "椅子",
+  "ipa": "/tʃer/",
+  "example": {
+    "en": "Pull up a chair.",
+    "zh": "拉把椅子过来坐。"
+  },
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "home": {
+    "at": [9.96, 0, 9.505],
+    "ry": 180
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/quaternius-house-chair-3.glb",
+      "size": [0.422, 0.89, 0.465],
+      "stretch": true
+    }
+  ],
+  "credit": "Quaternius, Quaternius Ultimate House Interior Pack, CC0",
+  "action": {
+    "type": "sit",
+    "eye": [0, 1.23, -0.15],
+    "yaw": 3.141592653589793,
+    "pitch": -0.73
+  },
+  "surfaces": [
+    {
+      "kind": "seat",
+      "y": 0.461,
+      "x": [-0.175, 0.175],
+      "z": [-0.14, 0.19]
+    }
+  ]
+}

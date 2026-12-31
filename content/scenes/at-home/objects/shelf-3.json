@@ -1,0 +1,38 @@
+{
+  "word": "shelf",
+  "zh": "架子",
+  "ipa": "/ʃelf/",
+  "example": {
+    "en": "The camera is on the shelf.",
+    "zh": "相机在架子上。"
+  },
+  "place": {
+    "on": [
+      "wall"
+    ],
+    "height": 1.51
+  },
+  "holds": true,
+  "thru": true,
+  "home": {
+    "at": [2.475, 1.4, 0.155]
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/tiny-bathroom-wall-shelf.glb",
+      "size": [1.55, 0.22, 0.29],
+      "stretch": true
+    }
+  ],
+  "face": [-2.475, -0.155, 0, 1],
+  "credit": "Isa Lousberg, Tiny Treats Bubbly Bathroom, CC0",
+  "surfaces": [
+    {
+      "kind": "shelf",
+      "y": 0.22,
+      "x": [-0.75, 0.75],
+      "z": [-0.13, 0.13]
+    }
+  ]
+}

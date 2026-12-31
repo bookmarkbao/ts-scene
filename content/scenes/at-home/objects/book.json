@@ -1,0 +1,33 @@
+{
+  "word": "book",
+  "zh": "书",
+  "ipa": "/bʊk/",
+  "example": {
+    "en": "I am reading a good book.",
+    "zh": "我在读一本好书。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [3.502, 0.353, 6.95],
+    "on": "coffee-table"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kaykit-furniture-book-single.glb",
+      "size": [0.045, 0.24, 0.3],
+      "stretch": true,
+      "rot": [0, 0, 90]
+    }
+  ],
+  "credit": "Kay Lousberg, KayKit Furniture Bits, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

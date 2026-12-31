@@ -1,0 +1,31 @@
+{
+  "word": "spoon",
+  "zh": "勺子",
+  "ipa": "/spuːn/",
+  "example": {
+    "en": "Eat your soup with a spoon.",
+    "zh": "用勺子喝汤。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [10.13, 0.75, 9.109],
+    "on": "table-2"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/quaternius-food-spoon.glb",
+      "size": [0.0438, 0.0094, 0.21]
+    }
+  ],
+  "credit": "Quaternius, Quaternius Ultimate Food Pack, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

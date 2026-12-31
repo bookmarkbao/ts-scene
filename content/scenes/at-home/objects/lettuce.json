@@ -1,0 +1,31 @@
+{
+  "word": "lettuce",
+  "zh": "生菜",
+  "ipa": "/ˈletɪs/",
+  "example": {
+    "en": "Wash the lettuce first.",
+    "zh": "先把生菜洗一下。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [8.11, 0.235, 4.89],
+    "on": "fridge"
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kaykit-restaurant-food-ingredient-lettuce.glb",
+      "size": [0.2243, 0.1667, 0.23]
+    }
+  ],
+  "credit": "Kay Lousberg, KayKit Restaurant Bits, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

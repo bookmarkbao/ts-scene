@@ -1,0 +1,39 @@
+{
+  "word": "coffee",
+  "zh": "咖啡",
+  "ipa": "/ˈkɔːfi/",
+  "example": {
+    "en": "I need a cup of coffee.",
+    "zh": "我需要一杯咖啡。"
+  },
+  "place": {
+    "on": [
+      "table",
+      "counter",
+      "shelf"
+    ]
+  },
+  "home": {
+    "at": [7.185, 0.525, 9.22],
+    "on": "pantry",
+    "ry": 90
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/kaykit-restaurant-jar-d-large.glb",
+      "size": [0.1333, 0.2, 0.1333]
+    },
+    {
+      "shape": "image",
+      "src": "images/k-coffee.svg",
+      "size": [0.08, 0.034, 0],
+      "at": [0, 0.06, 0.06816666666666667],
+      "bend": 0.06816666666666667
+    }
+  ],
+  "credit": "Kay Lousberg, KayKit Restaurant Bits, CC0",
+  "action": {
+    "type": "pick"
+  }
+}

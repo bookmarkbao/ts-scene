@@ -1,0 +1,40 @@
+{
+  "word": "armchair",
+  "zh": "扶手椅",
+  "ipa": "/ˈɑːrmtʃer/",
+  "example": {
+    "en": "Grandpa is asleep in the armchair.",
+    "zh": "爷爷在扶手椅上睡着了。"
+  },
+  "place": {
+    "on": [
+      "floor"
+    ]
+  },
+  "home": {
+    "at": [6.205, 0, 8.3],
+    "ry": -90
+  },
+  "parts": [
+    {
+      "shape": "model",
+      "src": "models/quaternius-house-couch-small1.glb",
+      "size": [0.96, 0.92, 0.87],
+      "stretch": true
+    }
+  ],
+  "credit": "Quaternius, Quaternius Ultimate House Interior Pack, CC0",
+  "action": {
+    "type": "sit",
+    "eye": [0, 1.1, 0.055],
+    "yaw": -3.140796326794897
+  },
+  "surfaces": [
+    {
+      "kind": "seat",
+      "y": 0.54,
+      "x": [-0.46, 0.46],
+      "z": [-0.415, 0.415]
+    }
+  ]
+}
