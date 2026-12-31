@@ -342,7 +342,7 @@ html[lang="ko"] body { font-family: -apple-system, BlinkMacSystemFont, "Apple SD
 /* 说英语：底部的输入条，词卡在它上面 */
 .talk { position: fixed; left: calc((100% - var(--dr)) / 2); bottom: calc(14px + var(--sb) + var(--db) + var(--kb)); transform: translateX(-50%); display: grid; gap: 8px; width: calc(100% - 24px - var(--dr)); max-width: 460px; }
 .talk .line { display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 28px; background: var(--glass-strong); -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4); border: 1px solid var(--glass-border); box-shadow: var(--glass-lift); }
-.talk .line .round { position: relative; background: none; color: var(--soft); } .talk .line .main { background: var(--brand); color: #fff; box-shadow: 0 0 0 calc(var(--level, 0) * 14px) rgba(255, 85, 0, .24); transition: box-shadow .08s linear; }
+.talk .line .round { position: relative; padding: 0; background: none; color: var(--soft); } .talk .line .main { background: var(--brand); color: #fff; box-shadow: 0 0 0 calc(var(--level, 0) * 14px) rgba(255, 85, 0, .24); transition: box-shadow .08s linear; }
 .talk input { flex: 1; min-width: 0; height: 44px; padding: 0 4px; border: 0; outline: 0; background: none; color: var(--ink); font: inherit; font-size: 16px; -webkit-user-select: text; user-select: text; } .talk input::placeholder { color: var(--soft); opacity: 1; } .talk .typing { box-shadow: 0 0 0 2px #ff8a3d, var(--glass-lift); }
 .talk[data-state="think"] .main { opacity: .55; }
 svg.voice { fill: currentColor; stroke: none; } .voice .arc { fill: none; stroke: currentColor; stroke-width: 2.8; } #talk .voice { width: 26px; height: 26px; margin: -3px; } .talk .main .voice { width: 44px; height: 44px; }
