@@ -8,8 +8,9 @@ import { asVoiceKey, commandOf, helpHtml, isVoiceKey, kbd, lessonButton, setVoic
 import { createLabels } from './labels'
 import { LANGS, nameOf, setLang } from './lang'
 import { distinct, Round, sample, shuffle, wid } from './learning'
+import { fetchMini, miniReady } from './mouth'
 import { createQuest, LESSONS } from './missions'
-import { loadDub, SERVER, silence, speak, speakWord, useDub } from './speak'
+import { loadDub, sceneVoice, sceneVoiceOn, SERVER, setSceneVoice, silence, speak, speakWord, useDub, useScene } from './speak'
 import { Stage } from './stage'
 import { offline } from './store/offline'
 import { add, swap, type Host } from './store/picker'
@@ -145,7 +146,7 @@ async function open(id: string) {
   $('#scenes').innerHTML = `<i class="spin"></i><span lang="en">${esc(title)}</span><small class="scene-zh">${esc(zh)}</small>${icon('down')}`
   $('.loading').innerHTML = `<i class="spin"></i>${tr('正在打开「{0}」', esc(zh || title))}`
   try {
-    const p = await loadScene(id, scenes[id].v); if (n !== turn) return
+    const [p] = await Promise.all([loadScene(id, scenes[id].v), useScene(id)]); if (n !== turn) return
     closeSheet(); closeSceneDrop(); closePopover(); closeRoomPop(); hideRoomTip(); silence(); quest.stop(); game = guide = null; held = current = null; zoomed = false
     pack = p; sceneId = id; if (!shot) localStorage.setItem('ts-scene.last', id)
     const room = pack.rooms?.[0]
@@ -158,7 +159,7 @@ async function open(id: string) {
   finally { clearTimeout(wait); if (n === turn) $('.loading').hidden = true }
 }
 /** 用日语、韩语打开时发现缺译文：开发时交给 Agent 去补，补好一批页面就跟着换上 */
-const fillLang = () => { if (pack?.lack) void agent?.fill(sceneId, lang) }
+const fillLang = () => { if (pack?.lack && !scenes[sceneId].here) void agent?.fill(sceneId, lang) }
 const visible = (p: Pack): Pack => ({ ...p, items: p.items.filter((i) => !i.hidden) })
 const place = (t: Thing) => t.id + t.item!.at.join()
 /** 内容文件变了：只重新读变了的场景，原地换上，不刷新页面。视角、打开的卡片和正在玩的游戏都留着，新来的物件拉近给你看 */
@@ -204,7 +205,7 @@ function openSceneDrop(pinned = false) {
   closePopover(); closeRoomPop(); hideRoomTip()
   sceneDropPinned = pinned
   const drop = $('.scene-drop')
-  drop.innerHTML = shown().map(([id, s]) => `<button role="menuitemradio" aria-checked="${id === sceneId}" data-scene="${esc(id)}" aria-pressed="${id === sceneId}"><span><b lang="en">${esc(s.title)}</b><small>${esc(s.zh)}</small></span>${id === sceneId ? icon('check') : ''}</button>`).join('') + (SERVER ? `<div class="drop-div" role="separator"></div><button class="drop-admin" role="menuitem" data-admin="1">${icon('layers')}<span><b>${tr('场景管理')}</b><small>${tr('新建、导入导出、配音')}</small></span>${icon('next')}</button>` : '')
+  drop.innerHTML = shown().map(([id, s]) => `<button role="menuitemradio" aria-checked="${id === sceneId}" data-scene="${esc(id)}" aria-pressed="${id === sceneId}"><span><b lang="en">${esc(s.title)}</b><small>${esc(s.zh)}</small></span>${id === sceneId ? icon('check') : ''}</button>`).join('') + (SERVER ? `<div class="drop-div" role="separator"></div><button class="drop-admin" role="menuitem" data-admin="1">${icon('layers')}<span><b>${tr('场景管理')}</b><small>${tr('新建、导入导出、配音')}</small></span>${icon('next')}</button>` : `<div class="drop-div" role="separator"></div>`) + `<button class="drop-admin" role="menuitem" data-plaza="1">${icon('globe')}<span><b>${tr('场景广场')}</b><small>${tr('看看别人做的，装上就能学')}</small></span>${icon('next')}</button>`
   drop.hidden = false
   $('#scenes').setAttribute('aria-expanded', 'true')
 }
@@ -261,7 +262,7 @@ $('#scenes').onclick = () => {
   }
   const rooms = pack.rooms ?? []
   const roomCards = rooms.length ? `<h4>${esc(pack.zh || pack.title)} · ${tr('房间导航')}</h4><div class="room-grid">${roomCardsHtml()}</div>` : ''
-  sheet(`<h3>${tr('场景与房间')}</h3>${roomCards}${rooms.length ? `<h4>${tr('切换场景')}</h4>` : ''}<div class="menu">${shown().map(([id, s]) => `<button data-scene="${esc(id)}" aria-pressed="${id === sceneId}"><span><b lang="en">${esc(s.title)}</b> ${esc(s.zh)}</span>${id === sceneId ? icon('check') : icon('next')}</button>`).join('')}${SERVER ? `<div class="menu-div" role="separator"></div><button data-option="admin">${icon('layers')}<span><b>${tr('场景管理')}</b><small>${tr('新建、导入导出、配音')}</small></span>${icon('next')}</button>` : ''}</div>`)
+  sheet(`<h3>${tr('场景与房间')}</h3>${roomCards}${rooms.length ? `<h4>${tr('切换场景')}</h4>` : ''}<div class="menu">${shown().map(([id, s]) => `<button data-scene="${esc(id)}" aria-pressed="${id === sceneId}"><span><b lang="en">${esc(s.title)}</b> ${esc(s.zh)}</span>${id === sceneId ? icon('check') : icon('next')}</button>`).join('')}${SERVER ? `<div class="menu-div" role="separator"></div><button data-option="admin">${icon('layers')}<span><b>${tr('场景管理')}</b><small>${tr('新建、导入导出、配音')}</small></span>${icon('next')}</button>` : '<div class="menu-div" role="separator"></div>'}<button data-option="plaza">${icon('globe')}<span><b>${tr('场景广场')}</b><small>${tr('看看别人做的，装上就能学')}</small></span>${icon('next')}</button></div>`)
 }
 $('#scenes').addEventListener('pointerenter', e => {
   if (e.pointerType === 'touch' || !matchMedia('(min-width: 960px)').matches) return
@@ -291,7 +292,8 @@ $('.scene-drop').onclick = e => {
   const el = (e.target as HTMLElement).closest<HTMLElement>('[data-scene], [data-admin]')
   if (!el) return
   closeSceneDrop()
-  if (el.dataset.admin) { location.href = `admin.html#${sceneId}`; return }
+  if (el.dataset.plaza) { location.href = 'plaza.html'; return }
+  if (el.dataset.admin) { location.href = scenes[sceneId]?.here ? 'admin.html' : `admin.html#${sceneId}`; return }
   if (el.dataset.scene !== sceneId) open(el.dataset.scene!)
 }
 function moveRoomPill() {
@@ -541,6 +543,14 @@ $('#talk').onclick = () => talk?.open()
 $('#quiet').onclick = () => setQuiet(!quiet)
 quietButton(); voiceBadge(); if (quiet) talk.quiet()
 function lesson(id: string) { import('./lessons').then((m) => m.openLesson(id, () => quest.list('lessons'), () => quest.learned(id), note)) }
+/** 分享：先拍几张，整个场景一张，每个房间一张 */
+async function photos() {
+  const out: Blob[] = [], add = async (aim?: () => void) => { const b = await stage.snap(960, 640, aim); if (b) out.push(b) }
+  if (stage.mode === 'walk') { await add(); setView('orbit') } dismiss(); stage.select(null)
+  await add(() => stage.peek(1.12)); if (pack.rooms?.length) for (const r of pack.rooms.slice(0, 3)) await add(() => stage.goRoom(r, false)); else for (const turn of [0.35, -0.35]) await add(() => stage.peek(0.62, turn))
+  const r = pack.rooms?.find(x => x.id === area); if (r) stage.goRoom(r, false); else stage.reset(false); return out
+}
+async function share() { try { await (await import('./plaza/share')).shareSheet(sceneId, scenes[sceneId], photos) } catch (e) { toast((e as Error).message) } }
 /** 学习记录 */
 function diary() { void import('./diary-view').then(m => m.openDiary(w => words().find(t => t.def.word === w)?.id)) }
 
@@ -678,8 +688,8 @@ $('#tasks').onclick = () => quest.list()
 async function voices() {
   const v = await loadDub(); if (!v) { toast(SERVER ? tr('连不上配音服务，请稍后再试') : tr('还没有放配音，现在用的是系统朗读')); return }
   const row = (id: string, name: string, note: string, face: string) => `<button data-voice="${esc(id)}" aria-pressed="${v.using === id}">${face}<span><b>${esc(name)}</b><small>${esc(note)}</small></span>${v.using === id ? icon('check') : ''}</button>`
-  sheet(`<h3>${tr('配音')}</h3><p class="lead">${tr('点一个就换上，马上念给你听。')}</p><div class="menu faces">${v.builtin.map(s => row(s.id, s.zh, [s.about, s.fit].filter(Boolean).join('。'), `<i>${icon('mic')}</i>`)).join('')}${v.sets.map(s => row(s.id, s.name, s.voice, s.avatar ? `<img src="api/dub/sets/${s.id}/avatar?v=${s.rev}" alt="">` : `<i>${icon('mic')}</i>`)).join('')}${row('system', tr('系统朗读'), tr('手机或电脑自带的声音'), `<i>${icon('speaker')}</i>`)}</div>
-    ${v.builtin.length ? `<p class="lead below">${tr('自带的声音是 AI 合成的。钟点和算式没有录全，会改用系统朗读。')}</p>` : ''}<a class="act plain" href="store.html#voices">${icon('into')}${tr('下载到这台设备')}</a>${SERVER ? `<a class="act" href="dub.html">${icon('mic')}${tr('管理配音')}</a>` : ''}`)
+  sheet(`<h3>${tr('配音')}</h3><p class="lead">${tr('点一个就换上，马上念给你听。')}</p><div class="menu faces">${sceneVoice() !== null ? `<button data-option="theirs" aria-pressed="${sceneVoiceOn()}"><i>${icon('speaker')}</i><span><b>${tr('这个场景自带的配音')}</b><small>${esc(sceneVoice()!)}${sceneVoiceOn() ? '' : ` · ${tr('没有用')}`}</small></span>${sceneVoiceOn() ? icon('check') : ''}</button>` : ''}${v.builtin.map(s => row(s.id, s.zh, [s.about, s.fit].filter(Boolean).join('。'), `<i>${icon('mic')}</i>`)).join('')}${v.sets.map(s => row(s.id, s.name, s.voice, s.avatar ? `<img src="api/dub/sets/${s.id}/avatar?v=${s.rev}" alt="">` : `<i>${icon('mic')}</i>`)).join('')}${v.minis.map(s => row(s.id, s.name, `${s.about} · ${tr('离线发音')}`, `<i>${icon('mic')}</i>`)).join('')}${row('system', tr('系统朗读'), tr('手机或电脑自带的声音'), `<i>${icon('speaker')}</i>`)}</div>
+    ${v.minis.length ? `<p class="lead below">${tr('离线发音是 AI 合成的，下载一次（约 9 MB），断网也能念。没有配音，或者配音服务没开时，会自动用它。')}</p>` : ''}${v.builtin.length ? `<p class="lead below">${tr('自带的声音是 AI 合成的。钟点和算式没有录全，会改用离线发音。')}</p>` : ''}<a class="act plain" href="store.html#voices">${icon('into')}${tr('下载到这台设备')}</a>${SERVER ? `<a class="act" href="dub.html">${icon('mic')}${tr('管理配音')}</a>` : ''}`)
 }
 function closePopover() {
   const pop = $('.popover')
@@ -700,7 +710,7 @@ function syncTools() {
   }
   const eBtn = document.querySelector<HTMLElement>('#tool-edit')
   if (eBtn) {
-    const show = !!current && !guide
+    const show = !!current && !guide && !scenes[sceneId].here
     eBtn.hidden = !show
     if (show) eBtn.dataset.tip = `编辑 · ${current!.def.zh}`
   }
@@ -728,7 +738,7 @@ $('#tool-highlight').onclick = () => {
 $('#tool-voices').onclick = () => { closePopover(); void voices() }
 $('#tool-keys').onclick = () => { closePopover(); keysSheet() }
 document.querySelector<HTMLElement>('#tool-edit')?.addEventListener('click', () => { closePopover(); if (current) edit(current) })
-$('#tool-add').onclick = () => { closePopover(); if (DEV) agent?.handoff(); else if (!game && !quest.active) add(host) }
+$('#tool-add').onclick = () => { closePopover(); if (DEV && !scenes[sceneId].here) agent?.handoff(); else if (!game && !quest.active) add(host) }
 $('#tool-menu').onclick = e => {
   e.stopPropagation()
   const pop = $('.popover')
@@ -739,6 +749,8 @@ $('#tool-menu').onclick = e => {
     ${DEV && agent?.hasLogs() ? `<button role="menuitem" data-pop="logs">${icon('log')}<span><b>Agent 日志</b></span></button>` : ''}
     ${hiddenCount ? `<button role="menuitem" data-pop="gone">${icon('eyeoff')}<span><b>已隐藏物件</b><small>${hiddenCount} 个可恢复</small></span></button>` : ''}
     <button role="menuitem" data-pop="diary">${icon('log')}<span><b>${tr('学习记录')}</b><small>${tr('说过、点过、答过的都在')}</small></span></button>
+    <button role="menuitem" data-pop="plaza">${icon('globe')}<span><b>${tr('场景广场')}</b><small>${tr('看看别人做的，装上就能学')}</small></span></button>
+    <button role="menuitem" data-pop="share">${icon('out')}<span><b>${tr('分享这个场景')}</b><small>${tr('你改过的也一起带上')}</small></span></button>
     <button role="menuitem" data-pop="store">${icon('cube')}<span><b>${tr('模型中心')}</b><small>${tr('下载 3D 模型和语音')}</small></span></button>
     ${canHear && navigator.mediaDevices ? `<button role="menuitem" data-pop="mic">${icon('mic')}<span><b>${tr('麦克风')}</b><small>${esc(chosenMic())}</small></span></button>` : ''}
     <button role="menuitem" data-pop="lang">${icon('globe')}<span><b>${lang === 'zh' ? '语言 Language' : `${tr('语言')} Language`}</b><small>${nameOf(lang)}</small></span></button>
@@ -750,8 +762,10 @@ $('.popover').onclick = e => {
   const what = (e.target as HTMLElement).closest<HTMLElement>('[data-pop]')?.dataset.pop
   if (!what) return
   closePopover()
-  if (what === 'admin') location.href = `admin.html#${sceneId}`
+  if (what === 'admin') location.href = scenes[sceneId]?.here ? 'admin.html' : `admin.html#${sceneId}`
   else if (what === 'store') location.href = 'store.html'
+  else if (what === 'plaza') location.href = 'plaza.html'
+  else if (what === 'share') void share()
   else if (what === 'diary') diary()
   else if (what === 'mic') pickMic()
   else if (what === 'lang') sheet(`<h3>${tr('语言')}</h3><p class="lead">${tr('学的都是英语，这里选用哪种语言来解释。')}</p><div class="menu">${LANGS.map(id => `<button data-lang="${id}" lang="${id}" aria-pressed="${id === lang}"><span><b>${nameOf(id)}</b></span>${id === lang ? icon('check') : ''}</button>`).join('')}</div>`)
@@ -782,15 +796,17 @@ $('.sheet').onclick = e => {
   if (d.back) { closeSheet(); agent?.item({ id: d.back }, 'show'); return }
   if (d.go) { closeSheet(); go(d.go); return }
   if (d.lang) { closeSheet(); if (d.lang !== lang) setLang(d.lang); return }
-  if (d.voice) { closeSheet(); useDub(d.voice).then(() => { speak(current?.def.word ?? stage.things[0]?.def.word ?? 'Hello! Nice to meet you.') }, e => toast(e.message)); return }
+  if (d.voice) { closeSheet(); useDub(d.voice).then(async () => { if (d.voice!.startsWith('mini:') && !miniReady()) { toast(tr('正在下载，下完就用这个声音念')); if (!await fetchMini()) { toast(tr('没有下载成，先用系统朗读'), undefined, true); return } } speak(current?.def.word ?? stage.things[0]?.def.word ?? 'Hello! Nice to meet you.') }, e => toast(e.message)); return }
   const what = d.option
   if (!what) return
   closeSheet()
   if (what === 'tags') { tags = !tags; localStorage.setItem('ts-scene.tags', tags ? 'on' : 'off'); labels.refresh() }
   else if (what === 'diary') diary()
   else if (what === 'voices') void voices()
+  else if (what === 'plaza') location.href = 'plaza.html'
+  else if (what === 'theirs') { setSceneVoice(!sceneVoiceOn()); speak(current?.def.word ?? words()[0]?.def.word ?? 'Hello!') }
   else if (what === 'keys') keysSheet()
-  else if (what === 'admin') location.href = `admin.html#${sceneId}`
+  else if (what === 'admin') location.href = scenes[sceneId]?.here ? 'admin.html' : `admin.html#${sceneId}`
   else if (what === 'add') agent?.handoff()
   else if (what === 'logs') agent?.logs()
   else if (current) {

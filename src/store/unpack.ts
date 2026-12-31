@@ -4,7 +4,7 @@ import type { Vec3, Move } from '../types'
 
 /** 一个 3D 模型。id 是「包/名字」，自己导入的是「mine/编号」 */
 export interface Model { id: string; name: string; credit: string; triangles: number; bytes: number; size: Vec3; doors?: Move[]; at?: number }
-export interface Info { kind: 'model' | 'voice' | 'ear' | 'mine'; id?: string; zh?: string; name?: string; author?: string; voice?: string; v?: string; count?: number; models?: Model[]; model?: Model }
+export interface Info { kind: 'model' | 'voice' | 'ear' | 'mouth' | 'mine' | 'scene'; id?: string; zh?: string; name?: string; author?: string; voice?: string; v?: string; count?: number; models?: Model[]; model?: Model }
 
 export async function unpack(data: Uint8Array): Promise<{ info: Info; files: [string, ArrayBuffer][] }> {
   const bad = () => new Error(tr('没有下载完整，请再试一次'))

@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
-import { fitter, type Pack } from './content'
+import { fitter, pictures, type Pack } from './content'
 import { copies, extrude, lathe, loft, picture, tube } from './shapes'
 import type { ObjectDef, Part, SceneDef, SceneItem } from './types'
 
@@ -70,7 +70,7 @@ function material(p: Part, base: string, redraw: () => void) {
   if (p.opacity !== undefined && p.opacity < 1) { m.transparent = true; m.opacity = p.opacity }
   if (p.glow) { m.emissive = new THREE.Color(p.color); m.emissiveIntensity = p.glow }
   if (p.shape === 'image') {
-    m.map = loader.load(base + p.src, redraw)
+    m.map = loader.load(pictures.get(base + p.src) ?? base + p.src, redraw)
     m.map.colorSpace = THREE.SRGBColorSpace
     m.map.anisotropy = 4
     m.transparent = true

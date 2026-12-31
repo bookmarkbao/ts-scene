@@ -1,6 +1,6 @@
 // 一句话对应哪个声音文件，和 server/text.mjs 的 keyOf 算出来一样（scripts/voices.test.mjs 会查）。
 // 浏览器自带的 SHA-1 在局域网的 http 地址下用不了，所以自己算。
-const spoken = (text: string) => { const s = text.replace(/\s+/g, ' ').trim(); return s && s[0].toUpperCase() + s.slice(1) + (/[.!?…]$/.test(s) ? '' : '.') }
+export const spoken = (text: string) => { const s = text.replace(/\s+/g, ' ').trim(); return s && s[0].toUpperCase() + s.slice(1) + (/[.!?…]$/.test(s) ? '' : '.') }
 const left = (x: number, n: number) => x << n | x >>> 32 - n
 export function keyOf(text: string) {
   const b = new TextEncoder().encode(spoken(text)), size = (b.length + 9 >> 6) + 1 << 6, d = new DataView(new ArrayBuffer(size)), w = new Int32Array(80)

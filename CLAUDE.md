@@ -19,9 +19,12 @@
 - **所有物件先找现成的 3D 模型，不得已才自己做。** 本地模型库在 `.models/`（不进版本库），`npm run models` 下载和重建，`npm run models -- search <英文>` 搜索；来源清单和近义词在 `scripts/models.mjs`，加新的模型包就在 `SOURCES` 里加一条。场景里用到的模型会复制到场景的 `models/`。
 - 换模型：`replaceObject`、`importModel`、`revertObject` 都在 `scripts/lib.mjs`，旧版本留在 `.agent/history/<场景>/<物件>/`。`scripts/glb.mjs` 读 `.glb` 的尺寸，`src/models.ts` 负责显示，用到才加载。
 - 模型中心：页面是 `store.html` 和 `src/store/`，后台是 `server/models.mjs`。模型包由 `scripts/packs.mjs` 从 `.models/` 打，语音包由 `server/dub.mjs` 的 `device` 打，都是 `server/bin.mjs` 的 `.pack` 格式。下载的存在浏览器的 IndexedDB（`src/store/device.ts`）。
+- 场景广场：页面是 `plaza.html` 和 `src/plaza/`，后台是 `server/plaza.mjs`，静态仓库（`index.json` 加场景包）由 `scripts/plaza.mjs` 生成，自己和别人的仓库同一种格式（`server/schema.mjs` 的 `PLAZA`、`CARD`）。场景包怎么拆、查、概括只有 `scripts/share.mjs` 一份，浏览器和后台共用，不能读写文件；检查规则在 `scripts/verify.mjs`。
+- 从广场装的场景编号以 `p-` 开头，整个存在 IndexedDB（`src/store/device.ts` 的 `saveScene`），`src/content.ts` 从那里读；它没有源文件，所以不能用后台编辑、不能交给 Agent。
+- 场景包里绝不放音色原声，公开分享带配音要用户确认有权公开。自带场景的介绍在 `about.json`，改了布置要用 `npm run plaza -- shots` 重拍预览图。
 - 在设备上换模型、加单词只记「哪件换成哪个模型」（`src/store/edits.ts`），打开场景时再算大小和位置，不改场景文件；和后台按每条后改的算数合并（`src/store/sync.ts`）。
 - 多语言：译文写在物件、房间、场景、情景任务各自的 `lang` 里，界面的字在 `content/lang/<语言>.json`（以中文原文当名字）。缺哪些、怎么存只有 `scripts/lang.mjs` 一份，MCP 工具是 `scene_lang_read`、`scene_lang_save`。内容缺译文就留空、由 Agent 补（`wantLang`），不拿中文顶替。
-- 学习页和模型中心里给用户看的字都写成 `tr('中文')`，先放在表里、以后再显示的写 `tk('中文')`，参数用 `{0}`；加了或改了就要用 `scene_lang_save` 补上每种语言，`scripts/lang.test.mjs` 会查。只在开发时出现的、场景后台和配音页的不用。页面从 `src/boot.ts` 进，先定语言再载入。
+- 学习页、模型中心和场景广场里给用户看的字都写成 `tr('中文')`，先放在表里、以后再显示的写 `tk('中文')`，参数用 `{0}`；加了或改了就要用 `scene_lang_save` 补上每种语言，`scripts/lang.test.mjs` 会查。只在开发时出现的、场景后台和配音页的不用。页面从 `src/boot.ts` 进，先定语言再载入。
 - 专注模式（勿扰）：`src/main.ts` 的 `quiet`，`body` 上加 `quiet`，样式把有文字的都藏起来，正常模式不受影响。新加的带字的东西也要在那里藏掉；空格在这里是语音键，用户自己定的语音键存在浏览器里（`src/keys.ts` 的 `voiceKey`）；不提示就用不了的，`toast` 传 `must`。
 - 学习记录：`src/diary.ts` 记和同步（浏览器的 `ts-scene-diary` 数据库），`src/diary-view.ts` 是页面，后台是 `server/diary.mjs`（每个账号一个文件，只往后加）。新加的练习也要记一条，对错都记；只记文字，不存录音。
 - 说英语：`src/english.ts` 听懂一句话想干什么（只用规则，读音相近的词会找回来，不引用别的文件，测试直接用），`src/ear.ts` 录音，`src/mic.ts` 决定用哪个麦克风（自己指定的优先，系统默认是虚拟声卡就换成真的），`src/ear-worker.ts` 在后台线程里识别，`src/talk.ts` 是输入条和跟读。识别用 TinyASR，`npm run ear` 下载到 `.models/ear/`，版本和指纹在 `scripts/ear.mjs`；没下载就只有打字。录音前后要各补半秒安静，不然开头的词会漏掉。
@@ -45,7 +48,8 @@
 - 颜色都取 `src/style.css` 开头的变量：`--brand`（#ff5500）是主色，写成字用 `--brand-ink`；绿色 `--ok` 只表示做完了、答对了，红色 `--bad` 表示不对和删除，黄色 `--amber` 表示提醒。
 - 画面通到屏幕边缘：新写的贴顶、贴底、贴边的东西用 `--st`、`--sb`、`--sl`、`--sr` 让位，靠右上角的再让出 `--cr`（有的客户端在那里浮着按钮），不要直接写 `env(safe-area-inset-*)`。新加的页面也要引入 `src/platform.ts`。
 - 快捷键在 `src/keys.ts`，`src/main.ts` 的 `run` 按 `data-do` 去点词卡上的按钮，所以新加的按钮沿用这些名字就自动有快捷键。同一个键在各个模式里意思要一样，W A S D 和方向键留给走动。
-- 发音都走 `src/speak.ts`：先用选中的配音，再用物件的 `audio`，最后才用系统朗读。
+- 发音都走 `src/speak.ts`：先用选中的配音，再用物件的 `audio`，再用离线发音，最后才用系统朗读。
+- 离线发音是 mili-tts：`src/mouth.ts` 管下载和选声音（只记在这台设备上），`src/mouth-worker.ts` 在后台线程里念。`npm run mouth` 下载模型到 `.models/mouth/`，运行程序在 `vendor/mili/`，版本和指纹在 `scripts/mouth.mjs`；升级运行程序要对一遍 `mouth-worker.ts` 里接的函数。没下载就没有，照旧用系统朗读。
 - 自带的配音在 `content/voices/<编号>/`（一句一个 mp3，`voice.json` 是音色说明，`order` 最小的是默认），打包和开发都由 `scripts/pack.mjs` 发，页面直接取，后台只记谁选了哪套。用 `npm run voice` 从配音包换上。只放能公开的音色，不放原声。
 - 配音：页面是 `dub.html` 和 `src/dub/`，后台是 `server/dub.mjs`（文件夹、队列、导入导出）和 `server/speech.mjs`（Qwen3-TTS，地址是 `.env` 的 `TTS_URL`）。开发时由 `scripts/dub-dev.mjs` 挂在 vite 上，打包后是 `server/index.mjs`。
 - 页面里新加了会朗读的话，`scripts/lines.mjs` 也要加上，配音页才列得出来；小课堂的英语写在 `src/lesson-text.ts`。`server/text.mjs` 决定一句话对应哪个声音文件（页面用的是 `src/key.ts`，两边要一样），改了它，以前配好的就都对不上了。

@@ -24,6 +24,8 @@
     "shot": "node scripts/shot.mjs",
     "models": "node scripts/models-cli.mjs",
     "ear": "node scripts/ear-cli.mjs",
+    "mouth": "node scripts/mouth-cli.mjs",
+    "plaza": "node scripts/plaza-cli.mjs",
     "test": "node --test \"scripts/*.test.mjs\""
   },
   "dependencies": {

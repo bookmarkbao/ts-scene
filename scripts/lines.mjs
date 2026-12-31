@@ -1,7 +1,7 @@
 // 列出场景里会念出来的每一句英语，配音页和一键配音都用它。页面里新加了会朗读的话，这里也要加，不然只能用到时现配。
 import { lessonLines } from '../src/lesson-text.ts'
 import { roomIs, TALK, thisIs, whereIs } from '../src/english.ts'
-import { keyOf, spoken } from '../server/text.mjs'
+import { keyOf, spoken } from '../src/key.ts'
 
 /** packs：[场景编号, { zh, items, objects, missions }] */
 export function listLines(packs) {

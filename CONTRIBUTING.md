@@ -23,6 +23,16 @@
 
 一个 PR 只做一件事，例如「厨房加 5 个词」。几个人同时改同一个场景时，`scene.json` 容易冲突；想大改布置，先开 issue 说一声，或者复制成新场景再改。
 
+## 把场景放到公共广场
+
+1. 在场景里点「…」里的「分享这个场景」，写好介绍，点「存成文件」。
+2. 把这个 `.zip` 放进 `content/plaza/`，文件名用英文，例如 `my-kitchen.zip`。
+3. 跑 `npm test`，提 PR。合并后[公共广场](https://bookmarkbao.github.io/ts-scene/plaza.html)就能看到。
+
+模型的授权要求和下面一样。带配音的，要在 PR 里写明是自己的声音，或者主人同意公开；不确定就别带。图片里不要有人脸和个人信息。
+
+改了别人的场景再投稿，保留「改自」那一行，不要去掉原作者。
+
 ## 文件放在哪
 
 | 位置 | 是什么 |
@@ -31,6 +41,8 @@
 | `content/scenes/<场景>/objects/` | 这个场景里的物件，一件一个 `.json` |
 | `content/scenes/<场景>/models/`、`images/` | 用到的 `.glb` 模型和图片 |
 | `content/scenes/<场景>/missions.json` | 情景任务，可以没有 |
+| `content/scenes/<场景>/about.json`、`shots/` | 场景广场里的介绍和预览图 |
+| `content/plaza/` | 大家投稿的场景包（`.zip`） |
 | `content/library/` | 物件库，给别的场景当模板 |
 
 物件格式见 [.claude/skills/add-words/SKILL.md](.claude/skills/add-words/SKILL.md)。

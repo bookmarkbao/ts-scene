@@ -5,9 +5,10 @@ import '../platform'
 import './store.css'
 import { readGlb } from '../../scripts/glb.mjs'
 import { tr } from '../i18n.ts'
+import { checkMini, mini, MINIS, setMini } from '../mouth'
 import { loadDub, SERVER, silence, speak, useDub, type Dub } from '../speak'
 import { $, closeSheet, esc, FRAME, icon, sheet, toast, trapFocus } from '../ui'
-import { cancel, doing, earOffer, installed, packOffer, packs, start, voiceOffer, voiceOffers, type PackInfo, type VoiceOffer } from './catalog'
+import { cancel, doing, earOffer, installed, mouthOffer, packOffer, packs, start, voiceOffer, voiceOffers, type PackInfo, type VoiceOffer } from './catalog'
 import { megabytes, room, saveMine, uninstall, type Installed, type Offer } from './device'
 import { offline } from './offline'
 import { removeMine, send, syncEdits, syncMine } from './sync'
@@ -15,7 +16,7 @@ import { thumbs } from './thumb'
 import type { Model } from './unpack'
 
 type Tab = 'models' | 'voices'
-let tab: Tab = location.hash === '#voices' ? 'voices' : 'models', list: Installed[] = [], offers: PackInfo[] = [], voices: VoiceOffer[] = [], ear: Offer | null = null, dub: Dub | null = null, free = 0
+let tab: Tab = location.hash === '#voices' ? 'voices' : 'models', list: Installed[] = [], offers: PackInfo[] = [], voices: VoiceOffer[] = [], ear: Offer | null = null, mouth: Offer | null = null, dub: Dub | null = null, free = 0
 $('#app').innerHTML = `<div class="store"><header><a class="round" href="./" aria-label="${tr('回到场景')}" title="${tr('回到场景')}">${icon('prev')}</a><h1>${tr('模型中心')}</h1></header>
   <div class="seg" role="tablist"><button role="tab" data-tab="models">${tr('3D 模型')}</button><button role="tab" data-tab="voices">${tr('语音')}</button></div>
   <main></main></div>${FRAME}`
@@ -42,9 +43,10 @@ function drawModels() {
 }
 function drawVoices() {
   const gone = list.filter((p) => p.kind === 'voice' && !voices.some((v) => v.id === p.id)), all = [...voices, ...gone.map((p) => ({ id: p.id, name: p.name, note: p.note, bytes: p.bytes, count: p.count, v: '', url: '', avatar: '' }))]
-  const listen = ear ?? have('ear/en')
+  const listen = ear ?? have('ear/en'), talk = mouth ?? have('mouth/en')
   main.innerHTML = `${listen ? `<section><h2>${tr('听你说英语')}</h2><ul class="packs voices"><li><div class="open"><i class="face">${icon('mic')}</i><span class="what"><b>${tr('语音识别')}</b><small>${megabytes(listen.bytes)} · TinyASR · Apache-2.0</small></span></div><div class="does">${state('ear/en', ear?.v ?? '')}</div></li></ul><p class="hint">${tr('下载后，在场景里点「说英语」，说一句 Open the fridge，场景就照着做。断网也能用，声音不上传。')}</p></section>` : ''}
-    <section><h2>${tr('配好的语音')}${SERVER ? `<a class="link" href="dub.html">${tr('管理配音')}</a>` : ''}</h2><p class="hint">${tr('下载后从这台设备直接放，不等网络，断网也能听。没录到的句子仍会联网现配，或用系统朗读。')}</p>${all.length ? `<ul class="packs voices">${all.map((v) => `<li><button class="open" data-use="${esc(v.id)}" aria-pressed="${dub?.using === v.id}">${v.avatar ? `<img class="face" src="${esc(v.avatar)}" alt="">` : `<i class="face">${icon('mic')}</i>`}<span class="what"><b>${esc(v.name)}${dub?.using === v.id ? `<em>${tr('正在用')}</em>` : ''}</b><small>${tr('{0} 句', v.count)} · ${megabytes(v.bytes)}${v.note ? ` · ${esc(v.note)}` : ''}</small></span></button><div class="does">${state(`voice/${v.id}`, v.v)}</div></li>`).join('')}</ul><p class="hint">${tr('点名字就换上这套，马上念给你听。')}</p>` : `<p class="empty">${tr('还没有配好的语音。')}${SERVER ? tr('先到「管理配音」里配一套，再回来下载。') : ''}</p>`}</section>`
+    ${talk ? `<section><h2>${tr('离线发音')}</h2><ul class="packs voices"><li><div class="open"><i class="face">${icon('speaker')}</i><span class="what"><b>mili-tts</b><small>${megabytes(talk.bytes)} · Kevin Zhou · Apache-2.0</small></span></div><div class="does">${state('mouth/en', mouth?.v ?? '')}</div></li>${have('mouth/en') ? (dub?.minis ?? []).map((v) => `<li><button class="open" data-use="${esc(v.id)}" aria-pressed="${dub?.using === v.id}"><i class="face">${icon('mic')}</i><span class="what"><b>${esc(v.name)}${dub?.using === v.id ? `<em>${tr('正在用')}</em>` : ''}</b><small>${esc(v.about)}</small></span></button></li>`).join('') : ''}</ul><p class="hint">${tr('在这台设备上直接念英语，不联网。没有配音，或者配音服务没开时，会自动用它。')}</p></section>` : ''}
+    <section><h2>${tr('配好的语音')}${SERVER ? `<a class="link" href="dub.html">${tr('管理配音')}</a>` : ''}</h2><p class="hint">${tr('下载后从这台设备直接放，不等网络，断网也能听。没录到的句子仍会联网现配，或用离线发音。')}</p>${all.length ? `<ul class="packs voices">${all.map((v) => `<li><button class="open" data-use="${esc(v.id)}" aria-pressed="${dub?.using === v.id}">${v.avatar ? `<img class="face" src="${esc(v.avatar)}" alt="">` : `<i class="face">${icon('mic')}</i>`}<span class="what"><b>${esc(v.name)}${dub?.using === v.id ? `<em>${tr('正在用')}</em>` : ''}</b><small>${tr('{0} 句', v.count)} · ${megabytes(v.bytes)}${v.note ? ` · ${esc(v.note)}` : ''}</small></span></button><div class="does">${state(`voice/${v.id}`, v.v)}</div></li>`).join('')}</ul><p class="hint">${tr('点名字就换上这套，马上念给你听。')}</p>` : `<p class="empty">${tr('还没有配好的语音。')}${SERVER ? tr('先到「管理配音」里配一套，再回来下载。') : ''}</p>`}</section>`
 }
 function draw() {
   for (const b of document.querySelectorAll<HTMLElement>('[data-tab]')) b.setAttribute('aria-selected', String(b.dataset.tab === tab))
@@ -61,8 +63,8 @@ function tick() {
 }
 async function reload() { [list, free] = await Promise.all([installed(), room()]); draw() }
 async function get(key: string) {
-  const id = key.slice(key.indexOf('/') + 1), p = offers.find((x) => x.id === id), v = voices.find((x) => x.id === id), o = key === 'ear/en' ? ear : key.startsWith('model/') ? p && packOffer(p) : v && voiceOffer(v); if (!o) { toast('连不上，请检查网络'); return }
-  try { await start(o, tick) } catch (e) { fail(e) } await reload(); if (o.kind === 'voice') dub = await loadDub()
+  const id = key.slice(key.indexOf('/') + 1), p = offers.find((x) => x.id === id), v = voices.find((x) => x.id === id), o = key === 'ear/en' ? ear : key === 'mouth/en' ? mouth : key.startsWith('model/') ? p && packOffer(p) : v && voiceOffer(v); if (!o) { toast('连不上，请检查网络'); return }
+  try { await start(o, tick) } catch (e) { fail(e) } await reload(); if (o.kind === 'mouth' && have(key) && mini() === 'off') setMini(MINIS[0].id); if (o.kind === 'voice' || o.kind === 'mouth') { dub = await loadDub(); draw() }
 }
 
 /* ---------- 看一包里有什么 ---------- */
@@ -106,7 +108,7 @@ main.onclick = async (e) => {
   const b = (e.target as Element).closest<HTMLElement>('button'), d = b?.dataset; if (!d) return
   if (d.get) void get(d.get)
   else if (d.stop) { cancel(d.stop); draw() }
-  else if (d.drop) { const p = have(d.drop); if (p) sure(tr('删除「{0}」？', p.name), p.kind === 'voice' || p.kind === 'ear' ? tr('只删这台设备上的，随时能再下载。') : tr('只删这台设备上的，随时能再下载。已经用在场景里的不受影响。'), async () => { await uninstall(p); await reload(); if (p.kind === 'voice') dub = await loadDub() }) }
+  else if (d.drop) { const p = have(d.drop); if (p) sure(tr('删除「{0}」？', p.name), p.kind === 'voice' || p.kind === 'ear' || p.kind === 'mouth' ? tr('只删这台设备上的，随时能再下载。') : tr('只删这台设备上的，随时能再下载。已经用在场景里的不受影响。'), async () => { await uninstall(p); if (p.kind === 'mouth') { setMini('off'); await checkMini() } await reload(); if (p.kind === 'voice' || p.kind === 'mouth') { dub = await loadDub(); draw() } }) }
   else if (d.do === 'all') for (const p of offers.filter((x) => !have(`model/${x.id}`))) void get(`model/${p.id}`)
   else if (d.do === 'import') importSheet()
   else if (d.pack) browse(d.pack)
@@ -118,5 +120,5 @@ $('.sheet').onclick = (e) => { const t = e.target as Element; if (t === $('.shee
 addEventListener('keydown', (e) => { trapFocus(e); if (e.key === 'Escape') closeSheet() })
 
 await reload()
-;[offers, voices, ear, dub] = await Promise.all([packs(), voiceOffers(), earOffer(), loadDub()]); draw()
+;[offers, voices, ear, mouth, dub] = await Promise.all([packs(), voiceOffers(), earOffer(), mouthOffer(), loadDub()]); draw()
 void syncMine().then((yes) => { if (yes) void reload() }); void syncEdits(); offline()

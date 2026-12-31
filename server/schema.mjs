@@ -38,9 +38,23 @@ export const SCENE = z.object({
 })
 export const MISSIONS = list(z.object({ id: key, title: name, zh: name, lang: lang('title').optional(), steps: list(z.object({ word: name, do: z.enum(['on', 'off']).optional(), say, zh: say, done: say, doneZh: say, lang: lang('say', 'done').optional() }), 40) }), 300)
 
+/* ---------- 场景广场 ---------- */
+const both = z.object({ zh: text(600).catch(''), en: text(600).catch('') }), link = text(2000), count = z.number().int().min(0).max(1e6)
+/** 分享时写的介绍，在场景包的 pack.json 里。老的包没有，写错了也不影响导入 */
+export const ABOUT = z.object({ about: both.catch({ zh: '', en: '' }), author: text(40).catch(''), from: z.object({ title: name, zh: name.catch(''), author: name.catch('') }).nullable().catch(null), shots: z.number().int().min(0).max(8).catch(0) })
+/** 广场上的一条。清单可能来自别人的网站，多的字段丢掉 */
+export const CARD = z.object({
+  id: z.string().regex(/^[a-z0-9\u4e00-\u9fff-]{1,80}$/i), title: text(40).min(1), zh: text(40), about: both.catch({ zh: '', en: '' }), author: text(40).catch(''), from: ABOUT.shape.from,
+  words: list(z.object({ w: name, zh: name, r: key.optional().catch(undefined) }), 1500), rooms: list(z.object({ id: key, title: name, zh: name }), 40).catch([]), missions: list(z.object({ title: name, zh: name }), 300).catch([]),
+  acts: count.catch(0), lessons: count.catch(0), credits: list(text(1000), 600).catch([]), voice: z.object({ name, count }).nullable().catch(null),
+  shots: list(link, 8).catch([]), url: link.optional(), bytes: z.number().min(0).max(1e10).catch(0), v: text(60).catch(''), at: z.number().catch(0), builtin: flag.optional().catch(undefined), mine: flag.optional().catch(undefined),
+})
+/** 仓库的清单 index.json */
+export const PLAZA = z.object({ format: z.literal('ts-scene-plaza'), version: z.literal(1), name: text(60).catch(''), scenes: z.array(z.unknown()).max(5000) })
+
 /** 按规矩读一份；不合规矩时说清楚是哪个文件的哪一处 */
 export function read(schema, buf, where) {
-  let v; try { v = JSON.parse(buf.toString('utf8')) } catch { throw new Error(`场景包里的 ${where} 读不出来`) }
+  let v; try { v = JSON.parse(typeof buf === 'string' ? buf : new TextDecoder().decode(buf)) } catch { throw new Error(`场景包里的 ${where} 读不出来`) }
   const r = schema.safeParse(v); if (r.success) return r.data
   throw new Error(`场景包里的 ${where} 内容不对：${r.error.issues[0]?.path.join('.') || '格式'}`)
 }

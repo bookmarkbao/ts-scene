@@ -5,22 +5,19 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { join } from '../server/bin.mjs'
 import { sendAudio } from '../server/common.mjs'
-import { changed, facing, readScene, sceneDir, sceneIds } from './lib.mjs'
+import { changed, readScene, sceneDir, sceneIds } from './lib.mjs'
 import { earList, earPack, LICENSE } from './ear.mjs'
 import { listLines } from './lines.mjs'
+import { LICENSE as MOUTH_LICENSE, mouthList, mouthPack } from './mouth.mjs'
 import { createPacks } from './packs.mjs'
+import { plazaFiles } from './plaza.mjs'
+import { assemble } from './share.mjs'
 
 /** dev：开发时多带一份「有旧模型可以换回」的名单 */
 export function packScene(root, id, dev = false) {
-  const { objects, ...scene } = readScene(root, id), used = {}, bins = []; let at = 0
-  for (const { object } of scene.items) {
-    if (used[object] || !objects[object]) continue; const def = used[object] = { ...objects[object] }
-    if (def.mesh) { const b = fs.readFileSync(path.join(sceneDir(root, id), 'objects', `${object}.bin`)); def.mesh = { ...def.mesh, at }; bins.push(b); at += b.length; const pad = (4 - at % 4) % 4; if (pad) { bins.push(Buffer.alloc(pad)); at += pad } }
-  }
-  // 从原型搬来的网格物件没写朝向，在这里判断好，拉近看时用
-  scene.items = scene.items.map((i) => { const d = objects[i.object]; if (!d?.mesh || d.fixed) return i; const f = facing({ ...scene, objects }, i); return f.guess ? i : { ...i, front: f.ry } })
   const tasks = path.join(sceneDir(root, id), 'missions.json'), missions = fs.existsSync(tasks) ? JSON.parse(fs.readFileSync(tasks, 'utf8')) : undefined
-  return { json: JSON.stringify({ ...scene, objects: used, missions, old: dev ? changed(root, id) : undefined }), bin: bins.length ? Buffer.concat(bins) : null }
+  const { scene, bin } = assemble(readScene(root, id), missions, (k) => fs.readFileSync(path.join(sceneDir(root, id), 'objects', `${k}.bin`)))
+  return { json: JSON.stringify({ ...scene, old: dev ? changed(root, id) : undefined }), bin: bin && Buffer.from(bin.buffer) }
 }
 const head = (root, id) => JSON.parse(fs.readFileSync(path.join(sceneDir(root, id), 'scene.json'), 'utf8'))
 export const catalog = (root, version = () => undefined) => Object.fromEntries(sceneIds(root).map((id) => { const s = head(root, id); return [id, { title: s.title, zh: s.zh, lang: s.lang, hidden: s.hidden, created: s.created, count: new Set(s.items.filter((i) => !i.hidden && !i.plain).map((i) => i.object.replace(/-\d+$/, ''))).size, v: version(id) }] }).sort(([, a], [, b]) => (a.created ?? 0) - (b.created ?? 0)))
@@ -79,6 +76,16 @@ export const scenesPlugin = (root) => ({
       const url = req.url.split('?')[0], b = url === '/index.json' ? JSON.stringify(earList(root)) : url === '/en.pack' ? earPack(root) : url === '/LICENSE.txt' ? LICENSE(root) : null
       if (!b) { res.statusCode = 404; return res.end() } res.setHeader('Content-Type', TYPES[path.extname(url)] ?? 'application/octet-stream'); res.setHeader('Content-Length', Buffer.byteLength(b)); res.end(b)
     })
+    // 场景广场的仓库。connect 会把 /plaza.html 也交过来，那是页面，不归这里管
+    server.middlewares.use('/plaza', (req, res, next) => {
+      if (!req.originalUrl.startsWith('/plaza/')) return next(); const url = decodeURIComponent(req.url.split('?')[0]).slice(1), f = plazaFiles(root).find(([n]) => n === url); if (!f) { res.statusCode = 404; return res.end() }
+      res.setHeader('Content-Type', TYPES[path.extname(url)] ?? 'application/octet-stream'); res.end(f[1])
+    })
+    // 离线发音
+    server.middlewares.use('/mouth', (req, res) => {
+      const url = req.url.split('?')[0], b = url === '/index.json' ? JSON.stringify(mouthList(root)) : url === '/en.pack' ? mouthPack(root) : url === '/LICENSE.txt' ? MOUTH_LICENSE(root) : null
+      if (!b) { res.statusCode = 404; return res.end() } res.setHeader('Content-Type', TYPES[path.extname(url)] ?? 'application/octet-stream'); res.setHeader('Content-Length', Buffer.byteLength(b)); res.end(b)
+    })
     // 本地模型库：模型和缩略图
     server.middlewares.use('/models', (req, res) => {
       const m = decodeURIComponent(req.url.split('?')[0]).match(/^\/(lib|thumbs)\/([a-z0-9-]+)\/([a-z0-9\u4e00-\u9fff-]+)\.(glb|png)$/), f = m && path.join(root, '.models', m[1], m[2], `${m[3]}.${m[4]}`); if (!f || !fs.existsSync(f)) { res.statusCode = 404; return res.end() }
@@ -98,7 +105,9 @@ export const scenesPlugin = (root) => ({
     const list = voices(root); this.emitFile({ type: 'asset', fileName: 'voices/index.json', source: JSON.stringify(list) })
     for (const x of list) this.emitFile({ type: 'asset', fileName: `voices/${x.id}.pack`, source: voicePack(root, x) })
     for (const [fileName, source] of createPacks(root).files()) this.emitFile({ type: 'asset', fileName, source })
+    for (const [f, source] of plazaFiles(root)) this.emitFile({ type: 'asset', fileName: `plaza/${f}`, source })
     this.emitFile({ type: 'asset', fileName: 'ear/index.json', source: JSON.stringify(earList(root)) }); if (earList(root).length) { this.emitFile({ type: 'asset', fileName: 'ear/en.pack', source: earPack(root) }); this.emitFile({ type: 'asset', fileName: 'ear/LICENSE.txt', source: LICENSE(root) }) }
+    this.emitFile({ type: 'asset', fileName: 'mouth/index.json', source: JSON.stringify(mouthList(root)) }); if (mouthList(root).length) { this.emitFile({ type: 'asset', fileName: 'mouth/en.pack', source: mouthPack(root) }); this.emitFile({ type: 'asset', fileName: 'mouth/LICENSE.txt', source: MOUTH_LICENSE(root) }) }
     for (const { id } of list) for (const f of fs.readdirSync(path.join(voicesDir(root), id))) if (f.endsWith('.mp3')) this.emitFile({ type: 'asset', fileName: `voices/${id}/${f}`, source: fs.readFileSync(path.join(voicesDir(root), id, f)) })
     this.emitFile({ type: 'asset', fileName: 'scenes/lines.json', source: JSON.stringify(sceneLines(root)) })
     this.emitFile({ type: 'asset', fileName: 'scenes/index.json', source: JSON.stringify(Object.fromEntries(Object.entries(catalog(root, (id) => v[id])).filter(([id]) => v[id]))) })

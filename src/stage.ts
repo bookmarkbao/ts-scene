@@ -115,6 +115,11 @@ export class Stage {
     this.home.pos.copy(this.home.target).add(new THREE.Vector3(...(v?.dir ?? [0.5, 0.62, 1])).normalize().multiplyScalar(dist))
     if (animate) this.flyTo(this.home.pos, this.home.target); else { this.fly = null; this.level(); this.camera.position.copy(this.home.pos); this.controls.target.copy(this.home.target); this.controls.update(); this.draw() }
   }
+  /** 给场景拍照用：在能看见整间屋子的位置上再转一点、走近或退远一点 */
+  peek(near: number, turn = 0) {
+    this.reset(false); const t = this.controls.target, v = this.camera.position.clone().sub(t).multiplyScalar(near).applyAxisAngle(new THREE.Vector3(0, 1, 0), turn)
+    this.camera.position.copy(t).add(v); this.camera.lookAt(t); this.camera.updateMatrixWorld()
+  }
   /** 俯视整间屋子时，镜头不能压得太低 */
   private level() { this.controls.maxPolarAngle = this.def.room.shell ? 1.25 : 1.5 }
   private fit(size: number) { const half = Math.tan(38 * Math.PI / 360); return Math.max(size / (half * this.camera.aspect) * (this.def.view ? 1.12 : 0.89), size / half * 0.96) }
@@ -324,6 +329,11 @@ export class Stage {
       size: bounds.getSize(new THREE.Vector3()).length() }
   }
   resize() { const { clientWidth: w, clientHeight: h } = this.el; if (!w || !h) return; const c = this.camera; c.aspect = w / h; if (this.mode === 'orbit') { c.fov = 38; c.far = 90 } else { c.near = 0.05; c.far = 140 } this.shift(); this.renderer.setSize(w, h); this.draw() }
+  /** 拍一张 jpg，大小按给的来；aim 是拍之前把镜头摆好。同一轮里画完就取，不用一直留着画面 */
+  snap(w: number, h: number, aim?: () => void): Promise<Blob | null> {
+    const c = this.camera, ratio = this.renderer.getPixelRatio(); this.renderer.setPixelRatio(1); this.renderer.setSize(w, h, false); c.clearViewOffset(); c.aspect = w / h; c.updateProjectionMatrix(); aim?.(); this.frame(performance.now())
+    return new Promise((ok) => { this.renderer.domElement.toBlob(ok, 'image/jpeg', 0.86); this.renderer.setPixelRatio(ratio); this.resize() })
+  }
   draw() { if (!this.queued) { this.queued = true; requestAnimationFrame((t) => this.frame(t)) } }
   private frame(now: number) {
     this.queued = false; const dt = Math.min(0.05, (now - this.last) / 1000 || 0.016); this.last = now; let again = false

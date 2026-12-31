@@ -25,3 +25,4 @@ function hear(pcm: Float32Array) {
   return words.length > 3 + pcm.length / 16000 * 4 ? '' : words.join(' ').replace(/\s*(?:\.\.\.|…)$/, '')
 }
 port.onmessage = (e) => { const { id, ...m } = e.data; try { port.postMessage({ id, text: m.pcm ? hear(m.pcm) : (load(m), '') }) } catch (x) { port.postMessage({ id, error: (x as Error).message || String(x) }) } }
+export {}

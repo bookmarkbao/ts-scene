@@ -1,12 +1,14 @@
 // 发音：先用选中的那套配音。下载到这台设备上的（模型中心）直接放；没下载的，自带的（content/voices）取文件，自己配的向后台要，没配过的由后台现配。
-// 配音用不了时，用物件自带的录音，再不行才用系统朗读。
+// 配音用不了时，用物件自带的录音，再用离线发音（src/mouth.ts），最后才是系统朗读。
 import { tr } from './i18n.ts'
 import { keyOf } from './key'
-import { installed, voiceClip } from './store/device'
+import { fetchMini, mini, miniOffered, miniReady, MINIS, setMini, utter } from './mouth'
+import { download, file, installed, voiceClip } from './store/device'
+import { unpack } from './store/unpack'
 import type { ObjectDef } from './types'
 import { toast } from './ui'
 
-export interface Dub { using: string; sets: { id: string; name: string; voice: string; avatar: boolean; rev: number }[]; builtin: Voice[] }
+export interface Dub { using: string; sets: { id: string; name: string; voice: string; avatar: boolean; rev: number }[]; builtin: Voice[]; /** 离线发音的声音，编号前面带 mini: */ minis: { id: string; name: string; about: string }[] }
 /** 自带的一套。about 是什么样的声音，fit 适合谁，have 是配好的句子（每 8 位一个） */
 export interface Voice { id: string; name: string; zh: string; about: string; fit: string; v: string; have: string }
 /** 有没有后台（配音、场景管理）。在线体验版是纯静态页面，用 vite build --mode static 打包，没有后台 */
@@ -34,16 +36,18 @@ export async function loadDub(): Promise<Dub | null> {
     if (!SERVER) return null
     const r = await fetch('api/dub/using'); return r.ok && r.headers.get('content-type')?.includes('json') ? await r.json() as Dub : null
   }
-  const [mine, voices] = await Promise.all([own().catch(() => null), loadVoices().catch(() => []), loadHere()])
+  const [mine, voices, , small] = await Promise.all([own().catch(() => null), loadVoices().catch(() => []), loadHere(), miniOffered()])
   stale = new Set([...(mine?.sets ?? []).filter((s) => here.has(s.id) && here.get(s.id)!.v.split('-')[0] !== String(s.rev)).map((s) => s.id), ...voices.filter((s) => here.has(s.id) && here.get(s.id)!.v !== s.v).map((s) => s.id)])
   // 没有网：只有下载过的能用
   const sets = mine?.sets ?? [...here].filter(([id]) => !packs.has(id)).map(([id, h]) => ({ id, name: h.name, voice: h.note, avatar: false, rev: 0 }))
-  if (!mine && !voices.length && !sets.length) return null
-  const kept = localStorage.getItem(CHOICE), now = mine?.using ?? (kept === 'system' || packs.has(kept ?? '') || here.has(kept ?? '') ? kept! : (voices[0] ?? sets[0]).id)
+  if (!mine && !voices.length && !sets.length && !small) return null
+  const kept = localStorage.getItem(CHOICE), now = mine?.using ?? (kept === 'system' || packs.has(kept ?? '') || here.has(kept ?? '') ? kept! : (voices[0] ?? sets[0])?.id ?? 'system')
   using = now === 'system' ? '' : now; if (mine) localStorage.setItem(CHOICE, now)
-  return { using: now, sets, builtin: voices }
+  return { using: now === 'system' && small && mini() !== 'off' ? `mini:${mini()}` : now, sets, builtin: voices, minis: small ? MINIS.map((m) => ({ id: `mini:${m.id}`, name: tr(m.name), about: tr(m.about) })) : [] }
 }
 export async function useDub(id: string) {
+  // 离线发音选哪个声音只记在这台设备上，对后台来说就是没选配音。选回配音后，配音用不了时仍由它接着
+  if (id.startsWith('mini:')) { setMini(id.slice(5)); void fetchMini(); id = 'system' } else if (id === 'system') setMini('off'); else if (mini() === 'off') setMini(MINIS[0].id)
   const pick = () => { localStorage.setItem(CHOICE, id); using = id === 'system' ? '' : id }
   if (!SERVER) return pick()
   const r = await fetch('api/dub/using', { method: 'POST', body: JSON.stringify({ id }) }).catch(() => null)
@@ -52,9 +56,26 @@ export async function useDub(id: string) {
   pick()
 }
 
+/** 从场景广场装的场景可能带着作者的配音，在这个场景里先用它 */
+let theirs: { id: string; name: string; keys: Set<string> } | null = null
+const THEIRS = 'ts-scene.scene-voice'
+export const sceneVoiceOn = () => localStorage.getItem(THEIRS) !== 'off'
+export const setSceneVoice = (on: boolean) => localStorage.setItem(THEIRS, on ? 'on' : 'off')
+export const sceneVoice = () => theirs?.name ?? null
+export async function useScene(id: string) { const p = (await installed()).find((x) => x.kind === 'scene' && x.id === id); theirs = p?.keys?.length ? { id, name: p.scene?.card.voice?.name || p.note, keys: new Set(p.keys) } : null }
+/** 分享场景时能带上哪套配音：场景自己带的，或者正在用的那套 */
+export async function voiceToShare(): Promise<{ name: string; clips: (keys: Set<string>) => Promise<{ name: string; clips: Map<string, Uint8Array> } | null> } | null> {
+  const v = await loadDub(), set = v && [...v.sets, ...v.builtin.map((b) => ({ id: b.id, name: b.zh }))].find((s) => s.id === v.using), mine = theirs, name = mine?.name || set?.name; if (!name) return null
+  return { name, async clips(keys) {
+    const out = new Map<string, Uint8Array>(); if (mine) for (const k of keys) if (mine.keys.has(k)) { const b = await file(`s:${mine.id}/voice/${k}`); if (b) out.set(k, new Uint8Array(b)) }
+    if (!mine && set) { const kept = here.get(set.id); if (kept) { for (const k of keys) if (kept.keys.has(k)) { const b = await voiceClip(set.id, k); if (b) out.set(k, new Uint8Array(b)) } } else for (const [k, b] of (await unpack(await download(packs.has(set.id) ? `voices/${set.id}.pack` : `api/dub/sets/${set.id}/device`))).files) if (keys.has(k)) out.set(k, new Uint8Array(b)) }
+    return out.size ? { name, clips: out } : null
+  } }
+}
+
 // 一直用同一个播放器：iPhone 上点过一次之后，它才能在没有点击时接着出声
 const player = new Audio()
-let turn = 0, clip = ''
+let turn = 0, clip = '', /** 配音服务上次没回应是什么时候 */ slow = 0
 export function silence() {
   turn++
   player.pause(); if (clip) { URL.revokeObjectURL(clip); clip = '' }
@@ -71,7 +92,7 @@ function tts(text: string) {
   speechSynthesis.speak(u)
 }
 /** 放一个声音文件；放不出来就换 next。切换单词后忽略旧请求 */
-function play(url: string, next: () => void) {
+function play(url: string, next: () => void, wait = 7000) {
   const n = turn; let over = false
   const fail = (e?: unknown) => {
     if (over || n !== turn) return
@@ -79,7 +100,7 @@ function play(url: string, next: () => void) {
     if ((e as Error)?.name === 'NotAllowedError') toast(tr('点喇叭播放英语')); else next()
   }
   // 现配一句不到一秒，等太久就别等了
-  const timer = window.setTimeout(fail, 7000)
+  const timer = window.setTimeout(fail, wait)
   player.onplaying = () => clearTimeout(timer)
   player.onerror = () => fail()
   player.src = url
@@ -87,13 +108,15 @@ function play(url: string, next: () => void) {
 }
 function say(text: string, audio?: string) {
   silence()
-  const system = () => tts(text), own = audio ? () => play(import.meta.env.BASE_URL + audio, system) : system
-  const pack = packs.get(using), key = using ? keyOf(text) : ''
+  const system = () => tts(text)
+  const small = () => { const n = turn; void utter(text).then((b) => { if (n !== turn) return; if (!b) return system(); clip = URL.createObjectURL(b); play(clip, system) }) }
+  const own = audio ? () => play(import.meta.env.BASE_URL + audio, small) : small
+  const pack = packs.get(using), author = sceneVoiceOn() ? theirs : null, key = using || author ? keyOf(text) : ''
   // 没录进去的（钟点、算式这类组合太多）直接往下走，不用去试
-  const net = () => { if (pack) { if (pack.have.has(key.slice(0, 8))) play(`${import.meta.env.BASE_URL}voices/${using}/${key}.mp3?v=${pack.v}`, own); else own() } else if (using) play(`api/dub/sets/${using}/say?t=${encodeURIComponent(text)}`, own); else own() }
-  if (!here.get(using)?.keys.has(key)) return net()
-  const n = turn, local = (next: () => void) => void voiceClip(using, key).then((b) => { if (n !== turn) return; if (!b) return next(); clip = URL.createObjectURL(new Blob([b], { type: 'audio/mpeg' })); play(clip, next) })
-  if (stale.has(using) && navigator.onLine) net(); else local(net)
+  const net = () => { if (pack) { if (pack.have.has(key.slice(0, 8))) play(`${import.meta.env.BASE_URL}voices/${using}/${key}.mp3?v=${pack.v}`, own); else own() } else if (using) play(`api/dub/sets/${using}/say?t=${encodeURIComponent(text)}`, () => { slow = Date.now(); own() }, miniReady() ? Date.now() - slow < 60_000 ? 1000 : 2500 : 7000); else own() }
+  const n = turn, mine = !!author?.keys.has(key); if (!mine && !here.get(using)?.keys.has(key)) return net()
+  const local = (next: () => void) => void (mine ? file(`s:${author!.id}/voice/${key}`) : voiceClip(using, key)).then((b) => { if (n !== turn) return; if (!b) return next(); clip = URL.createObjectURL(new Blob([b], { type: 'audio/mpeg' })); play(clip, next) })
+  if (!mine && stale.has(using) && navigator.onLine) net(); else local(net)
 }
 export const speakWord = (def: ObjectDef) => say(def.word, def.audio)
 export const speak = (text: string) => say(text)

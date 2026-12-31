@@ -3,12 +3,11 @@
 import Run from './ear-worker.ts?worker&inline'
 import { tr } from './i18n.ts'
 import { hangUp, micName, openMic } from './mic'
+import { canSimd } from './simd'
 import { silence } from './speak'
 import { file, installed } from './store/device'
 
-/** 一小段用到 SIMD 的程序，跑不了就是太旧：iPadOS 16.4、Chrome 91 起才有 */
-const SIMD = new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11])
-export const canHear = (() => { try { return WebAssembly.validate(SIMD) && 'AudioWorkletNode' in window } catch { return false } })()
+export const canHear = canSimd && 'AudioWorkletNode' in window
 export const earReady = async () => (await installed()).some((p) => p.kind === 'ear')
 
 let worker: Worker | null = null, loading: Promise<unknown> | null = null, count = 0, rest = 0

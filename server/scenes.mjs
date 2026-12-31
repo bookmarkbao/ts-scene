@@ -7,21 +7,18 @@ import { createHash, randomBytes } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { gzipSync } from 'node:zlib'
-import { readGlb } from '../scripts/glb.mjs'
-import { check, copyScene, editItem, editWord, load, pretty, readMissions, readScene, removeScene, restoreItems, restoreScene, saveMissions, sceneDir, sceneIds, setScene, toId } from '../scripts/lib.mjs'
+import { copyScene, editItem, editWord, load, pretty, readMissions, readScene, removeScene, restoreItems, restoreScene, saveMissions, sceneDir, sceneIds, setScene, toId } from '../scripts/lib.mjs'
 import { listLines } from '../scripts/lines.mjs'
 import { catalog, packScene } from '../scripts/pack.mjs'
+import { openPack, used } from '../scripts/share.mjs'
 import { body, json, line, Missing, own, parse, safe, sendZip } from './common.mjs'
 import { platform } from './platform.mjs'
-import { MISSIONS, OBJECT, read, SCENE } from './schema.mjs'
+import { MISSIONS, read } from './schema.mjs'
 import { keyOf } from './text.mjs'
 import { unzip, zip } from './zip.mjs'
 
-const LIMIT = { pack: 300_000_000, file: 60_000_000, all: 600_000_000, objects: 1500 }, FOLDER = '场景包'
+const LIMIT = { pack: 300_000_000, file: 60_000_000 }, FOLDER = '场景包'
 const TYPES = { json: 'application/json; charset=utf-8', bin: 'application/octet-stream', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', glb: 'model/gltf-binary' }
-const FILE = { image: /^images\/[a-z0-9\u4e00-\u9fff_][a-z0-9\u4e00-\u9fff_ -]*\.(svg|png|jpe?g|webp)$/i, model: /^(objects|models)\/[a-z0-9\u4e00-\u9fff_][a-z0-9\u4e00-\u9fff_ -]*\.glb$/i }
-/** 物件用到的图片和模型文件 */
-const used = (o) => [...new Set(o.parts.filter((p) => p.src).map((p) => p.src))]
 
 /** builtin：自带的场景在哪；data：自己的放哪，不写就和自带的是同一处。dub：配音服务 */
 export function createScenes({ builtin, data = builtin, dub = () => null, save = platform.save }) {
@@ -86,32 +83,18 @@ export function createScenes({ builtin, data = builtin, dub = () => null, save =
   }
   /** 拆开、逐个查过、全都没问题才放进来 */
   function unpack(buf) {
-    const files = unzip(buf, LIMIT.file), at = [...files.keys()].find((n) => /(^|\/)pack\.json$/.test(n) && !n.startsWith('__MACOSX'))
-    if (!at) throw new Error([...files.keys()].some((n) => /(^|\/)dub\.json$/.test(n)) ? '这是配音包，请到「配音」里导入' : '这不是图舌场景的场景包')
-    const base = at.slice(0, -'pack.json'.length); let sum = 0
-    const take = (n, must = true) => { const f = files.get((base + n).normalize('NFC')); if (!f) { if (must) throw new Error(`场景包里少了 ${n}`); return null } const b = f(); sum += b.length; if (sum > LIMIT.all) throw new Error('场景包太大了'); return b }
-    let info; try { info = JSON.parse(take('pack.json').toString('utf8')) } catch { throw new Error('场景包里的清单读不出来') }
-    if (info?.format !== 'ts-scene') throw new Error('这不是图舌场景的场景包'); if (info.version !== 1) throw new Error('这个场景包是新版本导出的，请先更新图舌场景')
-    const s = read(SCENE, take('scene.json'), 'scene.json'), names = [...new Set(s.items.map((i) => i.object))]; if (!names.length) throw new Error('场景包是空的'); if (names.length > LIMIT.objects) throw new Error('场景里的物件太多了')
+    const files = unzip(buf, LIMIT.file), { base, scene: s, objects, missions, files: extra } = openPack([...files.keys()], (n) => files.get(n)?.() ?? null)
     // 名字和现有的重了就加序号
     const heads = Object.values(index()), plain = (v) => v.replace(/ \d+$/, ''); if (heads.some((h) => h.zh === s.zh || h.title === s.title)) { let n = 2; while (heads.some((h) => h.zh === `${plain(s.zh)} ${n}` || h.title === `${plain(s.title)} ${n}`)) n++; s.zh = `${plain(s.zh)} ${n}`; s.title = `${plain(s.title)} ${n}` }
     const stem = toId(s.title.normalize('NFD').replace(/[\u0300-\u036f]/g, '')).slice(0, 40) || 'scene', taken = new Set(all()); let id = one ? stem : `${stem}-${randomBytes(2).toString('hex')}`; for (let n = 2; taken.has(id) || id === 'index' || id === 'lines'; n++) id = `${stem}-${n}`
     const temp = path.join(data, '.agent/incoming', randomBytes(6).toString('hex')), dir = sceneDir(temp, id), put = (f, b) => { fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true }); fs.writeFileSync(path.join(dir, f), b) }
     try {
-      put('scene.json', pretty({ ...s, created: Date.now() })); const extra = new Map()
-      for (const k of names) {
-        const o = read(OBJECT, take(`objects/${k}.json`), `objects/${k}.json`), bad = (m) => { throw new Error(`场景包里的「${o.word}」${m}`) }; put(`objects/${k}.json`, pretty(o))
-        if (o.mesh) { const b = take(`objects/${k}.bin`), { v, i } = o.mesh; if (b.length < v * 13 + i * 2 || o.parts.some((p) => p.shape === 'mesh' && (!p.v || !p.i || p.v[0] + p.v[1] > v || p.i[0] + p.i[1] > i))) bad('网格不完整'); extra.set(`objects/${k}.bin`, b) }
-        for (const p of o.parts) if (p.src !== undefined || p.shape === 'model' || p.shape === 'image') { if (!FILE[p.shape]?.test(p.src ?? '')) bad('用到的文件不对'); if (extra.has(p.src)) continue; const b = take(p.src); if (p.shape === 'model') try { readGlb(b) } catch (e) { bad(`的模型打不开：${e.message}`) } extra.set(p.src, b) }
-      }
-      for (const [f, b] of extra) put(f, b)
-      const m = take('missions.json', false); if (m) put('missions.json', pretty(read(MISSIONS, m, 'missions.json')))
-      let errs; try { errs = check({ root: temp, library: {}, scenes: { [id]: readScene(temp, id) } }); if (!errs.length) listLines([[id, JSON.parse(packScene(temp, id).json)]]) } catch (e) { console.error('[scenes] 导入', e); throw new Error('场景包里的内容不完整') }
-      if (errs.length) throw new Error(`场景包没通过检查：${errs.slice(0, 3).map((e) => e.replace(/^scenes\/[^/]+\//, '')).join('；')}${errs.length > 3 ? `，还有 ${errs.length - 3} 处` : ''}`)
+      put('scene.json', pretty({ ...s, created: Date.now() })); for (const [k, o] of Object.entries(objects)) put(`objects/${k}.json`, pretty(o)); for (const [f, b] of extra) put(f, b); if (missions.length) put('missions.json', pretty(missions))
+      try { listLines([[id, JSON.parse(packScene(temp, id).json)]]) } catch (e) { console.error('[scenes] 导入', e); throw new Error('场景包里的内容不完整') }
       fs.mkdirSync(path.dirname(sceneDir(data, id)), { recursive: true }); fs.renameSync(dir, sceneDir(data, id)); changed(id)
     } finally { fs.rmSync(temp, { recursive: true, force: true }) }
     // 场景已经进来了，配音没带进来只提醒
-    let sound = null, warn = ''; if (files.has(`${base}dub/dub.json`.normalize('NFC')) && dub()) try { const r = dub().unfold(files, `${base}dub/`, true); sound = { name: r.set.name, added: r.added } } catch (e) { warn = `配音没带进来：${e.message}` }
+    let sound = null, warn = ''; if (files.has(`${base}dub/dub.json`.normalize('NFC')) && dub()) try { const r = dub().unfold(files, `${base}dub/`, true); sound = { name: r.set.name, added: r.added } } catch (e) { warn = `配音没带进来：${e.message}` } else if (files.has(`${base}voice/voice.json`.normalize('NFC'))) warn = '里面的配音没有带原声，只能在「场景广场」里装到浏览器上用'
     return { id, title: s.title, zh: s.zh, dub: sound, warn }
   }
 
