@@ -11,6 +11,8 @@ npm run dev
 
 **欢迎一起加单词、模型和场景**，做法见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
+**[在线体验](https://bookmarkbao.github.io/ts-scene/)**：不用安装，手机和电脑的浏览器都能打开。用的是系统自带的英语朗读，加单词、场景管理和配音要在自己电脑上运行。
+
 ## 效果预览
 
 ![把单词放进一个家：291 个单词，点一下就会念](docs/preview/cover.jpg)
@@ -152,6 +154,7 @@ npm run list                                     # 看有哪些场景和待做�
 | `npm run layout -- kitchen` | 移动家具后重新摆放物件 |
 | `npm test` | 测试 |
 | `npm run build` | 打包到 `dist/` |
+| `npm run build -- --mode static` | 打包在线体验版：没有后台，放到任何静态网站都能用 |
 | `npm start` | 运行打包好的，默认只有本机能打开，端口用 `PORT` 改 |
 
 ## 许可

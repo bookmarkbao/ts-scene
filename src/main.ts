@@ -7,7 +7,7 @@ import { commandOf, helpHtml, kbd, lessonButton, type Command } from './keys'
 import { createLabels } from './labels'
 import { distinct, Round, sample, shuffle, wid } from './learning'
 import { createQuest, LESSONS } from './missions'
-import { loadDub, silence, speak, speakWord, useDub } from './speak'
+import { loadDub, SERVER, silence, speak, speakWord, useDub } from './speak'
 import { Stage } from './stage'
 import { createTapPair, switchable } from './taps'
 import type { Area } from './types'
@@ -19,7 +19,7 @@ const seen = new Set<string>(JSON.parse(localStorage.getItem('ts-scene.seen') ||
 const review = new Set<string>(JSON.parse(localStorage.getItem('ts-scene.review') || '[]'))
 let sceneId = scenes[params.get('scene') ?? ''] ? params.get('scene')! : localStorage.getItem('ts-scene.last') ?? ''
 const shown = () => Object.entries(scenes).filter(([, s]) => !s.hidden)
-if (!scenes[sceneId] || (scenes[sceneId].hidden && shot !== 'clean')) sceneId = shown()[0][0]
+if (!scenes[sceneId] || (scenes[sceneId].hidden && shot !== 'clean')) sceneId = (SERVER ? shown() : shown().sort((a, b) => b[1].count - a[1].count))[0][0] // 在线体验版第一次打开，先看单词最多的
 let current: Thing | null = null, held: Thing | null = null, game: Round | null = null
 /** 鼠标正指着的物件，没打开词卡时快捷键对它起作用 */
 let pointed: Thing | null = null
@@ -38,7 +38,7 @@ $('#app').innerHTML = `
   <div class="tools-extra" aria-hidden="true">
     <button id="tool-tags" class="round" aria-label="场景单词标签" data-tip="隐藏单词标签">${icon('tag')}</button>
     <button id="tool-highlight" class="round" aria-label="选中边框高亮" data-tip="关闭边框高亮">${icon('frame')}</button>
-    <button id="tool-voices" class="round" aria-label="配音" data-tip="配音">${icon('mic')}</button>
+    ${SERVER ? `<button id="tool-voices" class="round" aria-label="配音" data-tip="配音">${icon('mic')}</button>` : ''}
     <button id="tool-keys" class="round keyed" aria-label="快捷键" data-tip="快捷键 (?)">${icon('keys')}</button>
     ${DEV ? `<button id="tool-edit" class="round" aria-label="编辑物件" data-tip="编辑物件" hidden>${icon('cube')}</button>
     <button id="tool-add" class="round" aria-label="添加物件" data-tip="添加物件">${icon('plus')}</button>` : ''}
@@ -183,7 +183,7 @@ function openSceneDrop(pinned = false) {
   closePopover(); closeRoomPop(); hideRoomTip()
   sceneDropPinned = pinned
   const drop = $('.scene-drop')
-  drop.innerHTML = shown().map(([id, s]) => `<button role="menuitemradio" aria-checked="${id === sceneId}" data-scene="${esc(id)}" aria-pressed="${id === sceneId}"><span><b lang="en">${esc(s.title)}</b><small>${esc(s.zh)}</small></span>${id === sceneId ? icon('check') : ''}</button>`).join('') + `<div class="drop-div" role="separator"></div><button class="drop-admin" role="menuitem" data-admin="1">${icon('layers')}<span><b>场景管理</b><small>新建、导入导出、配音</small></span>${icon('next')}</button>`
+  drop.innerHTML = shown().map(([id, s]) => `<button role="menuitemradio" aria-checked="${id === sceneId}" data-scene="${esc(id)}" aria-pressed="${id === sceneId}"><span><b lang="en">${esc(s.title)}</b><small>${esc(s.zh)}</small></span>${id === sceneId ? icon('check') : ''}</button>`).join('') + (SERVER ? `<div class="drop-div" role="separator"></div><button class="drop-admin" role="menuitem" data-admin="1">${icon('layers')}<span><b>场景管理</b><small>新建、导入导出、配音</small></span>${icon('next')}</button>` : '')
   drop.hidden = false
   $('#scenes').setAttribute('aria-expanded', 'true')
 }
@@ -240,7 +240,7 @@ $('#scenes').onclick = () => {
   }
   const rooms = pack.rooms ?? []
   const roomCards = rooms.length ? `<h4>${esc(pack.zh)} · 房间导航</h4><div class="room-grid">${roomCardsHtml()}</div>` : ''
-  sheet(`<h3>场景与房间</h3>${roomCards}${rooms.length ? '<h4>切换场景</h4>' : ''}<div class="menu">${shown().map(([id, s]) => `<button data-scene="${esc(id)}" aria-pressed="${id === sceneId}"><span><b lang="en">${esc(s.title)}</b> ${esc(s.zh)}</span>${id === sceneId ? icon('check') : icon('next')}</button>`).join('')}<div class="menu-div" role="separator"></div><button data-option="admin">${icon('layers')}<span><b>场景管理</b><small>新建、导入导出、配音</small></span>${icon('next')}</button></div>`)
+  sheet(`<h3>场景与房间</h3>${roomCards}${rooms.length ? '<h4>切换场景</h4>' : ''}<div class="menu">${shown().map(([id, s]) => `<button data-scene="${esc(id)}" aria-pressed="${id === sceneId}"><span><b lang="en">${esc(s.title)}</b> ${esc(s.zh)}</span>${id === sceneId ? icon('check') : icon('next')}</button>`).join('')}${SERVER ? `<div class="menu-div" role="separator"></div><button data-option="admin">${icon('layers')}<span><b>场景管理</b><small>新建、导入导出、配音</small></span>${icon('next')}</button>` : ''}</div>`)
 }
 $('#scenes').addEventListener('pointerenter', e => {
   if (e.pointerType === 'touch' || !matchMedia('(min-width: 960px)').matches) return
@@ -664,7 +664,7 @@ $('#tool-highlight').onclick = () => {
   stage.setHighlight(highlight); syncTools()
   toast(highlight ? '已开启选中边框高亮' : '已关闭选中边框高亮')
 }
-$('#tool-voices').onclick = () => { closePopover(); void voices() }
+document.querySelector<HTMLElement>('#tool-voices')?.addEventListener('click', () => { closePopover(); void voices() })
 $('#tool-keys').onclick = () => { closePopover(); sheet(helpHtml()) }
 document.querySelector<HTMLElement>('#tool-edit')?.addEventListener('click', () => { closePopover(); if (current) edit(current) })
 document.querySelector<HTMLElement>('#tool-add')?.addEventListener('click', () => { closePopover(); agent?.handoff() })

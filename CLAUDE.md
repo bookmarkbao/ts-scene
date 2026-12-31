@@ -12,6 +12,7 @@
 - `src/agent.ts` 是场景页上的弹窗和日志抽屉，只在开发时加载，打包后没有；和后台共用的部分在 `src/agent-kit.ts`。
 - 场景后台：页面是 `admin.html` 和 `src/admin/`，接口是 `server/scenes.mjs`，开发和打包后用同一份。打包后（`npm start`）自带的场景只读，导入和复制的在 `<数据目录>/scenes/content/scenes/`。造场景的任务由 `scripts/runner.mjs` 直接调起 Claude Code 或 Codex，只开放场景工具，别给它命令行。
 - 场景包可能是别人做的，导入时按 `server/schema.mjs` 过滤，没列的字段会丢掉。`src/types.ts` 加了字段，那里也要加，`scripts/scenes.test.mjs` 会查。
+- 在线体验版在 GitHub Pages，推送 `main` 后由 `.github/workflows/pages.yml` 测试、打包、发布。它用 `--mode static` 打包，没有后台：要用到 `/api/` 的入口都用 `src/speak.ts` 的 `SERVER` 判断，没有后台就不显示。
 - 内容变化走热更新，由 `src/main.ts` 的 `update` 原地换上，不整页刷新。
 - 隐藏的物件和场景写 `"hidden": true`；删掉的场景移到 `.agent/trash/`。
 - 任务在 `content/scenes/<id>/missions.json`（可以没有），玩法在 `src/missions.ts`。小课堂在 `src/lessons.ts`，点开才加载；物件写 `"lesson": "time"` 就能从它进入，可用的见 `scripts/lib.mjs` 的 `LESSONS`。

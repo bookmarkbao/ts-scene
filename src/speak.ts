@@ -3,9 +3,12 @@ import type { ObjectDef } from './types'
 import { toast } from './ui'
 
 export interface Dub { using: string; sets: { id: string; name: string; voice: string; avatar: boolean; rev: number }[] }
+/** 有没有后台（配音、场景管理）。在线体验版是纯静态页面，用 vite build --mode static 打包，没有后台 */
+export const SERVER = import.meta.env.MODE !== 'static'
 /** 用哪套配音，空的是系统朗读 */
 let using = ''
 export async function loadDub(): Promise<Dub | null> {
+  if (!SERVER) return null
   try {
     const r = await fetch('api/dub/using'); if (!r.ok || !r.headers.get('content-type')?.includes('json')) return null
     const v = await r.json() as Dub; using = v.using === 'system' ? '' : v.using; return v
@@ -25,7 +28,7 @@ export function silence() {
   if ('speechSynthesis' in window) speechSynthesis.cancel()
 }
 function tts(text: string) {
-  if (!('speechSynthesis' in window)) return toast('这里不能朗读，请到「…」里的「配音」配一套')
+  if (!('speechSynthesis' in window)) return toast(SERVER ? '这里不能朗读，请到「…」里的「配音」配一套' : '这个浏览器不能朗读，请换 Chrome、Edge 或 Safari 打开')
   const n = turn, u = new SpeechSynthesisUtterance(text)
   u.lang = 'en-US'; u.rate = 0.9
   u.onerror = e => {
