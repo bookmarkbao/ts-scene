@@ -5,6 +5,7 @@ const ICON: Record<string, string> = {
   keys: '<rect x="2.500" y="6" width="19" height="12.500" rx="2.500"/><path d="M6.500 10h.01M10.200 10h.01M13.800 10h.01M17.500 10h.01M8 14.500h8"/>',
   send: '<path d="M12 19V5m-6.500 6.500L12 5l6.500 6.500"/>',
   mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>', play: '<path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/>', stop: '<rect x="7" y="7" width="10" height="10" rx="1.500" fill="currentColor"/>', pause: '<path d="M9 6v12M15 6v12" stroke-width="3"/>',
+  moon: '<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/>',
   redo: '<path d="M19.500 12a7.500 7.500 0 1 1-2.400-5.500L20 9M20 4v5h-5"/>', out: '<path d="M12 15V4m-4 4 4-4 4 4M5 14v5h14v-5"/>', into: '<path d="M12 4v11m-4-4 4 4 4-4M5 14v5h14v-5"/>', pen: '<path d="m5 19 1-4L16 5l3 3L9 18z"/>', cloud: '<path d="M7 18.500a4.500 4.500 0 0 1-.5-9 6 6 0 0 1 11.500 1.500 3.800 3.800 0 0 1-.500 7.500z"/>',
   down: '<path d="m6 9 6 6 6-6"/>', next: '<path d="m9 5 7 7-7 7"/>', prev: '<path d="m15 5-7 7 7 7"/>',
   book: '<path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/>',
@@ -29,9 +30,9 @@ export const FRAME = `<div class="sheet" hidden><div class="dialog" role="dialog
 <div class="toast" role="status" hidden></div>`
 
 let timer = 0
-/** 浮层提示；给了 undo 就带「撤销」 */
-export function toast(s: string, undo?: () => void) {
-  const el = $('.toast'); el.textContent = s; el.hidden = false; clearTimeout(timer); timer = window.setTimeout(() => { el.hidden = true }, undo ? 8000 : 4500)
+/** 浮层提示；给了 undo 就带「撤销」。must 的在专注模式里也显示：不说就没法继续 */
+export function toast(s: string, undo?: () => void, must = false) {
+  const el = $('.toast'); el.classList.toggle('must', must); el.textContent = s; el.hidden = false; clearTimeout(timer); timer = window.setTimeout(() => { el.hidden = true }, undo ? 8000 : 4500)
   if (undo) { const b = document.createElement('button'); b.textContent = tr('撤销'); b.onclick = () => { el.hidden = true; undo() }; el.append(b) }
 }
 let opener: HTMLElement | null = null

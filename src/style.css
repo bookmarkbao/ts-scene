@@ -331,6 +331,7 @@ kbd, .keyed.keyed { display: none; }
   .walking [data-do="prev"] kbd { display: none; }
 }
 @media (min-width: 600px) { .shortcuts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; } .shortcuts h3, .shortcuts .lead { grid-column: 1 / -1; } .shortcuts section:nth-of-type(1) { grid-row: span 2; } .shortcuts h4 { margin-top: 8px; } }
+.voice-key { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; margin: 4px 0 10px; padding: 10px 12px 10px 14px; border-radius: 14px; background: #f6f3ef; } .voice-key p { flex: 1; min-width: 0; } .voice-key small { display: block; font-size: 12px; color: var(--soft); } .voice-key button { min-height: 34px; padding: 0 12px; border-radius: 17px; background: var(--paper); color: var(--brand-ink); font-size: 13px; font-weight: 600; } .voice-key.wait { background: var(--tint); } .voice-key.wait kbd { color: var(--brand-ink); }
 .shortcuts dl { display: grid; gap: 2px; } .shortcuts dl div { display: flex; align-items: center; gap: 12px; min-height: 34px; } .shortcuts dt { display: flex; flex: none; justify-content: flex-end; gap: 4px; width: 84px; } .shortcuts dd { font-size: 14px; } .shortcuts kbd { display: inline-grid; min-width: 25px; height: 25px; font-size: 12px; opacity: 1; }
 
 /* 别的语言：汉字的写法不一样，字体要跟着换；英文和说明长一些，放不下时换行或收短 */
@@ -341,11 +342,21 @@ html[lang="ko"] body { font-family: -apple-system, BlinkMacSystemFont, "Apple SD
 /* 说英语：底部的输入条，词卡在它上面 */
 .talk { position: fixed; left: calc((100% - var(--dr)) / 2); bottom: calc(14px + var(--sb) + var(--db) + var(--kb)); transform: translateX(-50%); display: grid; gap: 8px; width: calc(100% - 24px - var(--dr)); max-width: 460px; }
 .talk .line { display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 28px; background: var(--glass-strong); -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4); border: 1px solid var(--glass-border); box-shadow: var(--glass-lift); }
-.talk .line .round { background: none; color: var(--soft); } .talk .line .main { background: var(--brand); color: #fff; box-shadow: 0 0 0 calc(var(--level, 0) * 14px) rgba(255, 85, 0, .24); transition: box-shadow .08s linear; }
+.talk .line .round { position: relative; background: none; color: var(--soft); } .talk .line .main { background: var(--brand); color: #fff; box-shadow: 0 0 0 calc(var(--level, 0) * 14px) rgba(255, 85, 0, .24); transition: box-shadow .08s linear; }
 .talk input { flex: 1; min-width: 0; height: 44px; padding: 0 4px; border: 0; outline: 0; background: none; color: var(--ink); font: inherit; font-size: 16px; -webkit-user-select: text; user-select: text; } .talk input::placeholder { color: var(--soft); opacity: 1; } .talk .typing { box-shadow: 0 0 0 2px #ff8a3d, var(--glass-lift); }
 .talk[data-state="think"] .main { opacity: .55; }
 .tries { display: flex; gap: 6px; overflow-x: auto; overscroll-behavior-x: contain; } .tries button { flex: none; min-height: 38px; padding: 0 13px; border-radius: 19px; background: rgba(255, 254, 249, .9); box-shadow: 0 3px 12px rgba(66, 44, 30, .14); font-size: 14px; font-weight: 600; white-space: nowrap; }
 .said { justify-self: start; max-width: 100%; padding: 9px 14px; border-radius: 16px; background: rgba(47, 38, 32, .84); color: #fff; font-size: 14px; } .said span { opacity: .75; } .said em, .said small { display: block; } .said em { font-style: normal; font-size: 16px; } .said small { font-size: 13px; opacity: .85; }
+.pick-mic { display: flex; align-items: center; gap: 6px; min-height: 36px; margin-top: 8px; padding: 0 13px; border-radius: 18px; background: var(--tint); color: var(--brand-ink); font-size: 14px; font-weight: 600; } .pick-mic svg { width: 17px; height: 17px; }
+.meter { margin: 0 0 12px; } .meter p { min-height: 20px; margin-bottom: 7px; font-size: 13px; color: var(--soft); } .meter i { display: block; height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; } .meter i::before { content: ''; display: block; height: 100%; border-radius: 5px; background: var(--brand); transform: scaleX(var(--level, 0)); transform-origin: left; transition: transform .08s linear; }
+.mics button { justify-content: space-between; } .mics span { min-width: 0; overflow-wrap: anywhere; } .mics svg { flex: none; }
+/* 专注模式：不出现文字，只留右上角几个图标和一个话筒 */
+.quiet .top, .quiet .rooms, .quiet .room-tip, .quiet .room-pop, .quiet #labels, .quiet .tip, .quiet .card, .quiet #held, .quiet .dock, .quiet .tools-extra, .quiet #more, .quiet .popover, .quiet .toast:not(.must) { display: none !important; }
+#quiet[aria-pressed="true"] { background: var(--brand-grad); color: #fff; box-shadow: 0 4px 12px rgba(255, 85, 0, .30); } .quiet .tools button[data-tip]::after { display: none; }
+.quiet .talk { width: auto; bottom: calc(26px + var(--sb) + var(--db)); } .quiet .said, .quiet .tries, .quiet .talk input, .quiet .talk [data-talk="close"], .quiet:not(.hears) .talk { display: none; }
+.quiet .talk .line { padding: 0; border: 0; border-radius: 50%; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 8px 24px rgba(66, 44, 30, .26); } .quiet .talk .line .main { width: 72px; height: 72px; } .quiet .talk .main svg { width: 30px; height: 30px; }
+.quiet .talk[data-state="think"] .main { animation: thinking 1s ease-in-out infinite alternate; } @keyframes thinking { to { transform: scale(.9); } }
+.quiet .talk.miss .main { animation: miss .4s; } @keyframes miss { 25% { transform: translateX(-9px); } 50% { transform: translateX(8px); } 75% { transform: translateX(-5px); } }
 /* 情景任务里的话筒：输入条打开后就不用了 */
 .speak, .talking .speak { display: none; } .hears :not(.talking) > .card .speak { display: grid; }
 /* 例句旁边的「跟读」 */

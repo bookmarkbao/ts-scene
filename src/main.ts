@@ -4,7 +4,7 @@ import './platform'
 import type { Thing } from './build'
 import { forget, loadCatalog, loadScene, type Entry, type Pack } from './content'
 import { lang, tr } from './i18n.ts'
-import { commandOf, helpHtml, kbd, lessonButton, type Command } from './keys'
+import { asVoiceKey, commandOf, helpHtml, isVoiceKey, kbd, lessonButton, setVoiceKey, usedFor, voiceName, type Command } from './keys'
 import { createLabels } from './labels'
 import { LANGS, nameOf, setLang } from './lang'
 import { distinct, Round, sample, shuffle, wid } from './learning'
@@ -14,6 +14,8 @@ import { Stage } from './stage'
 import { offline } from './store/offline'
 import { add, swap, type Host } from './store/picker'
 import { syncEdits } from './store/sync'
+import { canHear } from './ear'
+import { chosenMic, pickMic } from './mic'
 import { createTalk, TALK_BAR } from './talk'
 import { createTapPair, switchable } from './taps'
 import type { Area } from './types'
@@ -31,6 +33,8 @@ let current: Thing | null = null, held: Thing | null = null, game: Round | null 
 let pointed: Thing | null = null
 let guide: { items: Thing[]; index: number } | null = null
 let turn = 0, area = '', zoomed = false, tags = localStorage.getItem('ts-scene.tags') !== 'off', highlight = localStorage.getItem('ts-scene.highlight') !== 'off'
+/** 专注模式（勿扰）：不出现任何文字，点物件就动，说英语指挥。词卡照常排好但不显示，快捷键和「把它关上」都靠它 */
+let quiet = !shot && localStorage.getItem('ts-scene.quiet') === 'on'
 
 $('#app').innerHTML = `
 <div id="stage"></div><div id="labels"></div>
@@ -41,6 +45,7 @@ $('#app').innerHTML = `
 <aside class="tools" aria-label="${tr('视角与选项')}">
   <button id="walk"></button>
   <button id="home" class="round" aria-label="${tr('回到全景')}" data-tip="${tr('回到全景')}">${icon('home')}</button>
+  <button id="quiet" class="round">${icon('moon')}</button>
   <div class="tools-extra" aria-hidden="true">
     <button id="tool-tags" class="round" aria-label="${tr('场景单词标签')}" data-tip="${tr('隐藏单词标签')}">${icon('tag')}</button>
     <button id="tool-highlight" class="round" aria-label="${tr('选中边框高亮')}" data-tip="${tr('关闭边框高亮')}">${icon('frame')}</button>
@@ -68,7 +73,7 @@ $('#app').innerHTML = `
     <button id="words"><span class="ring-wrap"><svg class="ring" viewBox="0 0 24 24" aria-hidden="true"><circle class="track" cx="12" cy="12" r="9"/><circle class="fill" cx="12" cy="12" r="9" pathLength="100"/></svg><b></b></span><span>${tr('单词本')}</span>${kbd('/')}</button>
     <button id="find">${icon('listen')}<span>${tr('听音找物')}</span>${kbd('2')}</button>
     <button id="tasks" hidden>${icon('flag')}<span>${tr('情景任务')}</span>${kbd('3')}</button>
-    <button id="talk">${icon('mic')}<span>${tr('说英语')}</span>${kbd('4')}</button>
+    <button id="talk">${icon('mic')}<span>${tr('说英语')}</span>${kbd('')}</button>
   </nav>
 </div>
 ${TALK_BAR()}
@@ -112,7 +117,7 @@ let talk: ReturnType<typeof createTalk> | undefined
 const cardEl = $('.card')
 function layout() {
   talk?.sync()
-  const active = !cardEl.hidden
+  const active = !cardEl.hidden && !quiet
   $('#app').classList.toggle('carded', active)
   if (active) $('#app').classList.remove('orbiting')
   const side = matchMedia('(min-width: 760px), (min-width: 600px) and (max-height: 500px)').matches
@@ -123,7 +128,7 @@ function layout() {
   stage.frameOffset(reframe && side ? -(cardEl.offsetWidth / 2 + 12) : 0, reframe && !side ? (bottom - top) / 2 : 0)
   $('#app').style.setProperty('--card-height', cardEl.offsetHeight + 'px')
   const hand = $('#held')
-  hand.hidden = !held || !!game || quest.active || held === current
+  hand.hidden = quiet || !held || !!game || quest.active || held === current
   if (held) hand.textContent = tr('放回{0}', held.def.zh || held.def.word)
   if (!matchMedia('(min-width: 960px)').matches) { closeSceneDrop(); closeRoomPop(); hideRoomTip() }
   else if (!$('.room-pop').hidden) positionRoomPop()
@@ -403,6 +408,7 @@ function tap(t: Thing | null, event?: PointerEvent) {
     else if (t) toast(tr('跟学中，关闭词卡可自由探索'))
     return
   }
+  if (quiet) return touch(t)
   if (t && event && switchable(t)) {
     stage.select(t)
     taps.hit(t, event)
@@ -411,6 +417,21 @@ function tap(t: Thing | null, event?: PointerEvent) {
   taps.cancel()
   if (!t) { dismiss(); return }
   inspect(t)
+}
+/** 专注模式里点一下：能动的就动，不能动的念单词。点空地方，放下手里的，或者站起来 */
+function touch(t: Thing | null) {
+  taps.cancel()
+  if (!t) { const x = held ?? stage.things.find(x => x.def.action?.type === 'sit' && x.on); if (x) act(x); else dismiss(); return }
+  if (t.def.action) { stage.select(t); learn(t); act(t) } else showWord(t)
+}
+function setQuiet(on: boolean) {
+  quiet = on; localStorage.setItem('ts-scene.quiet', on ? 'on' : 'off')
+  if (on) { closePopover(); closeSceneDrop(); closeRoomPop(); hideRoomTip(); $('.toast').hidden = true; if (game) stopPractice(); else if (quest.active) quest.click('stop'); else if (guide) dismiss() }
+  quietButton(); talk?.quiet(); layout()
+}
+function quietButton() {
+  const b = $('#quiet'), label = quiet ? tr('退出专注模式') : tr('专注模式'); document.body.classList.toggle('quiet', quiet)
+  b.setAttribute('aria-pressed', String(quiet)); b.setAttribute('aria-label', label); b.dataset.tip = label
 }
 function inspect(t: Thing) {
   showWord(t)
@@ -500,7 +521,7 @@ const quest = createQuest({
 function tasksButton() { const k = quest.any(); $('#tasks').hidden = !k; $('#tasks span').textContent = k === 'lessons' ? tr('小课堂') : tr('任务与课堂') }
 /* ---------- 说英语 ---------- */
 talk = createTalk({
-  things: words, area: () => area, rooms: () => pack?.rooms ?? [], current: () => current, held: () => held, box, perform, quest, layout, goRoom(r) { dismiss(); enterRoom(r) }, busy: () => !!game || !!guide,
+  things: words, area: () => area, rooms: () => pack?.rooms ?? [], current: () => current, held: () => held, box, perform, quest, layout, goRoom(r) { dismiss(); enterRoom(r) }, busy: () => !!game || !!guide, quiet: () => quiet,
   present(t, run, closeUp = false) {
     const sit = !closeUp && t.def.action?.type === 'sit', far = !!box(t) || !!t.item?.room && t.item.room !== area
     reveal(t); if (t.item?.room) enter(t.item.room); if (!sit && held !== t && (closeUp || far)) focus(t)
@@ -510,6 +531,8 @@ talk = createTalk({
   },
 })
 $('#talk').onclick = () => talk?.open()
+$('#quiet').onclick = () => setQuiet(!quiet)
+quietButton(); voiceBadge(); if (quiet) talk.quiet()
 function lesson(id: string) { import('./lessons').then((m) => m.openLesson(id, () => quest.list('lessons'), () => quest.learned(id))) }
 
 /* ---------- 一组词先跟学，再用相同物件练听力 ---------- */
@@ -694,7 +717,7 @@ $('#tool-highlight').onclick = () => {
   toast(highlight ? tr('已开启选中边框高亮') : tr('已关闭选中边框高亮'))
 }
 $('#tool-voices').onclick = () => { closePopover(); void voices() }
-$('#tool-keys').onclick = () => { closePopover(); sheet(helpHtml()) }
+$('#tool-keys').onclick = () => { closePopover(); keysSheet() }
 document.querySelector<HTMLElement>('#tool-edit')?.addEventListener('click', () => { closePopover(); if (current) edit(current) })
 $('#tool-add').onclick = () => { closePopover(); if (DEV) agent?.handoff(); else if (!game && !quest.active) add(host) }
 $('#tool-menu').onclick = e => {
@@ -707,6 +730,7 @@ $('#tool-menu').onclick = e => {
     ${DEV && agent?.hasLogs() ? `<button role="menuitem" data-pop="logs">${icon('log')}<span><b>Agent 日志</b></span></button>` : ''}
     ${hiddenCount ? `<button role="menuitem" data-pop="gone">${icon('eyeoff')}<span><b>已隐藏物件</b><small>${hiddenCount} 个可恢复</small></span></button>` : ''}
     <button role="menuitem" data-pop="store">${icon('cube')}<span><b>${tr('模型中心')}</b><small>${tr('下载 3D 模型和语音')}</small></span></button>
+    ${canHear && navigator.mediaDevices ? `<button role="menuitem" data-pop="mic">${icon('mic')}<span><b>${tr('麦克风')}</b><small>${esc(chosenMic())}</small></span></button>` : ''}
     <button role="menuitem" data-pop="lang">${icon('globe')}<span><b>${lang === 'zh' ? '语言 Language' : `${tr('语言')} Language`}</b><small>${nameOf(lang)}</small></span></button>
     <button role="menuitem" data-pop="guide">${icon('bulb')}<span><b>${tr('怎么玩')}</b><small>${tr('交互与练习说明')}</small></span></button>`
   pop.hidden = false
@@ -718,6 +742,7 @@ $('.popover').onclick = e => {
   closePopover()
   if (what === 'admin') location.href = `admin.html#${sceneId}`
   else if (what === 'store') location.href = 'store.html'
+  else if (what === 'mic') pickMic()
   else if (what === 'lang') sheet(`<h3>${tr('语言')}</h3><p class="lead">${tr('学的都是英语，这里选用哪种语言来解释。')}</p><div class="menu">${LANGS.map(id => `<button data-lang="${id}" lang="${id}" aria-pressed="${id === lang}"><span><b>${nameOf(id)}</b></span>${id === lang ? icon('check') : ''}</button>`).join('')}</div>`)
   else if (what === 'logs') agent?.logs()
   else if (what === 'gone') sheet(`<h3>已隐藏物件</h3>${gone() || '<p class="empty">暂无隐藏物件</p>'}`)
@@ -752,7 +777,7 @@ $('.sheet').onclick = e => {
   closeSheet()
   if (what === 'tags') { tags = !tags; localStorage.setItem('ts-scene.tags', tags ? 'on' : 'off'); labels.refresh() }
   else if (what === 'voices') void voices()
-  else if (what === 'keys') sheet(helpHtml())
+  else if (what === 'keys') keysSheet()
   else if (what === 'admin') location.href = `admin.html#${sceneId}`
   else if (what === 'add') agent?.handoff()
   else if (what === 'logs') agent?.logs()
@@ -867,6 +892,8 @@ function confirm() {
   return !!t
 }
 function run(c: Command) {
+  if (c === 'quiet') { setQuiet(!quiet); return }
+  if (quiet && ['detail', 'repeat', 'study', 'find', 'tasks', 'book', 'help'].includes(c)) return
   const busy = !!game || quest.active, free = !busy && !guide, t = free && !current && pointed && stage.things.includes(pointed) ? pointed : null
   const point = () => { if (free && !current) toast(tr('鼠标指着一个物件再按，或者按回车挨个看')) }
   if (c === 'hear') { if (!clickCard('word')) t ? speakWord(t.def) : point() }
@@ -880,9 +907,29 @@ function run(c: Command) {
   else if (c === 'next') { if (clickCard('advance', 'next', 'again', 'list')) pointed = null; else if (!busy) browse(1); else if (!confirm()) toast(tr('鼠标指着它按回车，或者按 H 看提示')) }
   else if (c === 'prev') { if (!clickCard('prev') && free) browse(-1) }
   else if (c === 'view') $('#walk').click()
-  else if (c === 'help') sheet(helpHtml())
+  else if (c === 'help') keysSheet()
   // 练到一半时底部这几个按钮是收起来的，快捷键也不打断
   else if (free) { const b = $<HTMLButtonElement>({ study: '#study', find: '#find', tasks: '#tasks', book: '#words' }[c]); if (!b.hidden) { b.click(); if (c === 'book') $('.wordhead input').focus() } }
+}
+/* ---------- 改语音输入的键 ---------- */
+function voiceBadge() { const k = $('#talk kbd'); k.textContent = tr(voiceName()); talk?.redraw() }
+function keysSheet() {
+  sheet(helpHtml())
+  $('.panel').onclick = e => {
+    const what = (e.target as Element).closest<HTMLElement>('[data-key]')?.dataset.key; if (!what) return
+    if (what === 'reset') { setVoiceKey(null); voiceBadge(); keysSheet(); return }
+    const row = $('.voice-key'), wait = !row.matches('.wait'); if (!wait) { keysSheet(); return }
+    row.classList.add('wait'); row.querySelector('kbd')!.textContent = tr('按一个键…'); (e.target as HTMLElement).textContent = tr('取消')
+  }
+}
+/** 正在等他按新的键时，这一下归它 */
+function catchKey(e: KeyboardEvent) {
+  if ($('.sheet').hidden || !document.querySelector('.panel .voice-key.wait')) return false
+  e.preventDefault(); e.stopPropagation(); if (e.key === 'Escape') { keysSheet(); return true }
+  const k = asVoiceKey(e); if (k === null) return true
+  if (!k) { toast(tr('这个键有别的用处，换一个试试')); return true }
+  setVoiceKey(k.code === 'Digit4' ? null : k); voiceBadge(); keysSheet(); const old = usedFor(k.name)
+  toast(old ? tr('语音输入改成 {0} 了，它原来的「{1}」要点按钮', tr(k.name), tr(old)) : tr('语音输入改成 {0} 了', tr(k.name))); return true
 }
 /** 弹层里的键，返回要点的按钮 */
 function sheetButton(e: KeyboardEvent, typing: boolean) {
@@ -895,10 +942,11 @@ function sheetButton(e: KeyboardEvent, typing: boolean) {
 function press(e: KeyboardEvent) {
   const el = e.target as HTMLElement, typing = !!el.closest?.('input, textarea, select'), on = document.activeElement as HTMLElement | null
   if (tabbing && (e.code === 'Space' || e.key === 'Enter') && on?.matches('button, a')) return
-  if ($('.sheet').hidden) { const c = typing ? null : commandOf(e, stage.mode === 'walk'); if (!c) return; e.preventDefault(); on?.blur(); run(c); if (!cardEl.hidden) $('.tip').hidden = true }
+  if ($('.sheet').hidden) { const c = typing ? null : isVoiceKey(e, quiet) ? 'talk' : commandOf(e, stage.mode === 'walk'); if (!c) return; e.preventDefault(); on?.blur(); run(c); if (!cardEl.hidden) $('.tip').hidden = true }
   else { const b = sheetButton(e, typing); if (!b) return; e.preventDefault(); b.click() }
 }
 addEventListener('keydown', e => {
+  if (catchKey(e)) return
   trapFocus(e)
   if (e.key === 'Tab') tabbing = true
   if (e.key !== 'Escape') return press(e)
@@ -906,6 +954,7 @@ addEventListener('keydown', e => {
   if (!$('.scene-drop').hidden) { closeSceneDrop(); return }
   if (!$('.popover').hidden) { closePopover(); return }
   if (!$('.sheet').hidden) { silence(); closeSheet() }
+  else if (quiet) setQuiet(false)
   else if (game) stopPractice()
   else if (quest.active) quest.click('stop')
   else if (talk?.on && !current) talk.close()

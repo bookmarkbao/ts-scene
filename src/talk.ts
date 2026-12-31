@@ -1,10 +1,12 @@
 // 说英语：打字或者说一句，场景照着做，再用英语回答。听不听得懂由 src/english.ts 的规则决定，录音和识别在 src/ear.ts，都不联网。
 // 两处用它：底部的输入条（指挥场景、答任务），词卡上的「跟读」。
 import type { Thing } from './build'
-import { cancelHear, canHear, earReady, finish, hear, hearing, wake } from './ear'
+import { cancelHear, canHear, earReady, finish, hear, hearing, wake, type Heard } from './ear'
 import { already, askWhere, judge, phrase, plain, roomIs, TALK, thisIs, tidy, understand, whereIs, wrongWay, type Known } from './english.ts'
 import { tr } from './i18n.ts'
+import { cap, voiceName } from './keys'
 import { distinct, shuffle, wid } from './learning'
+import { pickMic } from './mic'
 import { speak } from './speak'
 import { doing, earOffer, start } from './store/catalog'
 import { megabytes, type Offer } from './store/device'
@@ -28,6 +30,8 @@ export interface TalkHost {
   quest: { readonly active: boolean; tap(t: Thing): void }
   /** 跟学、听音找物时不能用 */
   busy(): boolean
+  /** 专注模式：只留话筒，不出现文字 */
+  quiet(): boolean
   layout(): void
 }
 export const TALK_BAR = () => `<form class="talk" hidden autocomplete="off">
@@ -40,21 +44,21 @@ export function createTalk(h: TalkHost) {
   const known = (t: Thing): Known => ({ word: t.def.word, aliases: t.def.aliases, type: t.def.action?.type, label: t.def.action?.label })
   const isOn = (t: Thing) => t.def.action?.type === 'pick' ? h.held() === t : t.on
   /** 离得近的在前：打开着词卡的、这个房间的、别处的 */
-  const sorted = () => { const c = h.current(), rank = (t: Thing) => t === c ? 0 : t === h.held() ? 1 : t.item?.room === h.area() ? 2 : 3; return h.things().filter((t) => t.group.visible || h.box(t)).sort((a, b) => rank(a) - rank(b)) }
+  const sorted = () => { const c = h.current(), rank = (t: Thing) => t === c ? 0 : t === h.held() ? 1 : t.item?.room === h.area() ? 2 : 3; return h.things().filter((t) => t.group.visible || t === h.held() || h.box(t)).sort((a, b) => rank(a) - rank(b)) }
 
   /** 能不能说。旧设备不行，没放语音识别也不行，那就只留打字 */
   const voice = () => canHear && (have || !!offer)
   async function check() { if (!canHear) return; have = await earReady(); if (!have) offer = await earOffer(); draw() }
   function draw() {
-    const busy = bar.dataset.state, send = !!input.value.trim() || !voice()
-    go.innerHTML = icon(busy === 'hear' ? 'stop' : send ? 'send' : 'mic'); go.setAttribute('aria-label', busy === 'hear' ? tr('说完了') : send ? tr('发送') : tr('说英语'))
+    const busy = bar.dataset.state, send = !h.quiet() && (!!input.value.trim() || !voice())
+    go.innerHTML = icon(busy === 'hear' ? 'stop' : send ? 'send' : 'mic') + (send || h.quiet() ? '' : cap(tr(voiceName()))); go.setAttribute('aria-label', busy === 'hear' ? tr('说完了') : send ? tr('发送') : tr('说英语'))
     input.placeholder = busy === 'hear' ? tr('在听，说完停一下…') : busy === 'think' ? tr('在认你说的话…') : voice() ? tr('点话筒说，或者打字') : tr('打一句英语')
     document.body.classList.toggle('hears', voice())
   }
   const state = (s: '' | 'hear' | 'think') => { bar.dataset.state = s; draw() }
   function show() {
-    const yes = on && !h.busy(); if (bar.hidden === yes) { bar.hidden = !yes; $('#app').classList.toggle('talking', yes); if (!yes) cancelHear() }
-    if (yes) { const list = h.quest.active ? [] : suggest(); tries.hidden = !list.length; tries.innerHTML = list.map((s) => `<button type="button" lang="en" data-try="${esc(s)}">${esc(s)}</button>`).join('') }
+    const yes = (on || h.quiet()) && !h.busy(); if (bar.hidden === yes) { bar.hidden = !yes; $('#app').classList.toggle('talking', yes); if (!yes) cancelHear() }
+    if (yes) { const list = h.quest.active || h.quiet() ? [] : suggest(); tries.hidden = !list.length; tries.innerHTML = list.map((s) => `<button type="button" lang="en" data-try="${esc(s)}">${esc(s)}</button>`).join('') }
     document.documentElement.style.setProperty('--talk', yes ? `${bar.offsetHeight + 10}px` : '0px')
   }
   /** 试着说的几句：打开着词卡就说它，不然挑这个房间里的 */
@@ -95,13 +99,18 @@ export function createTalk(h: TalkHost) {
   }
 
   /* ---------- 录音 ---------- */
+  /** 不能说话的原因，专注模式里也要让人看到 */
+  const warn = (s: string) => toast(s, undefined, true)
+  let silent = 0
+  /** 专注模式里没听成：话筒晃一下。麦克风连着两次没声音，多半是选错了，直接让他选 */
+  function shake(r: Heard) { silent = r.silent ? silent + 1 : 0; bar.classList.remove('miss'); void bar.offsetWidth; bar.classList.add('miss'); if (silent > 1) { silent = 0; pickMic() } }
   /** 还没下载就先请他下载。能录了返回 true */
   async function ready() {
-    if (!canHear) { toast(tr('这台设备的系统太旧，不能语音输入，可以打字')); return false }
-    if (!navigator.mediaDevices) { toast(window.isSecureContext ? tr('这个浏览器用不了麦克风，可以打字') : tr('要用 https 地址打开才能用麦克风，可以先打字')); return false }
+    if (!canHear) { warn(tr('这台设备的系统太旧，不能语音输入，可以打字')); return false }
+    if (!navigator.mediaDevices) { warn(window.isSecureContext ? tr('这个浏览器用不了麦克风，可以打字') : tr('要用 https 地址打开才能用麦克风，可以先打字')); return false }
     if (have) return true
     if (have = await earReady()) return true
-    offer ??= await earOffer(); if (!offer) { toast(tr('没有下载到语音识别，请检查网络，或先打字')); return false }
+    offer ??= await earOffer(); if (!offer) { warn(tr('没有下载到语音识别，请检查网络，或先打字')); return false }
     const o = offer; sheet(`<h3>${tr('听你说英语')}</h3><p class="lead">${tr('先把语音识别下载到这台设备，只要一次，之后断网也能用。你的声音只在这台设备上处理，不会上传。')}</p><button class="act" data-ear>${icon('into')}${tr('下载')} · ${megabytes(o.bytes)}</button><p class="credit">TinyASR · Apache-2.0</p>`)
     const b = $<HTMLButtonElement>('[data-ear]')
     b.onclick = async () => {
@@ -110,14 +119,19 @@ export function createTalk(h: TalkHost) {
     }
     return false
   }
+  /** 没听成是为什么，后面跟着换麦克风的按钮 */
+  function missed(el: HTMLElement, r: Heard) {
+    el.textContent = r.silent ? tr('「{0}」没有声音，可能选错了麦克风', r.mic || tr('麦克风')) : tr('没听清，靠近一点再说一次')
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'pick-mic'; b.innerHTML = `${icon('mic')}${tr('选麦克风')}`; b.onclick = (e) => { e.stopPropagation(); pickMic() }; el.append(b)
+  }
   async function listen() {
     if (hearing()) { finish(); return }
     if (bar.dataset.state || !await ready()) return
     try {
-      said.hidden = true; state('hear'); show(); const text = await hear({ level: (n) => bar.style.setProperty('--level', n.toFixed(2)), thinking: () => state('think') }); state('')
-      if (text === null || !on) return
-      if (text) obey(text); else { said.hidden = false; said.textContent = tr('没听到你说话，靠近一点再试'); show(); h.layout() }
-    } catch (e) { toast((e as Error).message) } finally { state('') }
+      said.hidden = true; state('hear'); show(); const got = await hear({ level: (n) => bar.style.setProperty('--level', n.toFixed(2)), thinking: () => state('think') }); state('')
+      if (!got || !on && !h.quiet()) return
+      if (got.text) { silent = 0; obey(got.text) } else if (h.quiet()) shake(got); else { said.hidden = false; missed(said, got); show(); h.layout() }
+    } catch (e) { warn((e as Error).message) } finally { state('') }
   }
   /** 跟读词卡上的例句，或者只念单词 */
   async function read(t: Thing, card: HTMLElement) {
@@ -127,9 +141,9 @@ export function createTalk(h: TalkHost) {
     const label = b.querySelector('small')!, tell = (s: string, ok = false) => { note.hidden = !s; note.textContent = s; note.classList.toggle('good', ok); h.layout() }
     reading = true; ex.textContent = t.def.example.en; b.classList.add('on'); label.textContent = tr('说完了'); tell(tr('请念例句，或者只念单词'))
     try {
-      const heard = await hear({ level: (n) => b.style.setProperty('--level', n.toFixed(2)), thinking: () => { label.textContent = tr('在认…') } }); if (heard === null || !b.isConnected) return
-      const en = t.def.example.en, count = (s: string) => plain(s).split(' ').length
-      if (!heard) return tell(tr('没听到你说话，靠近一点再试'))
+      const got = await hear({ level: (n) => b.style.setProperty('--level', n.toFixed(2)), thinking: () => { label.textContent = tr('在认…') } }); if (!got || !b.isConnected) return
+      const heard = got.text, en = t.def.example.en, count = (s: string) => plain(s).split(' ').length
+      if (!heard) { note.hidden = false; missed(note, got); h.layout(); return }
       if (count(heard) <= count(t.def.word) + 1 && count(en) > count(t.def.word) + 2) { const ok = judge(heard, t.def.word).every((x) => x.ok); return tell(ok ? tr('单词念对了，再试试整句') : tr('听成了 {0}。单个词容易认错，念整句更准', tidy(heard).replace(/[.!?]+$/, '')), ok) }
       const words = judge(heard, en), bad = words.filter((x) => !x.ok).length; ex.innerHTML = words.map((x) => x.ok ? esc(x.text) : `<u>${esc(x.text)}</u>`).join(' ')
       tell(!bad ? tr('每个词都听清了') : bad === words.length ? tr('没听出这句话，先听一遍再念') : tr('标红的没听清，再念一遍'), !bad)
@@ -146,8 +160,11 @@ export function createTalk(h: TalkHost) {
   return {
     get on() { return on && !bar.hidden },
     /** 打开输入条。装好了语音识别就直接开始听 */
-    open() { if (!on) { on = true; said.hidden = true; show(); h.layout() } if (have) void listen(); else if (matchMedia('(pointer: fine)').matches) input.focus() },
+    open() { if (h.quiet()) return void listen(); if (!on) { on = true; said.hidden = true; show(); h.layout() } if (have) void listen(); else if (matchMedia('(pointer: fine)').matches) input.focus() },
     close, read, sync: show,
+    redraw: draw,
+    /** 进出专注模式 */
+    quiet() { cancelHear(); input.value = ''; said.hidden = true; draw(); show() },
     /** 换了词卡，正在跟读的就停下 */
     hush() { if (reading) cancelHear() },
   }

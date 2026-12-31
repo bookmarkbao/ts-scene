@@ -2,6 +2,7 @@
 // 用的模型在模型中心下载（src/store/），打包和来源见 scripts/ear.mjs。
 import Run from './ear-worker.ts?worker&inline'
 import { tr } from './i18n.ts'
+import { hangUp, micName, openMic } from './mic'
 import { silence } from './speak'
 import { file, installed } from './store/device'
 
@@ -24,6 +25,8 @@ export function wake() {
   })().catch((e) => { close(); throw e })
 }
 
+/** 听到的话。没听清是空的；silent 是麦克风根本没有声音 */
+export interface Heard { text: string; silent: boolean; mic: string }
 export interface Hearing { /** 声音大小，0 到 1 */ level?: (n: number) => void; /** 录完了，正在认 */ thinking?: () => void }
 let now: { end: () => void; cancel: () => void } | null = null
 export const hearing = () => !!now
@@ -33,33 +36,35 @@ export const cancelHear = () => now?.cancel()
 const TAP = 'registerProcessor("tap",class extends AudioWorkletProcessor{process([[c]]){if(c)this.port.postMessage(c.slice());return true}})'
 const LONGEST = 12, WAIT = 6, QUIET = 0.9
 
-/** 听一句，返回文字。没听到声音是空的，取消了是 null */
-export async function hear(h: Hearing = {}): Promise<string | null> {
-  now?.cancel(); silence(); let over = false, stop!: (keep: boolean) => void
-  const done = new Promise<boolean>((ok) => { stop = (keep) => { over = true; ok(keep) } }), me = now = { end: () => stop(true), cancel: () => stop(false) }
-  let stream: MediaStream | null = null, audio: AudioContext | null = null, rate = 0; const parts: Float32Array[] = []
-  const release = () => { stream?.getTracks().forEach((t) => t.stop()); stream = null; if (audio && audio.state !== 'closed') void audio.close(); audio = null }
+/** 听一句。取消了是 null */
+export async function hear(h: Hearing = {}): Promise<Heard | null> {
+  now?.cancel(); silence(); let over = false, stop!: (keep: boolean) => void, fail!: (e: Error) => void
+  const done = new Promise<boolean>((ok, no) => { stop = (keep) => { over = true; ok(keep) }; fail = (e) => { over = true; no(e) } }), me = now = { end: () => stop(true), cancel: () => stop(false) }
+  let stream: MediaStream | null = null, audio: AudioContext | null = null, rate = 0, mic = ''; const parts: Float32Array[] = []
+  const release = () => { hangUp(stream); stream = null; if (audio && audio.state !== 'closed') void audio.close(); audio = null }
   try {
-    if (!navigator.mediaDevices?.getUserMedia) throw new Error(window.isSecureContext ? tr('这个浏览器用不了麦克风，可以打字') : tr('要用 https 地址打开才能用麦克风，可以先打字'))
     // 点一下就要建好，iPhone 上等到权限回来再建会没有声音
     audio = new AudioContext(); void audio.resume(); const ready = wake(); ready.catch(() => {})
-    try { stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } }) }
-    catch (e) { throw new Error((e as Error).name === 'NotAllowedError' ? tr('没有麦克风权限，请在浏览器或系统设置里打开，也可以打字') : tr('没有找到麦克风，可以打字')) }
-    if (over) return null
+    stream = await openMic(); if (over) return null
     const url = URL.createObjectURL(new Blob([TAP], { type: 'text/javascript' })); try { await audio.audioWorklet.addModule(url) } finally { URL.revokeObjectURL(url) }
     if (over) return null
-    rate = audio.sampleRate; const from = audio.createMediaStreamSource(stream), tap = new AudioWorkletNode(audio, 'tap', { numberOfOutputs: 0 })
+    rate = audio.sampleRate; const tap = new AudioWorkletNode(audio, 'tap', { numberOfOutputs: 0 })
     // 每 40 毫秒量一次大小。周围有多吵按最安静的时候算，比它响出一截才是在说话
-    let sum = 0, n = 0, total = 0, floor = 0.02, spoke = 0, quiet = 0
+    let sum = 0, n = 0, total = 0, top = 0, floor = 0.02, spoke = 0, quiet = 0
     tap.port.onmessage = ({ data }: MessageEvent<Float32Array>) => {
       if (over) return; parts.push(data); total += data.length; for (const v of data) sum += v * v; n += data.length; if (n < rate * 0.04) return
-      const loud = Math.sqrt(sum / n), sec = n / rate, talking = loud > Math.max(0.01, floor * 2.5); sum = n = 0; floor = loud < floor ? loud * 0.5 + floor * 0.5 : Math.min(0.05, floor * 1.01); h.level?.(Math.min(1, loud * 9))
+      const loud = Math.sqrt(sum / n), sec = n / rate, talking = loud > Math.max(0.004, floor * 2.5); sum = n = 0; top = Math.max(top, loud); floor = loud < floor ? loud * 0.5 + floor * 0.5 : Math.min(0.05, floor * 1.01); h.level?.(Math.min(1, loud * 9))
       if (talking) { spoke += sec; quiet = 0 } else { quiet += sec; if (spoke < 0.12) spoke = 0 }
       if (total / rate > LONGEST || (spoke ? quiet > QUIET : total / rate > WAIT)) stop(true)
     }
-    from.connect(tap); if (!await done) return null
-    release(); h.level?.(0); h.thinking?.(); if (total < rate * 0.2) return ''
-    const pcm = await resample(parts, total, rate); await ready; return await ask({ pcm }, [pcm.buffer as ArrayBuffer])
+    const join = (s: MediaStream, plain = false) => {
+      stream = s; mic = micName(s); audio!.createMediaStreamSource(s).connect(tap)
+      // 有的设备开着降噪、消回声，一打开就断，不要这些再开一次
+      s.getAudioTracks()[0].onended = () => { if (over) return; if (plain) fail(new Error(tr('麦克风断开了，换一个试试'))); else openMic(true).then((x) => { if (over) hangUp(x); else join(x, true) }).catch(fail) }
+    }
+    done.catch(() => {}); join(stream); if (!await done) return null
+    release(); h.level?.(0); h.thinking?.(); const silent = top < 0.001; if (silent || total < rate * 0.2) return { text: '', silent, mic }
+    const pcm = await resample(parts, total, rate); await ready; return { text: await ask({ pcm }, [pcm.buffer as ArrayBuffer]), silent, mic }
   } finally { over = true; release(); if (now === me) now = null }
 }
 /** 换成 16000 Hz，前后各补半秒安静 */

@@ -13,6 +13,7 @@
     "build": "npm run check && tsc --noEmit && vite build",
     "preview": "vite preview",
     "start": "node --env-file-if-exists=.env server/index.mjs",
+    "deploy": "node scripts/release.mjs",
     "voice": "node scripts/voices.mjs",
     "add": "node scripts/cli.mjs add",
     "scene": "node scripts/cli.mjs scene",
