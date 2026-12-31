@@ -1,4 +1,5 @@
 // 小课堂：先「看和听」随便点，再「试一试」做 5 道题。每一课只管画自己的画面，外壳、朗读和计分都在 openLesson。
+import type { Entry } from './diary'
 import { kbd } from './keys'
 import './lessons.css'
 import { tk, tr } from './i18n.ts'
@@ -137,7 +138,7 @@ const numbers: Lesson = {
 }
 
 const ALL: Record<string, Lesson> = { time, days, colors, positions, quantity, body, numbers }
-export function openLesson(id: string, back: () => void, passed: () => void) {
+export function openLesson(id: string, back: () => void, passed: () => void, log: (e: Omit<Entry, 'id' | 'at'>) => void) {
   const L = ALL[id]; if (!L) return
   sheet(`<div class="lesson"><h3><span lang="en">${esc(LESSONS[id][0])}</span><small>${tr(LESSONS[id][1])}</small></h3><div class="seg" role="tablist"><button role="tab" data-mode="look">${tr('看和听')}</button><button role="tab" data-mode="try">${tr('试一试')}</button></div><div class="ls-say" aria-live="polite"><div><b lang="en"></b><span></span></div><button class="round main" data-say aria-label="${tr('再听一遍')}" title="${tr('再听一遍')}">${icon('speaker')}${kbd(tr('空格'))}</button></div><div class="ls-stage"></div><div class="ls-foot"></div></div>`)
   const root = $('.lesson'), foot = root.querySelector<HTMLElement>('.ls-foot')!, bar = root.querySelector<HTMLElement>('.ls-say')!; let last = ''
@@ -153,7 +154,7 @@ export function openLesson(id: string, back: () => void, passed: () => void) {
       foot.innerHTML = dots(i); tell(a.en, a.zh)
       a.draw(reset(), (ok, en, zh) => {
         if (over) return; if (!ok) { slip = true; tell(en ?? 'Try again.', zh ?? tr('再试一次。'), 'bad'); setTimeout(() => { if (!over && box.isConnected && asks[i] === a) { bar.className = 'ls-say'; bar.querySelector('b')!.textContent = a.en; bar.querySelector('span')!.textContent = a.zh; last = a.en } }, 2200); return }
-        over = true; if (!slip) clean++; tell(en ?? 'Well done!', zh ?? tr('做对了。'), 'good'); const end = i === asks.length - 1; if (end) passed()
+        over = true; if (!slip) clean++; log({ k: 'lesson', en: a.en, say: LESSONS[id][0], ok: slip ? 0 : 1 }); tell(en ?? 'Well done!', zh ?? tr('做对了。'), 'good'); const end = i === asks.length - 1; if (end) passed()
         foot.innerHTML = `${dots(i + 1)}${end ? `<p>${tr('全部做完，{0} 题一次做对', clean)}</p><button class="act plain" data-back>${tr('其他小课堂')}</button><button class="act" data-mode="try">${tr('再来一轮')}</button>` : `<button class="act" data-next>${tr('下一题')}${kbd(tr('回车'))}</button>`}`
       })
     }

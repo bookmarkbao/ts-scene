@@ -2,6 +2,7 @@
 import type { Thing } from './build'
 import { silence, speak, speakWord } from './speak'
 import { kbd } from './keys'
+import type { Entry } from './diary'
 import type { Stage } from './stage'
 import type { Area, Mission, Step } from './types'
 import { tk, tr } from './i18n.ts'
@@ -28,6 +29,8 @@ export interface QuestHost {
   focus(t: Thing): void
   overview(): void
   layout(): void
+  /** 记进学习记录 */
+  log(e: Omit<Entry, 'id' | 'at'>): void
   /** 开始前收掉别的卡片和游戏 */
   clear(): void
 }
@@ -67,14 +70,14 @@ export function createQuest(h: QuestHost) {
   }
   function tap(t: Thing) {
     if (!m) return; if (ok) { speakWord(t.def); return }
-    const s = steps[k]
+    const s = steps[k], step = { k: 'task' as const, en: s.say, w: s.word, zh: h.things().find((x) => x.def.word === s.word)?.def.zh ?? '' }
     if (t.def.word === s.word) {
-      if (s.do) { const r = h.perform(t, s.do); if (!r.ok) { note = esc(r.say); render(); speak(r.say); return } }
-      h.mark(null); h.learn(t); ok = true; note = ''; if (t.group.visible) h.stage.flash(t); if (k === steps.length - 1) done.add(key(m)); render(); speak(s.done); return
+      if (s.do) { const r = h.perform(t, s.do); if (!r.ok) { h.log({ ...step, ok: 0, say: r.say }); note = esc(r.say); render(); speak(r.say); return } }
+      h.log({ ...step, ok: 1 }); h.mark(null); h.learn(t); ok = true; note = ''; if (t.group.visible) h.stage.flash(t); if (k === steps.length - 1) done.add(key(m)); render(); speak(s.done); return
     }
     // 要找的东西关在这里面：先替你打开
     if (h.things().some((x) => x.def.word === s.word && h.box(x) === t)) { const r = h.perform(t, 'on'); h.mark(null); h.learn(t); note = tr('打开了 {0}，再往里找', the(t)); render(); speak(r.say); return }
-    note = tr('这是 {0}{1}，再找找', the(t), aside(t.def.zh)); render(); speakWord(t.def)
+    h.log({ ...step, ok: 0, say: t.def.word }); note = tr('这是 {0}{1}，再找找', the(t), aside(t.def.zh)); render(); speakWord(t.def)
   }
   /** 按回车：定位过就当作点了它，没定位过就当作点了鼠标指着的 */
   function confirm(pointed: Thing | null) {

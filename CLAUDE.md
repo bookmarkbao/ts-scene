@@ -23,6 +23,7 @@
 - 多语言：译文写在物件、房间、场景、情景任务各自的 `lang` 里，界面的字在 `content/lang/<语言>.json`（以中文原文当名字）。缺哪些、怎么存只有 `scripts/lang.mjs` 一份，MCP 工具是 `scene_lang_read`、`scene_lang_save`。内容缺译文就留空、由 Agent 补（`wantLang`），不拿中文顶替。
 - 学习页和模型中心里给用户看的字都写成 `tr('中文')`，先放在表里、以后再显示的写 `tk('中文')`，参数用 `{0}`；加了或改了就要用 `scene_lang_save` 补上每种语言，`scripts/lang.test.mjs` 会查。只在开发时出现的、场景后台和配音页的不用。页面从 `src/boot.ts` 进，先定语言再载入。
 - 专注模式（勿扰）：`src/main.ts` 的 `quiet`，`body` 上加 `quiet`，样式把有文字的都藏起来，正常模式不受影响。新加的带字的东西也要在那里藏掉；空格在这里是语音键，用户自己定的语音键存在浏览器里（`src/keys.ts` 的 `voiceKey`）；不提示就用不了的，`toast` 传 `must`。
+- 学习记录：`src/diary.ts` 记和同步（浏览器的 `ts-scene-diary` 数据库），`src/diary-view.ts` 是页面，后台是 `server/diary.mjs`（每个账号一个文件，只往后加）。新加的练习也要记一条，对错都记；只记文字，不存录音。
 - 说英语：`src/english.ts` 听懂一句话想干什么（只用规则，读音相近的词会找回来，不引用别的文件，测试直接用），`src/ear.ts` 录音，`src/mic.ts` 决定用哪个麦克风（自己指定的优先，系统默认是虚拟声卡就换成真的），`src/ear-worker.ts` 在后台线程里识别，`src/talk.ts` 是输入条和跟读。识别用 TinyASR，`npm run ear` 下载到 `.models/ear/`，版本和指纹在 `scripts/ear.mjs`；没下载就只有打字。录音前后要各补半秒安静，不然开头的词会漏掉。
 - 摆放、换模型的计算在 `scripts/place.mjs`，命令行和页面共用，不能读写文件；给页面用的类型写在同名 `.d.mts`。
 - `public/sw.js` 让页面断网也能打开：有网时先问服务器，带版本的直接用存着的。新加的接口放在 `/api/` 下，它就不会去存。

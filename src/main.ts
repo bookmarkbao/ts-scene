@@ -14,12 +14,13 @@ import { Stage } from './stage'
 import { offline } from './store/offline'
 import { add, swap, type Host } from './store/picker'
 import { syncEdits } from './store/sync'
+import { log, since, sync } from './diary'
 import { canHear } from './ear'
 import { chosenMic, pickMic } from './mic'
 import { createTalk, TALK_BAR } from './talk'
 import { createTapPair, switchable } from './taps'
 import type { Area } from './types'
-import { $, aside, closeSheet, esc, FRAME, icon, mean, sheet, toast, trapFocus } from './ui'
+import { $, aside, closeSheet, esc, FRAME, icon, mean, sheet, toast, trapFocus, VOICE } from './ui'
 
 let scenes: Record<string, Entry> = await loadCatalog(), pack!: Pack, agent: Awaited<ReturnType<typeof import('./agent').initAgent>> | null = null
 const params = new URLSearchParams(location.search), DEV = import.meta.env.DEV, shot = params.get('shot')
@@ -34,7 +35,7 @@ let pointed: Thing | null = null
 let guide: { items: Thing[]; index: number } | null = null
 let turn = 0, area = '', zoomed = false, tags = localStorage.getItem('ts-scene.tags') !== 'off', highlight = localStorage.getItem('ts-scene.highlight') !== 'off'
 /** 专注模式（勿扰）：不出现任何文字，点物件就动，说英语指挥。词卡照常排好但不显示，快捷键和「把它关上」都靠它 */
-let quiet = !shot && localStorage.getItem('ts-scene.quiet') === 'on'
+let quiet = !shot && localStorage.getItem('ts-scene.quiet') === 'on', quietAt = Date.now()
 
 $('#app').innerHTML = `
 <div id="stage"></div><div id="labels"></div>
@@ -73,7 +74,7 @@ $('#app').innerHTML = `
     <button id="words"><span class="ring-wrap"><svg class="ring" viewBox="0 0 24 24" aria-hidden="true"><circle class="track" cx="12" cy="12" r="9"/><circle class="fill" cx="12" cy="12" r="9" pathLength="100"/></svg><b></b></span><span>${tr('单词本')}</span>${kbd('/')}</button>
     <button id="find">${icon('listen')}<span>${tr('听音找物')}</span>${kbd('2')}</button>
     <button id="tasks" hidden>${icon('flag')}<span>${tr('情景任务')}</span>${kbd('3')}</button>
-    <button id="talk">${icon('mic')}<span>${tr('说英语')}</span>${kbd('')}</button>
+    <button id="talk">${VOICE}<span>${tr('说英语')}</span>${kbd('')}</button>
   </nav>
 </div>
 ${TALK_BAR()}
@@ -377,10 +378,13 @@ function focus(t: Thing) {
 function reveal(t: Thing) {
   for (let b = box(t); b; b = box(t)) stage.setOn(b, true)
 }
+/** 记进学习记录，记的时候带上在哪个场景、是不是专注模式 */
+const note = (e: Parameters<typeof log>[0]) => { if (!shot) log({ ...e, s: sceneId, ...(quiet ? { q: 1 } : {}) }) }
+const wordOf = (t: Thing) => ({ w: t.def.word, zh: t.def.zh })
 function showWord(t: Thing, closeUp = false) {
   if (held === t) putBack()
   if (closeUp) { reveal(t); focus(t) }
-  stage.select(t); learn(t); speakWord(t.def); card(t)
+  stage.select(t); learn(t); speakWord(t.def); note({ k: 'word', ...wordOf(t) }); card(t)
 }
 function dismiss() {
   silence(); guide = null; stage.select(null); card(null)
@@ -425,9 +429,12 @@ function touch(t: Thing | null) {
   if (t.def.action) { stage.select(t); learn(t); act(t) } else showWord(t)
 }
 function setQuiet(on: boolean) {
+  const mine = quiet && !on ? since(quietAt) : []; quietAt = Date.now()
   quiet = on; localStorage.setItem('ts-scene.quiet', on ? 'on' : 'off')
   if (on) { closePopover(); closeSceneDrop(); closeRoomPop(); hideRoomTip(); $('.toast').hidden = true; if (game) stopPractice(); else if (quest.active) quest.click('stop'); else if (guide) dismiss() }
   quietButton(); talk?.quiet(); layout()
+  const said = mine.filter(e => e.k === 'say' || e.k === 'miss').length, n = new Set(mine.filter(e => e.w && e.ok !== 0).map(e => e.w)).size
+  if (said || n) toast(tr('刚才说了 {0} 句，碰到 {1} 个词', said, n), diary, false, tr('看记录'))
 }
 function quietButton() {
   const b = $('#quiet'), label = quiet ? tr('退出专注模式') : tr('专注模式'); document.body.classList.toggle('quiet', quiet)
@@ -500,7 +507,7 @@ function perform(t: Thing, want?: 'on' | 'off'): { ok: boolean; say: string } {
   }
   const on = want ? want === 'on' : !t.on; stage.setOn(t, on); return { ok: true, say: a.say![on ? 0 : 1] }
 }
-function act(t: Thing, showCard = true) { const { say } = perform(t); speak(say); if (showCard) card(t, say) }
+function act(t: Thing, showCard = true) { const { say, ok } = perform(t); speak(say); note({ k: 'tap', en: say, ...wordOf(t), ok: ok ? 1 : 0 }); if (showCard) card(t, say) }
 /** 关着的柜子、冰箱里的东西看不见：返回最外面那个关着的 */
 function box(t: Thing): Thing | null {
   const home = t.def.home
@@ -515,13 +522,13 @@ function box(t: Thing): Thing | null {
 const putBack = () => { if (held) { stage.setHeld(held, false); held = null } }
 const quest = createQuest({
   stage, scene: () => sceneId, missions: () => pack.missions ?? [], things: words, box, perform, learn, area: () => area, goRoom: enterRoom, lesson, focus, overview,
-  mark: labels.mark, layout,
+  mark: labels.mark, layout, log: note,
   room: (t) => pack.rooms?.find((r) => r.id === t.item?.room), clear() { putBack(); game = guide = null; stage.select(null); card(null) },
 })
 function tasksButton() { const k = quest.any(); $('#tasks').hidden = !k; $('#tasks span').textContent = k === 'lessons' ? tr('小课堂') : tr('任务与课堂') }
 /* ---------- 说英语 ---------- */
 talk = createTalk({
-  things: words, area: () => area, rooms: () => pack?.rooms ?? [], current: () => current, held: () => held, box, perform, quest, layout, goRoom(r) { dismiss(); enterRoom(r) }, busy: () => !!game || !!guide, quiet: () => quiet,
+  things: words, area: () => area, rooms: () => pack?.rooms ?? [], current: () => current, held: () => held, box, perform, quest, layout, goRoom(r) { dismiss(); enterRoom(r) }, busy: () => !!game || !!guide, quiet: () => quiet, log: note,
   present(t, run, closeUp = false) {
     const sit = !closeUp && t.def.action?.type === 'sit', far = !!box(t) || !!t.item?.room && t.item.room !== area
     reveal(t); if (t.item?.room) enter(t.item.room); if (!sit && held !== t && (closeUp || far)) focus(t)
@@ -533,7 +540,9 @@ talk = createTalk({
 $('#talk').onclick = () => talk?.open()
 $('#quiet').onclick = () => setQuiet(!quiet)
 quietButton(); voiceBadge(); if (quiet) talk.quiet()
-function lesson(id: string) { import('./lessons').then((m) => m.openLesson(id, () => quest.list('lessons'), () => quest.learned(id))) }
+function lesson(id: string) { import('./lessons').then((m) => m.openLesson(id, () => quest.list('lessons'), () => quest.learned(id), note)) }
+/** 学习记录 */
+function diary() { void import('./diary-view').then(m => m.openDiary(w => words().find(t => t.def.word === w)?.id)) }
 
 /* ---------- 一组词先跟学，再用相同物件练听力 ---------- */
 function pool(study: boolean) {
@@ -589,7 +598,7 @@ function remember(g: Round) {
 function answer(t: Thing) {
   const g = game!, correct = g.answer(t)
   if (correct === undefined) return
-  remember(g)
+  remember(g); note({ k: 'find', en: `Find the ${g.target.def.word}.`, ...wordOf(g.target), ok: correct ? 1 : 0, ...(correct ? {} : { say: t.def.word }) })
   if (!correct) {
     ask(tr('这是 {0}{1}，再试一次', `<b lang="en">${esc(t.def.word)}</b>`, aside(t.def.zh))); speakWord(t.def); return
   }
@@ -634,7 +643,7 @@ $('#words').onclick = () => {
   groups.push({ title: rooms.length ? tr('其他') : '', items: all.filter(t => !rooms.some(r => r.id === t.item?.room)) })
   sheet(`<div class="wordhead"><h3>${tr('单词本')} <small>${esc(pack.zh || pack.title)} · ${tr('看过 {0}', $('#words b').textContent!)}</small></h3>
     <label>${icon('search')}<input type="search" aria-label="${tr('搜索单词')}" placeholder="${tr('输入英文或中文找物件')}"></label>
-    <div class="filters"><button data-filter="all">${tr('全部')} ${total.length}</button><button data-filter="new">${tr('未看')} ${total.filter(t => !seen.has(wid(t))).length}</button><button data-filter="review">${tr('待复习')} ${total.filter(t => review.has(wid(t))).length}</button></div></div>
+    <div class="filters"><button data-filter="all">${tr('全部')} ${total.length}</button><button data-filter="new">${tr('未看')} ${total.filter(t => !seen.has(wid(t))).length}</button><button data-filter="review">${tr('待复习')} ${total.filter(t => review.has(wid(t))).length}</button><button data-option="diary">${tr('学习记录')}</button></div></div>
     <button class="act" id="practice" hidden></button><div id="results"></div>`, true)
   let filter = 'all'
   const input = $<HTMLInputElement>('.wordhead input')
@@ -661,7 +670,7 @@ $('#words').onclick = () => {
     $('.panel').scrollTop = 0
   }
   input.oninput = render
-  $('.filters').onclick = e => { const b = (e.target as Element).closest('button'); if (b) { filter = b.dataset.filter!; render() } }
+  $('.filters').onclick = e => { const b = (e.target as Element).closest('button'); if (b?.dataset.filter) { filter = b.dataset.filter; render() } }
   render()
 }
 $('#tasks').onclick = () => quest.list()
@@ -729,6 +738,7 @@ $('#tool-menu').onclick = e => {
   pop.innerHTML = `
     ${DEV && agent?.hasLogs() ? `<button role="menuitem" data-pop="logs">${icon('log')}<span><b>Agent 日志</b></span></button>` : ''}
     ${hiddenCount ? `<button role="menuitem" data-pop="gone">${icon('eyeoff')}<span><b>已隐藏物件</b><small>${hiddenCount} 个可恢复</small></span></button>` : ''}
+    <button role="menuitem" data-pop="diary">${icon('log')}<span><b>${tr('学习记录')}</b><small>${tr('说过、点过、答过的都在')}</small></span></button>
     <button role="menuitem" data-pop="store">${icon('cube')}<span><b>${tr('模型中心')}</b><small>${tr('下载 3D 模型和语音')}</small></span></button>
     ${canHear && navigator.mediaDevices ? `<button role="menuitem" data-pop="mic">${icon('mic')}<span><b>${tr('麦克风')}</b><small>${esc(chosenMic())}</small></span></button>` : ''}
     <button role="menuitem" data-pop="lang">${icon('globe')}<span><b>${lang === 'zh' ? '语言 Language' : `${tr('语言')} Language`}</b><small>${nameOf(lang)}</small></span></button>
@@ -742,6 +752,7 @@ $('.popover').onclick = e => {
   closePopover()
   if (what === 'admin') location.href = `admin.html#${sceneId}`
   else if (what === 'store') location.href = 'store.html'
+  else if (what === 'diary') diary()
   else if (what === 'mic') pickMic()
   else if (what === 'lang') sheet(`<h3>${tr('语言')}</h3><p class="lead">${tr('学的都是英语，这里选用哪种语言来解释。')}</p><div class="menu">${LANGS.map(id => `<button data-lang="${id}" lang="${id}" aria-pressed="${id === lang}"><span><b>${nameOf(id)}</b></span>${id === lang ? icon('check') : ''}</button>`).join('')}</div>`)
   else if (what === 'logs') agent?.logs()
@@ -776,6 +787,7 @@ $('.sheet').onclick = e => {
   if (!what) return
   closeSheet()
   if (what === 'tags') { tags = !tags; localStorage.setItem('ts-scene.tags', tags ? 'on' : 'off'); labels.refresh() }
+  else if (what === 'diary') diary()
   else if (what === 'voices') void voices()
   else if (what === 'keys') keysSheet()
   else if (what === 'admin') location.href = `admin.html#${sceneId}`
@@ -901,6 +913,7 @@ function run(c: Command) {
   else if (c === 'detail') { if (!clickCard('zh', 'detail') && free) current ? dismiss() : t ? inspect(t) : point() }
   else if (c === 'act') { if (!clickCard('action')) { if (!t) point(); else if (t.def.action) { learn(t); act(t, false); labels.refresh() } else inspect(t) } }
   else if (c === 'repeat') clickCard('repeat')
+  else if (c === 'diary') diary()
   else if (c === 'talk') { if (!game && !guide) talk?.open() }
   else if (c === 'hint') clickCard('hint', 'focus')
   // 换下一题后鼠标要再动一下才算指着，免得连按回车把停在鼠标底下的东西当成答案
@@ -936,7 +949,7 @@ function sheetButton(e: KeyboardEvent, typing: boolean) {
   const panel = $('.panel'), find = (s: string) => panel.querySelector<HTMLElement>(s), lesson = find('.lesson'), c = commandOf(e)
   if (typing) return c === 'next' && e.key === 'Enter' && (e.target as Element).closest('.wordhead') ? find('#results [data-go]') : null
   if (lesson) return lessonButton(lesson, e)
-  if (c === 'help' && find('.shortcuts')) return $('.dialog [data-close]')
+  if (c === 'help' && find('.shortcuts') || c === 'diary' && find('.diary')) return $('.dialog [data-close]')
   return c === 'next' && e.key === 'Enter' ? find('.today, #practice:not([hidden])') : null
 }
 function press(e: KeyboardEvent) {
@@ -967,6 +980,7 @@ await open(sceneId)
 // 别的设备上换过的模型、加的单词
 if (!shot) void syncEdits().then(yes => { if (yes) void update([sceneId]) })
 offline()
+if (!shot) void sync()
 // 截图用：?shot=ui&scene=cafe&focus=cake；shot=clean 不显示界面
 if (shot === 'clean') document.body.classList.add('clean')
 const f = stage.things.find((t) => t.id === params.get('focus')); if (f) { if (shot === 'clean') stage.portrait(f); else { focus(f); stage.select(f); card(f) } }

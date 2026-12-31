@@ -4,12 +4,12 @@ import { tk, tr } from './i18n.ts'
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`)
 
-export type Command = 'hear' | 'example' | 'detail' | 'act' | 'hint' | 'next' | 'prev' | 'study' | 'find' | 'tasks' | 'book' | 'view' | 'help' | 'talk' | 'repeat' | 'quiet'
+export type Command = 'hear' | 'example' | 'detail' | 'act' | 'hint' | 'next' | 'prev' | 'study' | 'find' | 'tasks' | 'book' | 'view' | 'help' | 'talk' | 'repeat' | 'quiet' | 'diary'
 type Key = Pick<KeyboardEvent, 'code' | 'key' | 'metaKey' | 'ctrlKey' | 'altKey' | 'shiftKey' | 'repeat' | 'isComposing'>
 
 const CODES: Record<string, Command> = {
   Space: 'hear', KeyE: 'example', KeyI: 'detail', KeyF: 'act', KeyH: 'hint', Enter: 'next', NumpadEnter: 'next', ArrowRight: 'next', ArrowLeft: 'prev',
-  Digit1: 'study', Digit2: 'find', Digit3: 'tasks', Numpad1: 'study', Numpad2: 'find', Numpad3: 'tasks', Digit4: 'talk', Numpad4: 'talk', KeyR: 'repeat', KeyV: 'view', KeyZ: 'quiet',
+  Digit1: 'study', Digit2: 'find', Digit3: 'tasks', Numpad1: 'study', Numpad2: 'find', Numpad3: 'tasks', Digit4: 'talk', Numpad4: 'talk', KeyR: 'repeat', KeyV: 'view', KeyZ: 'quiet', KeyL: 'diary',
 }
 /** 认键的位置而不是打出来的字，开着中文输入法也能用 */
 export function commandOf(e: Key, walking = false): Command | null {
@@ -56,7 +56,7 @@ export const kbd = (k: string) => { const own = voiceKey(); return own && tr(own
 const HELP: [string, [string[], string][]][] = [
   [tk('学单词'), [[[tk('空格')], tk('再听一遍')], [['E'], tk('听例句')], [['I'], tk('看意思，开关词卡')], [['F'], tk('动手：打开、拿起、坐下')], [['R'], tk('跟读例句，念完自动认')], [['H'], tk('提示位置，拉近看')], [[tk('回车'), '→'], tk('下一个、下一步')], [['←'], tk('上一个')]]],
   [tk('开始练'), [[['1'], tk('学 5 个词')], [['2'], tk('听音找物')], [['3'], tk('任务与课堂')], [['4'], tk('说英语或打字，让场景照着做')], [['/'], tk('单词本，搜完按回车打开')]]],
-  [tk('其他'), [[['V'], tk('走进去、回到俯视')], [['Z'], tk('专注模式：不显示文字，空格就是语音键')], [['WASD'], tk('走动，方向键也行')], [['Esc'], tk('关闭、退出')], [['?'], tk('这张表')]]],
+  [tk('其他'), [[['V'], tk('走进去、回到俯视')], [['Z'], tk('专注模式：不显示文字，空格就是语音键')], [['L'], tk('学习记录')], [['WASD'], tk('走动，方向键也行')], [['Esc'], tk('关闭、退出')], [['?'], tk('这张表')]]],
 ]
 /** 这个键原来是做什么的 */
 export const usedFor = (name: string) => HELP.flatMap(([, rows]) => rows).find(([ks]) => ks.includes(name) && name !== '4')?.[1] ?? ''

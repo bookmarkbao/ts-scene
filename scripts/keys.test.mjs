@@ -14,7 +14,7 @@ test('走动用的键都空着', () => {
   assert.equal(commandOf(e('Enter'), true), 'next')
 })
 test('小课堂的数字键盘', () => { assert.deepEqual(['7', '+', '-', '*', '/', '=', 'Backspace', 'q'].map(padKey), ['7', '+', '−', '×', '÷', '=', 'C', null]) })
-test('说明里没有漏掉的键', () => { for (const k of ['空格', 'E', 'I', 'F', 'H', '回车', '←', '→', '1', '2', '3', '4', 'R', '/', 'V', 'Esc', '?']) assert.ok(helpHtml().includes(`>${k}</kbd>`), k) })
+test('说明里没有漏掉的键', () => { for (const k of ['空格', 'E', 'I', 'F', 'H', '回车', '←', '→', '1', '2', '3', '4', 'R', '/', 'V', 'Z', 'L', 'Esc', '?']) assert.ok(helpHtml().includes(`>${k}</kbd>`), k) })
 test('语音输入的键：专注模式里是空格，也可以自己定', () => {
   assert.equal(commandOf(e('Digit4')), 'talk'); assert.equal(isVoiceKey(e('Space'), false, null), false); assert.equal(isVoiceKey(e('Space'), true, null), true); assert.equal(isVoiceKey(e('Space', { repeat: true }), true, null), false)
   const q = asVoiceKey(e('KeyQ', { key: 'q' })); assert.deepEqual(q, { code: 'KeyQ', name: 'Q' }); assert.equal(isVoiceKey(e('KeyQ'), false, q), true); assert.equal(isVoiceKey(e('KeyQ', { metaKey: true }), false, q), false)

@@ -16,6 +16,8 @@ const ICON: Record<string, string> = {
   speaker: '<path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18 6a9 9 0 0 1 0 12"/>', search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>', plus: '<path d="M12 5v14M5 12h14"/>', home: '<path d="m4 11 8-7 8 7v9h-5v-6H9v6H4z"/>', close: '<path d="m6 6 12 12M18 6 6 18"/>', list: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>', bulb: '<path d="M9 18h6m-5 3h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.900.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
   copy: '<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15H4.500A1.500 1.500 0 0 1 3 13.500v-9A1.500 1.500 0 0 1 4.500 3h9A1.500 1.500 0 0 1 15 4.500V5"/>', check: '<path d="m5 12.500 4.500 4.500L19 7.500"/>', eyeoff: '<path d="M4 4l16 16M9.900 5.700A9 9 0 0 1 12 5.500c5 0 8.300 4.200 9 6.500a11 11 0 0 1-2.600 3.800M6.300 7.700A11 11 0 0 0 3 12c.7 2.300 4 6.500 9 6.500 1.500 0 2.900-.4 4.100-1M10 10a2.800 2.800 0 0 0 4 4"/>', trash: '<path d="M4 7h16M9.500 7V4.500h5V7M6.500 7l.8 12.500h9.400L17.500 7M10 11v5M14 11v5"/>', log: '<path d="M5 5h14v11H10l-5 4zM9 9h6M9 12h4"/>', cube: '<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/>', flag: '<path d="M5 21V4h12.5l-2.5 4.25 2.5 4.25H5"/>', feet: '<ellipse cx="8" cy="8" rx="3" ry="5" transform="rotate(-15 8 8)"/><ellipse cx="17" cy="14" rx="3" ry="5" transform="rotate(15 17 14)"/><path d="m7 16 1 3m8 3 1-2"/>', above: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 12h18M12 3v18"/>', more: '<path d="M4 8h4m4 0h8M4 16h10m4 0h2"/><circle cx="10" cy="8" r="2"/><circle cx="16" cy="16" r="2"/>', frame: '<rect x="5.5" y="5.5" width="13" height="13" rx="2.5"/><path d="M2.5 7V4.5a2 2 0 0 1 2-2H7M17 2.5h2.5a2 2 0 0 1 2 2V7M21.5 17v2.5a2 2 0 0 1-2 2H17M7 21.5H4.5a2 2 0 0 1-2-2V17"/>',
 }
+/** 话筒加一颗星，和图舌Talk 的语音助手一样。底色由外面给 */
+export const VOICE = '<svg class="voice" viewBox="0 0 48 48" aria-hidden="true"><rect x="17" y="11" width="11" height="17" rx="5.5"/><path class="arc" d="M12.500 23.500a10 10 0 0 0 20 0M22.500 33.500V38"/><path d="M35.250 8c.8 4.030 1.720 4.950 5.750 5.750-4.030.8-4.950 1.720-5.750 5.750-.8-4.030-1.720-4.950-5.750-5.750 4.030-.8 4.950-1.720 5.750-5.750z"/></svg>'
 export const icon = (n: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`
 export const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector<T>(s)!
 export const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!)
@@ -30,10 +32,10 @@ export const FRAME = `<div class="sheet" hidden><div class="dialog" role="dialog
 <div class="toast" role="status" hidden></div>`
 
 let timer = 0
-/** 浮层提示；给了 undo 就带「撤销」。must 的在专注模式里也显示：不说就没法继续 */
-export function toast(s: string, undo?: () => void, must = false) {
+/** 浮层提示；给了 undo 就带「撤销」，也可以换成别的字。must 的在专注模式里也显示：不说就没法继续 */
+export function toast(s: string, undo?: () => void, must = false, label = tr('撤销')) {
   const el = $('.toast'); el.classList.toggle('must', must); el.textContent = s; el.hidden = false; clearTimeout(timer); timer = window.setTimeout(() => { el.hidden = true }, undo ? 8000 : 4500)
-  if (undo) { const b = document.createElement('button'); b.textContent = tr('撤销'); b.onclick = () => { el.hidden = true; undo() }; el.append(b) }
+  if (undo) { const b = document.createElement('button'); b.textContent = label; b.onclick = () => { el.hidden = true; undo() }; el.append(b) }
 }
 let opener: HTMLElement | null = null
 /** side：电脑上从右边滑出的抽屉，手机上和别的一样是底部弹层 */
