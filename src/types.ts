@@ -122,6 +122,8 @@ export interface Area { id: string; title: string; zh: string; center: [number, 
 /** 任务的一步：找到 word；do 是要把它打开 / 做动作（on）还是关上（off），不写就是点到为止 */
 export interface Step { word: string; do?: 'on' | 'off'; say: string; zh: string; done: string; doneZh: string; lang?: Lang<'say' | 'done'> }
 export interface Mission { id: string; title: string; zh: string; steps: Step[]; lang?: Lang<'title'> }
+/** 能聊的主题。goal 说清楚聊什么，who 是对方演谁，都是写给模型看的英文，越短越好 */
+export interface Talk { id: string; title: string; zh: string; goal: string; who?: string; lang?: Lang<'title'> }
 export interface SceneDef {
   title: string
   zh: string
@@ -133,5 +135,6 @@ export interface SceneDef {
   rooms?: Area[]
   /** 默认俯视角度 */
   view?: { dir: Vec3; target: Vec3; fit: number }
+  talks?: Talk[]
   items: SceneItem[]
 }

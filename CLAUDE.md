@@ -28,6 +28,7 @@
 - 专注模式（勿扰）：`src/main.ts` 的 `quiet`，`body` 上加 `quiet`，样式把有文字的都藏起来，正常模式不受影响。新加的带字的东西也要在那里藏掉；空格在这里是语音键，用户自己定的语音键存在浏览器里（`src/keys.ts` 的 `voiceKey`）；不提示就用不了的，`toast` 传 `must`。
 - 学习记录：`src/diary.ts` 记和同步（浏览器的 `ts-scene-diary` 数据库），`src/diary-view.ts` 是页面，后台是 `server/diary.mjs`（每个账号一个文件，只往后加）。新加的练习也要记一条，对错都记；只记文字，不存录音。
 - 说英语：`src/english.ts` 听懂一句话想干什么（只用规则，读音相近的词会找回来，不引用别的文件，测试直接用），`src/ear.ts` 录音，`src/mic.ts` 决定用哪个麦克风（自己指定的优先，系统默认是虚拟声卡就换成真的），`src/ear-worker.ts` 在后台线程里识别，`src/talk.ts` 是输入条和跟读。识别用 TinyASR，`npm run ear` 下载到 `.models/ear/`，版本和指纹在 `scripts/ear.mjs`；没下载就只有打字。录音前后要各补半秒安静，不然开头的词会漏掉。
+- 聊天（专注模式）：`server/chat.mjs` 写提示词、拆出指令和句子、边想边念，`src/chat.ts` 是页面这边（一轮、放声音、「聊什么」弹层），`src/topics.ts` 是主题，按住说、直接说、打断都在 `src/talk.ts`。用哪些模型由 `server/platform.mjs` 的 `chatModels` 给。提示词越长开口越慢，加内容前先量第一句要多久。模型给的指令照样经过 `src/english.ts` 的 `understand`，不另开一条路。场景自己的主题写在 `scene.json` 的 `talks`。
 - 摆放、换模型的计算在 `scripts/place.mjs`，命令行和页面共用，不能读写文件；给页面用的类型写在同名 `.d.mts`。
 - `public/sw.js` 让页面断网也能打开：有网时先问服务器，带版本的直接用存着的。新加的接口放在 `/api/` 下，它就不会去存。
 - 做细节的形状（`loft`、`extrude`、可变粗细的 `tube`、弯曲贴图）在 `src/shapes.ts`；`lib.mjs` 的 `bounds` 和 `checkObject` 要跟它一致。

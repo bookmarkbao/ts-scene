@@ -14,14 +14,15 @@ async function address(fresh = false) {
 }
 export const status = () => address().then(() => ({ ok: true }), (e) => ({ ok: false, message: e.message }))
 
-async function call(route, form, ms, limit) {
+async function call(route, form, ms, limit, stop) {
   const send = async (url) => {
-    const res = await fetch(url + route, { method: 'POST', body: form, redirect: 'error', signal: AbortSignal.timeout(ms) })
+    const res = await fetch(url + route, { method: 'POST', body: form, redirect: 'error', signal: stop ? AbortSignal.any([stop, AbortSignal.timeout(ms)]) : AbortSignal.timeout(ms) })
     if (!res.ok) { await res.body?.cancel().catch(() => {}); throw new Error(`语音合成没有成功（HTTP ${res.status}）`) }
     const data = Buffer.from(await res.arrayBuffer()); if (data.length > limit) throw new Error('语音合成返回的文件过大'); return data
   }
   const url = await address()
   try { return await send(url) } catch (e) {
+    if (stop?.aborted) throw e
     if (e.name === 'TimeoutError') throw new Error('这一句合成太久没有返回')
     if (e.message.startsWith('语音合成')) throw e
     // 连不上：可能刚重启或换了地址，重新读一次
@@ -52,20 +53,20 @@ export function seconds(mp3) {
   return Math.round(sec * 1000) / 1000
 }
 /** 一句话正常能念多长。短得离谱是没念出来，长得离谱是停不下来 */
-export const plausible = (text, sec) => sec >= 0.3 && sec <= 2 + text.length * 0.16
+export const plausible = (text, sec) => sec >= 0.3 && sec <= 2 + (text.length + (text.match(/\p{Script=Han}|[\u3040-\u30ff\uac00-\ud7a3]/gu)?.length ?? 0)) * 0.16
 
 /** 念一句，返回 mp3。偶尔会卡住或念坏，自动重来 */
-export async function speak(text, voice, tries = 3) {
+export async function speak(text, voice, tries = 3, stop) {
   let problem
   for (let i = 0; i < tries; i++) {
     const form = new FormData()
     for (const [k, v] of Object.entries({ model: 'tts-1', input: text, response_format: 'mp3', voice: 'dynamic' })) form.set(k, v)
     form.set('voice_clone_pt', new Blob([voice]), 'speaker.pt')
     try {
-      const mp3 = await call('/v1/audio/speech', form, 8000, 4_000_000), sec = seconds(mp3)
+      const mp3 = await call('/v1/audio/speech', form, 8000, 4_000_000, stop), sec = seconds(mp3)
       if (plausible(text, sec)) return { mp3, sec }
       problem = new Error('念出来的长度不对')
-    } catch (e) { if (e instanceof Offline) throw e; problem = e }
+    } catch (e) { if (e instanceof Offline || stop?.aborted) throw e; problem = e }
   }
   throw problem
 }

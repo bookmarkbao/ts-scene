@@ -2469,5 +2469,66 @@
     "ko": {
       "title": "우리 집"
     }
-  }
+  },
+  "talks": [
+    {
+      "id": "guest",
+      "title": "A friend comes over",
+      "zh": "朋友来家里做客",
+      "who": "my friend, visiting my home for the first time",
+      "goal": "I am the host. I welcome you, offer you a drink and show you around. You are curious and polite.",
+      "lang": {
+        "ja": {
+          "title": "友だちが遊びに来る"
+        },
+        "ko": {
+          "title": "친구가 집에 놀러 와요"
+        }
+      }
+    },
+    {
+      "id": "rent",
+      "title": "Rent this apartment",
+      "zh": "租下这套房子",
+      "who": "the landlord of this apartment",
+      "goal": "I want to rent this place. Show me the rooms, tell me the rent and the rules, and let me ask questions and bargain.",
+      "lang": {
+        "ja": {
+          "title": "この部屋を借りる"
+        },
+        "ko": {
+          "title": "이 집 빌리기"
+        }
+      }
+    },
+    {
+      "id": "lost",
+      "title": "I lost my keys",
+      "zh": "钥匙不见了",
+      "who": "my roommate",
+      "goal": "I am late and cannot find my keys. Help me look room by room and ask where I last had them.",
+      "lang": {
+        "ja": {
+          "title": "かぎが見つからない"
+        },
+        "ko": {
+          "title": "열쇠를 잃어버렸어요"
+        }
+      }
+    },
+    {
+      "id": "weekend",
+      "title": "A day at home",
+      "zh": "在家待一天",
+      "goal": "Talk about what I like to do at home on a free day: cooking, music, games, cleaning, sleeping in.",
+      "lang": {
+        "ja": {
+          "title": "家で過ごす一日"
+        },
+        "ko": {
+          "title": "집에서 보내는 하루"
+        }
+      }
+    }
+  ]
 }

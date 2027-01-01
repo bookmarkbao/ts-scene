@@ -153,7 +153,7 @@ async function open(id: string) {
     area = room?.id ?? ''
     stage.load(visible(pack))
     if (room && params.get('shot') !== 'clean') stage.goRoom(room, false)
-    renderTabs(); renderRooms(); viewButton(); count(); card(null); tasksButton(); syncTools()
+    renderTabs(); renderRooms(); viewButton(); count(); card(null); tasksButton(); syncTools(); talk?.newScene()
     $('.dock').hidden = false; fillLang()
   } catch (e) { if (n === turn) { toast(tr('场景没打开：{0}', (e as Error).message)); if (pack) renderTabs(); else $('#scenes .spin').remove() } }
   finally { clearTimeout(wait); if (n === turn) $('.loading').hidden = true }
@@ -428,6 +428,7 @@ function tap(t: Thing | null, event?: PointerEvent) {
 function touch(t: Thing | null) {
   taps.cancel()
   if (!t) { const x = held ?? stage.things.find(x => x.def.action?.type === 'sit' && x.on); if (x) act(x); else dismiss(); return }
+  if (talk?.tapped(t)) { stage.select(t); learn(t); if (t.def.action) act(t); else card(t); silence(); return }
   if (t.def.action) { stage.select(t); learn(t); act(t) } else showWord(t)
 }
 function setQuiet(on: boolean) {
@@ -435,7 +436,7 @@ function setQuiet(on: boolean) {
   quiet = on; localStorage.setItem('ts-scene.quiet', on ? 'on' : 'off')
   if (on) { closePopover(); closeSceneDrop(); closeRoomPop(); hideRoomTip(); $('.toast').hidden = true; if (game) stopPractice(); else if (quest.active) quest.click('stop'); else if (guide) dismiss() }
   quietButton(); talk?.quiet(); layout()
-  const said = mine.filter(e => e.k === 'say' || e.k === 'miss').length, n = new Set(mine.filter(e => e.w && e.ok !== 0).map(e => e.w)).size
+  const said = mine.filter(e => e.k === 'say' || e.k === 'miss' || e.k === 'chat').length, n = new Set(mine.filter(e => e.w && e.ok !== 0).map(e => e.w)).size
   if (said || n) toast(tr('刚才说了 {0} 句，碰到 {1} 个词', said, n), diary, false, tr('看记录'))
 }
 function quietButton() {
@@ -530,11 +531,11 @@ const quest = createQuest({
 function tasksButton() { const k = quest.any(); $('#tasks').hidden = !k; $('#tasks span').textContent = k === 'lessons' ? tr('小课堂') : tr('任务与课堂') }
 /* ---------- 说英语 ---------- */
 talk = createTalk({
-  things: words, area: () => area, rooms: () => pack?.rooms ?? [], current: () => current, held: () => held, box, perform, quest, layout, goRoom(r) { dismiss(); enterRoom(r) }, busy: () => !!game || !!guide, quiet: () => quiet, log: note,
-  present(t, run, closeUp = false) {
+  things: words, area: () => area, rooms: () => pack?.rooms ?? [], current: () => current, held: () => held, rests: (list) => stage.rests(list), box, perform, quest, layout, goRoom(r) { dismiss(); enterRoom(r) }, setView(to) { setView(to); if (to === 'orbit') { dismiss(); overview() } }, scene: () => ({ title: pack?.title ?? '', walk: stage.mode === 'walk', talks: pack?.talks ?? [], missions: pack?.missions ?? [] }), busy: () => !!game || !!guide, quiet: () => quiet, log: note,
+  present(t, run, closeUp = false, mute = false) {
     const sit = !closeUp && t.def.action?.type === 'sit', far = !!box(t) || !!t.item?.room && t.item.room !== area
     reveal(t); if (t.item?.room) enter(t.item.room); if (!sit && held !== t && (closeUp || far)) focus(t)
-    stage.select(t); learn(t); const say = run(); card(t, say); speak(say)
+    stage.select(t); learn(t); const say = run(); card(t, say); if (!mute) speak(say)
     if (sit || held === t) return
     const p = stage.project(t), r = cardEl.getBoundingClientRect(); if (!p.visible || (p.x < r.right && p.x > r.left && p.y > r.top)) focus(t)
   },
@@ -749,6 +750,7 @@ $('#tool-menu').onclick = e => {
     ${DEV && agent?.hasLogs() ? `<button role="menuitem" data-pop="logs">${icon('log')}<span><b>Agent 日志</b></span></button>` : ''}
     ${hiddenCount ? `<button role="menuitem" data-pop="gone">${icon('eyeoff')}<span><b>已隐藏物件</b><small>${hiddenCount} 个可恢复</small></span></button>` : ''}
     <button role="menuitem" data-pop="diary">${icon('log')}<span><b>${tr('学习记录')}</b><small>${tr('说过、点过、答过的都在')}</small></span></button>
+    ${SERVER ? `<button role="menuitem" data-pop="chat">${icon('chat')}<span><b>${tr('聊一聊')}</b><small>${tr('和它用英语聊这个场景')}</small></span></button>` : ''}
     <button role="menuitem" data-pop="plaza">${icon('globe')}<span><b>${tr('场景广场')}</b><small>${tr('看看别人做的，装上就能学')}</small></span></button>
     <button role="menuitem" data-pop="share">${icon('out')}<span><b>${tr('分享这个场景')}</b><small>${tr('你改过的也一起带上')}</small></span></button>
     <button role="menuitem" data-pop="store">${icon('cube')}<span><b>${tr('模型中心')}</b><small>${tr('下载 3D 模型和语音')}</small></span></button>
@@ -765,6 +767,7 @@ $('.popover').onclick = e => {
   if (what === 'admin') location.href = scenes[sceneId]?.here ? 'admin.html' : `admin.html#${sceneId}`
   else if (what === 'store') location.href = 'store.html'
   else if (what === 'plaza') location.href = 'plaza.html'
+  else if (what === 'chat') { if (!quiet) setQuiet(true); talk?.topics() }
   else if (what === 'share') void share()
   else if (what === 'diary') diary()
   else if (what === 'mic') pickMic()
@@ -971,9 +974,13 @@ function sheetButton(e: KeyboardEvent, typing: boolean) {
 function press(e: KeyboardEvent) {
   const el = e.target as HTMLElement, typing = !!el.closest?.('input, textarea, select'), on = document.activeElement as HTMLElement | null
   if (tabbing && (e.code === 'Space' || e.key === 'Enter') && on?.matches('button, a')) return
-  if ($('.sheet').hidden) { const c = typing ? null : isVoiceKey(e, quiet) ? 'talk' : commandOf(e, stage.mode === 'walk'); if (!c) return; e.preventDefault(); on?.blur(); run(c); if (!cardEl.hidden) $('.tip').hidden = true }
+  if ($('.sheet').hidden) { const c = typing ? null : isVoiceKey(e, quiet) ? 'talk' : commandOf(e, stage.mode === 'walk'); if (!c) return; e.preventDefault(); on?.blur(); if (c === 'talk' && !game && !guide && talk?.press()) { spoke = e.code; return } run(c); if (!cardEl.hidden) $('.tip').hidden = true }
   else { const b = sheetButton(e, typing); if (!b) return; e.preventDefault(); b.click() }
 }
+/** 语音键还按着。松开就把这句发出去，按得短就接着直接说 */
+let spoke = ''
+addEventListener('keyup', e => { if (spoke && e.code === spoke) { spoke = ''; talk?.release() } })
+addEventListener('blur', () => { if (spoke) { spoke = ''; talk?.release() } })
 addEventListener('keydown', e => {
   if (catchKey(e)) return
   trapFocus(e)

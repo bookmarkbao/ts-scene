@@ -4,6 +4,7 @@ import { createServer } from 'node:http'
 import path from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { sendAudio } from './common.mjs'
+import { createChat } from './chat.mjs'
 import { createDiary } from './diary.mjs'
 import { createDub } from './dub.mjs'
 import { createModels } from './models.mjs'
@@ -17,7 +18,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; ch
 const builtin = [here, path.join(here, '..')].find((d) => fs.existsSync(path.join(d, 'content/scenes')))
 const scenes = createScenes({ builtin, data: path.join(data, 'scenes'), dub: () => dub }), dub = createDub(data, scenes.lines, { builtin: () => voices })
 const models = createModels(data, { pack: (id) => { const f = path.join(web, 'packs', `${id}.pack`); return /^[a-z0-9-]+$/.test(id) && fs.existsSync(f) ? fs.readFileSync(f) : null } })
-const diary = createDiary(data), plaza = createPlaza(data)
+const diary = createDiary(data), plaza = createPlaza(data), chat = createChat(dub)
 /** 自带的配音，跟着页面一起打包的 */
 const voices = (() => { try { return JSON.parse(fs.readFileSync(path.join(web, 'voices/index.json'), 'utf8')).map((v) => v.id) } catch { return [] } })()
 /** 在外面用手机流量打开时，压缩过的能快好几倍。文件变了才重新压 */
@@ -32,6 +33,7 @@ const server = createServer((req, res) => {
   if (url.pathname === '/api/scenes' || url.pathname.startsWith('/api/scenes/')) return scenes.handle(req, res, account(req))
   if (url.pathname === '/api/models' || url.pathname.startsWith('/api/models/')) return models.handle(req, res, account(req))
   if (url.pathname === '/api/plaza' || url.pathname.startsWith('/api/plaza/')) return plaza.handle(req, res, account(req))
+  if (url.pathname === '/api/chat') return chat.handle(req, res, account(req))
   if (url.pathname === '/api/diary') return diary.handle(req, res, account(req))
   if (scenes.serve(req, res, url)) return
   let f; try { f = path.join(web, path.normalize(decodeURIComponent(url.pathname))) } catch { return res.writeHead(400).end() }

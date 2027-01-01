@@ -195,6 +195,12 @@ export function createDub(dir, lines, { builtin = () => [], synth = { speak, clo
     /** 这个账号正在用的那套；用系统朗读时没有 */
     chosen: (account) => sets.get(usingOf(account)) ?? null,
     bundle,
+    /** 聊天时谁来说：指定的那套，不然是正在用的。念完不存 */
+    partner({ account, voice }) {
+      const s = sets.get(voice) ?? sets.get(usingOf(account)); if (!s) return null
+      return { name: [s.voice.name, s.voice.zh].find((n) => /^[A-Za-z][A-Za-z .'-]*$/.test(n ?? '')) ?? '', about: s.voice.tagline ?? '', say: async (text, signal) => (await synth.speak(spoken(text), await voiceData(s), 2, signal)).mp3 }
+    },
+    voices: () => order().map((s) => ({ id: s.id, name: s.name, avatar: fs.existsSync(file(s.id, 'avatar.jpg')) })),
     have: (s, keys) => keys.filter((k) => s.index[k]).length,
     idle: async () => { while (working) await new Promise((r) => setTimeout(r, 5)) },
   }

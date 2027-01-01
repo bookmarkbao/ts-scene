@@ -75,33 +75,37 @@ export async function voiceToShare(): Promise<{ name: string; clips: (keys: Set<
 
 // 一直用同一个播放器：iPhone 上点过一次之后，它才能在没有点击时接着出声
 const player = new Audio()
-let turn = 0, clip = '', /** 配音服务上次没回应是什么时候 */ slow = 0
+let turn = 0, /** 放完了叫谁 */ ended: (() => void) | null = null, clip = '', /** 配音服务上次没回应是什么时候 */ slow = 0
 export function silence() {
   turn++
   player.pause(); if (clip) { URL.revokeObjectURL(clip); clip = '' }
   if ('speechSynthesis' in window) speechSynthesis.cancel()
+  const e = ended; ended = null; e?.()
 }
-function tts(text: string) {
-  if (!('speechSynthesis' in window)) return toast(SERVER ? tr('这里不能朗读，请到「…」里的「配音」配一套') : tr('这个浏览器不能朗读，请换 Chrome、Edge 或 Safari 打开'))
+function tts(text: string, done = () => {}) {
+  if (!('speechSynthesis' in window)) return done(), toast(SERVER ? tr('这里不能朗读，请到「…」里的「配音」配一套') : tr('这个浏览器不能朗读，请换 Chrome、Edge 或 Safari 打开'))
   const n = turn, u = new SpeechSynthesisUtterance(text)
   u.lang = 'en-US'; u.rate = 0.9
+  u.onend = done
   u.onerror = e => {
+    done()
     if (n !== turn || e.error === 'canceled' || e.error === 'interrupted') return
     toast(e.error === 'not-allowed' ? tr('点喇叭播放英语') : tr('朗读失败，请检查设备的英语语音设置'))
   }
   speechSynthesis.speak(u)
 }
 /** 放一个声音文件；放不出来就换 next。切换单词后忽略旧请求 */
-function play(url: string, next: () => void, wait = 7000) {
+function play(url: string, next: () => void, wait = 7000, done: (() => void) | null = null) {
   const n = turn; let over = false
   const fail = (e?: unknown) => {
     if (over || n !== turn) return
     over = true; clearTimeout(timer); player.pause()
-    if ((e as Error)?.name === 'NotAllowedError') toast(tr('点喇叭播放英语')); else next()
+    if ((e as Error)?.name === 'NotAllowedError') { toast(tr('点喇叭播放英语')); done?.() } else next()
   }
   // 现配一句不到一秒，等太久就别等了
   const timer = window.setTimeout(fail, wait)
   player.onplaying = () => clearTimeout(timer)
+  player.onended = done
   player.onerror = () => fail()
   player.src = url
   player.play().catch(fail)
@@ -118,5 +122,20 @@ function say(text: string, audio?: string) {
   const local = (next: () => void) => void (mine ? file(`s:${author!.id}/voice/${key}`) : voiceClip(using, key)).then((b) => { if (n !== turn) return; if (!b) return next(); clip = URL.createObjectURL(new Blob([b], { type: 'audio/mpeg' })); play(clip, next) })
   if (!mine && stale.has(using) && navigator.onLine) net(); else local(net)
 }
+/** 聊天时放一句，放完或者被打断了才返回。没有声音就在这台设备上念 */
+export function voice(text: string, mp3: Blob | null): Promise<void> {
+  silence(); const n = turn
+  return new Promise((ok) => {
+    // 有的浏览器念完了不说一声，到点就当念完了
+    const late = window.setTimeout(() => done(), 9000 + text.length * 250)
+    ended = () => { clearTimeout(late); ok() }; const done = () => { if (n === turn) { const e = ended; ended = null; e?.() } }, system = () => tts(text, done)
+    const from = (b: Blob, next: () => void) => { if (clip) URL.revokeObjectURL(clip); clip = URL.createObjectURL(b); play(clip, next, 7000, done) }
+    const small = () => void utter(text).then((b) => { if (n !== turn) return; if (b) from(b, system); else system() })
+    if (mp3) from(mp3, small); else small()
+  })
+}
+/** iPhone 上要在点按里先放过一次，后面才能自己出声 */
+let opened = false
+export function unlock() { if (opened || !player.paused) return; opened = true; player.src = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA=='; player.onended = player.onerror = null; player.play().catch(() => { opened = false }) }
 export const speakWord = (def: ObjectDef) => say(def.word, def.audio)
 export const speak = (text: string) => say(text)

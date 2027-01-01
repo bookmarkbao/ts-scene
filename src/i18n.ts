@@ -19,7 +19,7 @@ const pick = <K extends string>(o: { lang?: Lang<K> }, k: K) => o.lang?.[lang]?.
 export function localize(s: SceneDef & { objects: Record<string, ObjectDef>; missions?: Mission[] }) {
   if (lang === 'zh') return false
   let lack = false; const get = <K extends string>(o: { lang?: Lang<K> }, k: K) => { const v = pick(o, k); if (!v) lack = true; return v }
-  s.zh = get(s, 'title'); for (const r of s.rooms ?? []) r.zh = get(r, 'title')
+  s.zh = get(s, 'title'); for (const r of s.rooms ?? []) r.zh = get(r, 'title'); for (const t of s.talks ?? []) t.zh = get(t, 'title')
   for (const o of Object.values(s.objects)) if (!o.fixed) { o.zh = get(o, 'word'); o.example = { ...o.example, zh: get(o, 'example') } }
   for (const m of s.missions ?? []) { m.zh = get(m, 'title'); for (const x of m.steps) { x.zh = get(x, 'say'); x.doneZh = get(x, 'done') } }
   return lack

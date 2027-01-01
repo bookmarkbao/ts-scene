@@ -31,7 +31,7 @@ export function nearest(text: string, names: string[], least = 0.68) {
 /** 场景里的一件东西。label 是动作的说法：[没开时, 开着时] */
 export interface Known { word: string; aliases?: string[]; type?: 'toggle' | 'open' | 'pick' | 'do' | 'sit'; label?: string[] }
 /** i 是第几件东西，room 是第几个房间 */
-export type Wish = { do: 'act'; i: number; want: 'on' | 'off' } | { do: 'wrong' | 'find' | 'name'; i: number } | { do: 'go'; room: number } | { do: 'what' | 'stand' | 'drop' | 'help' | 'hello' | 'thanks' | 'lost' }
+export type Wish = { do: 'act'; i: number; want: 'on' | 'off' } | { do: 'wrong' | 'find' | 'name'; i: number } | { do: 'go'; room: number } | { do: 'view'; to: 'walk' | 'orbit' } | { do: 'what' | 'stand' | 'drop' | 'help' | 'hello' | 'thanks' | 'lost' }
 
 /** 对着它能说的整句话：Turn on the lamp、Pick up the cup。没有动作的返回空 */
 export function phrase(k: Known, on = false): string {
@@ -51,6 +51,9 @@ const VERBS: [RegExp, 'on' | 'off' | 'find' | 'go', number][] = [
   [/^(?:where is|where are|where's|wheres|find|look for|look at|show me|point to|is there|are there|can you see|i can see|i see|do you have) (.+)$/, 'find', 0],
   [/^(?:go|walk|come|move|run|get|take me|let's go|lets go)(?: back)?(?: to| into| in| out to)? (.+)$/, 'go', 0], [/^enter (.+)$/, 'go', 0],
 ]
+/** 换看法：从上面看，或者走进去。聊天模型听写出来的可能是中文 */
+const WALK = /^(?:(?:go |switch |change )?(?:to |into )?(?:the )?(?:walk|walking|first person|footprint|inside)(?: mode| view)|(?:let me |let's |let us |we )?(?:walk|look|go|step|come) (?:around |in |inside )?(?:around|in|inside)(?: here| (?:the |this )?(?:room|house|place|scene))?|walk)$/
+const ABOVE = /^(?:(?:go |switch |change )?(?:to |into )?(?:the )?(?:overview|bird'?s eye|birds eye|top|top down|overhead)(?: mode| view)?|(?:show me |see |look at |i want to see |view )?(?:(?:the )?(?:whole|entire) (?:room|house|place|scene|kitchen)|everything|it all)(?: from (?:above|the top|up there))?|(?:look |view |see it |see |show me )?(?:down )?from (?:above|the top)|zoom out|go (?:back )?up|step (?:back|out)(?: outside)?)$/
 const HEADS = ['open', 'close', 'turn on', 'turn off', 'pick up', 'put back', 'take', 'sit on', 'where is', 'find', 'go to', 'show me']
 const IT = /^(?:it|this|that|them|these|those|this one|that one|this thing|that thing)$/
 const bare = (s: string) => s.replace(/\b(?:the|a|an|my|your|our|some|please|now|too)\b/g, ' ').replace(/\s+/g, ' ').trim()
@@ -77,8 +80,9 @@ export function understand(text: string, things: Known[], rooms: string[], it = 
   }
   const room = (s: string) => { const w = bare(s), same = rooms.findIndex((r) => plain(r) === w); if (same >= 0) return same; const first = rooms.findIndex((r) => plain(r).replace(/ \d+$/, '') === w); return first >= 0 ? first : nearest(w, rooms, 0.7) }
 
+  if (/足迹|走进去|走动|第一人称/.test(text)) return { do: 'view', to: 'walk' }; if (/俯[瞰视]|鸟瞰|全景|从上面看/.test(text)) return { do: 'view', to: 'orbit' }
   let t = plain(text); if (!t) return { do: 'lost' }
-  for (let was = ''; was !== t;) { was = t; t = t.replace(/^(?:please|ok|okay|hey|um|uh|well|so|now|and|then|just|can you|could you|will you|would you|can i|may i|i want to|i'd like to|i would like to|let me|let's|lets|i will|i'll|i am going to|i'm going to)\s+(?=\S)/, '').replace(/\s+(?:please|now|for me|thanks|thank you)$/, '') }
+  for (let was = ''; was !== t;) { was = t; t = t.replace(/^(?:please|ok|okay|hey|um|uh|well|so|now|and|then|just|can you|could you|will you|would you|can i|can we|may i|i want to|i'd like to|i would like to|let me|let's|lets|i will|i'll|i am going to|i'm going to)\s+(?=\S)/, '').replace(/\s+(?:please|now|for me|thanks|thank you)$/, '') }
   if (/^(?:hello|hi|hey|good (?:morning|afternoon|evening))(?: there)?$/.test(t)) return { do: 'hello' }
   if (/^(?:thanks|thank you)(?: very much| so much)?$/.test(t) && !things.some((k) => k.label?.some((l) => plain(l).endsWith('thank you')))) return { do: 'thanks' }
   if (/^(?:help|help me|what can i (?:say|do))$/.test(t)) return { do: 'help' }
@@ -86,6 +90,8 @@ export function understand(text: string, things: Known[], rooms: string[], it = 
   if (/^(?:stand|get) up$/.test(t)) return { do: 'stand' }
   if (/^(?:put|drop) (?:it|this|that|them)(?: down| back| away)?$|^(?:put (?:down|back|away)|drop)(?: it)?$/.test(t)) return { do: 'drop' }
   if (/^sit(?: down)?$/.test(t)) { const i = things.findIndex((k) => k.type === 'sit'); if (i >= 0) return { do: 'act', i, want: 'on' } }
+
+  if (WALK.test(t)) return { do: 'view', to: 'walk' }; if (ABOVE.test(t)) return { do: 'view', to: 'orbit' }
 
   // 动作自己的说法：Roll the die、Make the bed、Order a coffee
   const said: { i: number; want: 'on' | 'off'; s: string }[] = []
@@ -127,7 +133,7 @@ export const thisIs = (word: string) => plural(word) ? `These are the ${word}.` 
 export const roomIs = (title: string) => /\d$/.test(title) ? `This is ${title}.` : `This is the ${title.toLowerCase()}.`
 export const already = (word: string, k: Known, want: 'on' | 'off') => k.type === 'pick' ? want === 'on' ? `You already have the ${word}.` : `You don't have the ${word}.` : `The ${word} ${be(word)} already ${k.type === 'open' ? want === 'on' ? 'open' : 'closed' : want}.`
 /** 固定的几句，配音页也要列出来 */
-export const TALK = { lost: 'Sorry, say that again?', hello: 'Hello! Nice to meet you.', thanks: "You're welcome.", what: 'Tap something first, then ask me.', empty: 'Your hands are empty.', up: 'You are already standing.' }
+export const TALK = { lost: 'Sorry, say that again?', hello: 'Hello! Nice to meet you.', thanks: "You're welcome.", what: 'Tap something first, then ask me.', empty: 'Your hands are empty.', up: 'You are already standing.', walk: 'You are inside now. Take a look around.', above: 'Here is everything from above.' }
 
 /* ---------- 跟读 ---------- */
 const LIGHT = /^(?:a|an|the|of|to|is|are|in|on|and|my|it)$/

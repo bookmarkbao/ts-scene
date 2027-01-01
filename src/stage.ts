@@ -276,6 +276,16 @@ export class Stage {
   /** 拿起 / 放回：拿起的东西从场景里消失 */
   setHeld(t: Thing, held: boolean) { t.group.visible = !held; this.sun.shadow.needsUpdate = true; if (held) this.select(null); this.draw() }
   /** a 是不是在 b 里面（放在 b 顶上的不算） */
+  /** 每件东西放在谁上面：正好在它上半截、又落在它的范围里。几件都算就取最小的那件 */
+  rests(list: Thing[]) {
+    const all = list.map((t) => ({ t, b: new THREE.Box3().setFromObject(t.group) })), area = (b: THREE.Box3) => (b.max.x - b.min.x) * (b.max.z - b.min.z), out = new Map<Thing, Thing>()
+    for (const { t, b } of all) {
+      const x = (b.min.x + b.max.x) / 2, z = (b.min.z + b.max.z) / 2
+      const under = all.filter(({ t: o, b: u }) => o !== t && !o.def.fixed && area(u) > area(b) && x > u.min.x && x < u.max.x && z > u.min.z && z < u.max.z && b.min.y > 0.1 && b.min.y > (u.min.y + u.max.y) / 2 && b.min.y < u.max.y + 0.05).sort((p, q) => area(p.b) - area(q.b))[0]
+      if (under) out.set(t, under.t)
+    }
+    return out
+  }
   within(a: Thing, b: Thing) { return new THREE.Box3().setFromObject(b.group).containsPoint(new THREE.Box3().setFromObject(a.group).getCenter(new THREE.Vector3())) }
   /** 现在能不能看到这一类东西（窗外的只有走动时才有） */
   shown(t: Thing) { return t.group.visible && !(t.def.show && (t.def.show === 'walk') !== (this.mode === 'walk')) }

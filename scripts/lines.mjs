@@ -33,7 +33,7 @@ export function listLines(packs) {
       add('talk', thisIs(d.word), `这是${d.zh}。`)
     }
     for (const r of rooms.values()) add('talk', roomIs(r.title), `这是${r.zh}。`)
-    for (const [k, en] of Object.entries(TALK)) add('talk', en, { lost: '没听清，请再说一遍。', hello: '你好，很高兴认识你。', thanks: '不客气。', what: '先点一件东西，再问我。', empty: '你手里没有东西。', up: '你已经站着了。' }[k])
+    for (const [k, en] of Object.entries(TALK)) add('talk', en, { lost: '没听清，请再说一遍。', hello: '你好，很高兴认识你。', thanks: '不客气。', what: '先点一件东西，再问我。', empty: '你手里没有东西。', up: '你已经站着了。', walk: '你走进来了，四处看看。', above: '从上面看，全在这里。' }[k])
     const lessons = new Set(defs.map((d) => d.lesson).filter(Boolean))
     for (const id of lessons) for (const [en, zh] of lessonLines(id)) add('lesson', en, zh)
     if (lessons.size) { add('lesson', 'Try again.', '再试一次。'); add('lesson', 'Well done!', '做对了。') }

@@ -143,5 +143,67 @@
     "ko": {
       "title": "카페"
     }
-  }
+  },
+  "talks": [
+    {
+      "id": "order",
+      "title": "Order a coffee",
+      "zh": "点一杯咖啡",
+      "who": "the waiter in this small café",
+      "goal": "I am a customer who just walked in. Greet me, take my order for a drink and a cake, ask about size and milk, then tell me the price.",
+      "lang": {
+        "ja": {
+          "title": "コーヒーを注文する"
+        },
+        "ko": {
+          "title": "커피 주문하기"
+        }
+      }
+    },
+    {
+      "id": "outlet",
+      "title": "Borrow a charger",
+      "zh": "借充电线，找插座",
+      "who": "the waiter in this small café",
+      "goal": "My phone is dying. I need a charging cable and an outlet. Ask what phone I have and help me find a seat near the outlet.",
+      "lang": {
+        "ja": {
+          "title": "充電器を借りる"
+        },
+        "ko": {
+          "title": "충전기 빌리기"
+        }
+      }
+    },
+    {
+      "id": "wrong",
+      "title": "This is not what I ordered",
+      "zh": "上错了东西",
+      "who": "the waiter in this small café",
+      "goal": "You brought me the wrong order. I politely tell you. You are a little unsure at first, then you make it right.",
+      "lang": {
+        "ja": {
+          "title": "注文したものと違う"
+        },
+        "ko": {
+          "title": "주문한 것과 달라요"
+        }
+      }
+    },
+    {
+      "id": "friend",
+      "title": "Catch up with a friend",
+      "zh": "和老朋友叙旧",
+      "who": "my old friend, sitting with me in this café",
+      "goal": "We have not met for a year. Ask about my work, my family and my weekend, and tell me your news.",
+      "lang": {
+        "ja": {
+          "title": "久しぶりの友だちと話す"
+        },
+        "ko": {
+          "title": "오랜만에 만난 친구와 이야기하기"
+        }
+      }
+    }
+  ]
 }

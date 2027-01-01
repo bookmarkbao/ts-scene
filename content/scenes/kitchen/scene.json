@@ -128,5 +128,49 @@
     "ko": {
       "title": "주방"
     }
-  }
+  },
+  "talks": [
+    {
+      "id": "breakfast",
+      "title": "Make breakfast together",
+      "zh": "一起做早饭",
+      "goal": "We make an easy breakfast with the things in this kitchen, one step at a time. Ask me what to do next.",
+      "lang": {
+        "ja": {
+          "title": "一緒に朝ごはんを作る"
+        },
+        "ko": {
+          "title": "함께 아침 만들기"
+        }
+      }
+    },
+    {
+      "id": "shopping",
+      "title": "Write a shopping list",
+      "zh": "列一张购物单",
+      "goal": "We check what is here and what is missing, then make a shopping list. Ask how much and how many.",
+      "lang": {
+        "ja": {
+          "title": "買い物リストを作る"
+        },
+        "ko": {
+          "title": "장보기 목록 만들기"
+        }
+      }
+    },
+    {
+      "id": "food",
+      "title": "Food I love",
+      "zh": "聊聊爱吃的",
+      "goal": "Talk about food we love and hate, home cooking and food from my hometown.",
+      "lang": {
+        "ja": {
+          "title": "好きな食べ物"
+        },
+        "ko": {
+          "title": "좋아하는 음식"
+        }
+      }
+    }
+  ]
 }

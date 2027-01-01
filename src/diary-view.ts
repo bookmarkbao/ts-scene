@@ -5,8 +5,8 @@ import { lang, tk, tr } from './i18n.ts'
 import { SERVER, speak } from './speak'
 import { $, esc, icon, sheet, toast } from './ui'
 
-const NAME: Record<Kind, string> = { say: tk('说'), miss: tk('说'), read: tk('跟读'), tap: tk('动手'), word: tk('看词'), find: tk('找物'), task: tk('任务'), lesson: tk('课堂') }
-const FILTER = { all: () => true, mine: (e: Entry) => ['say', 'miss', 'read'].includes(e.k), wrong: (e: Entry) => e.ok === 0 }
+const NAME: Record<Kind, string> = { say: tk('说'), miss: tk('说'), read: tk('跟读'), tap: tk('动手'), word: tk('看词'), find: tk('找物'), task: tk('任务'), lesson: tk('课堂'), chat: tk('聊天') }
+const FILTER = { all: () => true, mine: (e: Entry) => ['say', 'miss', 'read', 'chat'].includes(e.k), wrong: (e: Entry) => e.ok === 0 }
 const DAY = 86_400_000, midnight = (at: number) => new Date(at).setHours(0, 0, 0, 0)
 function dayName(at: number) {
   const n = Math.round((midnight(Date.now()) - midnight(at)) / DAY), d = new Date(at)
@@ -22,13 +22,13 @@ function row(e: Entry) {
   else if (e.k === 'read') { if (!e.ok) { main = marked(e.en!, e.say); sub = tr('听成：{0}', e.say ?? '') } else sub = tr('每个词都听清了') }
   else if (e.k === 'tap') sub = word
   else if (e.k === 'word') { main = esc(e.w ?? ''); sub = e.zh ?? ''; play = e.w ?? '' }
-  else if (e.k === 'lesson') sub = e.say ?? ''
+  else if (e.k === 'lesson' || e.k === 'chat') sub = e.say ?? ''
   else sub = e.ok ? word : tr('答成了 {0}', e.say ?? '')
   const time = new Intl.DateTimeFormat(lang, { hour: '2-digit', minute: '2-digit', hour12: false }).format(e.at), how = e.k === 'say' && e.by !== 'voice' ? e.by === 'type' ? tr('打字') : tr('点例句') : tr(NAME[e.k])
   return `<li class="${e.ok === 0 ? 'no' : e.ok ? 'yes' : ''}"><time>${time}</time><button ${play ? `data-play="${esc(play)}"` : 'disabled'}><small class="how">${how}</small><b lang="en">${main}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</button>${e.ok === undefined ? '' : `<i role="img" aria-label="${e.ok ? tr('对') : tr('不对')}">${icon(e.ok ? 'check' : 'close')}</i>`}</li>`
 }
 function section(day: number, list: Entry[], shown: Entry[], find: (w: string) => string | undefined) {
-  const said = list.filter((e) => e.k === 'say' && e.by !== 'try' || e.k === 'miss'), good = said.filter((e) => e.ok).length, words = new Map<string, string>(); for (const e of [...list].reverse()) if (e.w && e.ok !== 0) words.set(e.w, e.zh ?? '')
+  const said = list.filter((e) => e.k === 'say' && e.by !== 'try' || e.k === 'miss' || e.k === 'chat'), good = said.filter((e) => e.ok || e.k === 'chat').length, words = new Map<string, string>(); for (const e of [...list].reverse()) if (e.w && e.ok !== 0) words.set(e.w, e.zh ?? '')
   const wrong = list.filter((e) => e.ok === 0).length, facts = [said.length && tr('说了 {0} 句，听懂 {1} 句', said.length, good), words.size && tr('学了 {0} 个词', words.size), wrong && tr('{0} 次没做对', wrong)].filter(Boolean).join(' · ')
   const chips = [...words].map(([w, zh]) => { const id = find(w); return `<button ${id ? `data-go="${esc(id)}"` : `data-play="${esc(w)}"`}><b lang="en">${esc(w)}</b>${zh ? ` ${esc(zh)}` : ''}</button>` })
   return `<section><h4>${dayName(day)}</h4><p class="lead">${facts}</p>${chips.length ? `<div class="learned">${chips.join('')}</div>` : ''}<ol>${shown.map(row).join('')}</ol></section>`
