@@ -16,6 +16,10 @@
 - 内容变化走热更新，由 `src/main.ts` 的 `update` 原地换上，不整页刷新。
 - 隐藏的物件和场景写 `"hidden": true`；删掉的场景移到 `.agent/trash/`。
 - 任务在 `content/scenes/<id>/missions.json`（可以没有），玩法在 `src/missions.ts`。小课堂在 `src/lessons.ts`，点开才加载；物件写 `"lesson": "time"` 就能从它进入，可用的见 `scripts/lib.mjs` 的 `LESSONS`。
+- 玩一玩（启蒙、进阶、口语三个阶段）：`src/play-rules.ts` 定有哪些玩法、出什么题、说的算不算对（只算，测试直接用），`src/play.ts` 是一轮怎么走和弹层，`src/spot.ts` 是单词从场景飞到屏幕中间的效果（只在那两秒画），`src/cheer.ts` 是礼花、星星和弹出的字，`src/sfx.ts` 是音效。练的时候 `src/main.ts` 的 `busy()` 为真，平时的点选、跟学都让开。
+- 搭房间在 `src/puzzle.ts`，不算闯关：没有星星，不喊 Yes、不放光，整个房间搭完才算完，搭到哪记在浏览器的 `ts-scene.rooms`（几种搭法共用）。搭法有拖一拖（默认）、点一点、读一读，各分简单和进阶，记在 `ts-scene.build`；哪一种都要有「帮我放」，不能让人卡在一件上。右边那列的上下翻和拖出来都由它自己判断（`touch-action: none`），交给浏览器的话平板上斜着拖不出来。谁垫着谁不能绕圈，由 `untie` 保证。先后顺序、分组、多近算放对在 `src/play-rules.ts`；东西飞过去、跟着手走在 `src/hand.ts`（只在动的时候画），亮出位置是 `Stage.want`。它只是把东西设成不显示，退出一定要放回来，为它打开的柜子也要关上。
+- 练习主题写在 `scene.json` 的 `plays`，检查在 `scripts/verify.mjs` 的 `playErrors`；让 Agent 做主题是 `play` 类任务，工具是 `scene_plays_save`。
+- 音效默认合成，`.models/sfx/` 里有 mp3 就用文件（`scripts/sfx.mjs`）。来历不清的声音不能进版本库。
 - **所有物件先找现成的 3D 模型，不得已才自己做。** 本地模型库在 `.models/`（不进版本库），`npm run models` 下载和重建，`npm run models -- search <英文>` 搜索；来源清单和近义词在 `scripts/models.mjs`，加新的模型包就在 `SOURCES` 里加一条。场景里用到的模型会复制到场景的 `models/`。
 - 换模型：`replaceObject`、`importModel`、`revertObject` 都在 `scripts/lib.mjs`，旧版本留在 `.agent/history/<场景>/<物件>/`。`scripts/glb.mjs` 读 `.glb` 的尺寸，`src/models.ts` 负责显示，用到才加载。
 - 模型中心：页面是 `store.html` 和 `src/store/`，后台是 `server/models.mjs`。模型包由 `scripts/packs.mjs` 从 `.models/` 打，语音包由 `server/dub.mjs` 的 `device` 打，都是 `server/bin.mjs` 的 `.pack` 格式。下载的存在浏览器的 IndexedDB（`src/store/device.ts`）。

@@ -10,6 +10,10 @@ import { LANGS, nameOf, setLang } from './lang'
 import { distinct, Round, sample, shuffle, wid } from './learning'
 import { fetchMini, miniReady } from './mouth'
 import { createQuest, LESSONS } from './missions'
+import { confetti } from './cheer'
+import { createPlay } from './play'
+import { ideas } from './play-rules'
+import { readySfx, sfx } from './sfx'
 import { loadDub, sceneVoice, sceneVoiceOn, SERVER, setSceneVoice, silence, speak, speakWord, useDub, useScene } from './speak'
 import { Stage } from './stage'
 import { offline } from './store/offline'
@@ -70,6 +74,7 @@ $('#app').innerHTML = `
 <section class="card" hidden aria-live="polite"></section>
 <div class="dock" hidden>
   <p id="intro">${tr('单击听词，双击开关，拖动看四周')}<span class="keyed">${tr('，按 ? 看快捷键')}</span></p>
+  <button id="play">${icon('star')}<span>${tr('玩一玩')}</span><b class="sum" hidden></b>${kbd('5')}</button>
   <nav class="bar" aria-label="${tr('学习')}">
     <button id="study">${icon('book')}<span>${tr('学 5 个词')}</span>${kbd('1')}</button>
     <button id="words"><span class="ring-wrap"><svg class="ring" viewBox="0 0 24 24" aria-hidden="true"><circle class="track" cx="12" cy="12" r="9"/><circle class="fill" cx="12" cy="12" r="9" pathLength="100"/></svg><b></b></span><span>${tr('单词本')}</span>${kbd('/')}</button>
@@ -83,14 +88,16 @@ ${FRAME}`
 
 const stage = new Stage($('#stage'), {
   onTap: tap, onCancelTap: cancelTap, onRoom: enter, onCamera: () => labels.refresh(),
-  onStep: () => { cancelTap(); if (current && !game && !quest.active && !guide) { stage.select(null); card(null) } },
-  onHover: t => { pointed = t; const tip = $('.tip'); tip.hidden = !t || !!game || quest.active; if (t) tip.textContent = t.def.word },
+  onStep: () => { cancelTap(); if (current && !busy() && !guide) { stage.select(null); card(null) } },
+  onHover: t => { pointed = t; const tip = $('.tip'); tip.hidden = !t || busy(); if (t) tip.textContent = t.def.word },
 })
+/** 正在练：听音找物、情景任务、玩一玩，随便哪一个 */
+const busy = () => !!game || quest.active || play.active
 stage.setHighlight(highlight)
 const words = () => stage.things.filter(t => !t.def.fixed)
 const nearby = () => words().filter(t => !area || t.item?.room === area)
 const labels = createLabels(stage, $('#labels'), () => {
-  if (!tags || game || quest.active || !pack) return []
+  if (!tags || busy() || !pack) return []
   if (current) return zoomed ? [] : [current]
   if (stage.mode === 'walk' || (pack.rooms?.length && !area)) return []
   return nearby().filter(t => !t.def.far).sort((a, b) => Number(seen.has(wid(a))) - Number(seen.has(wid(b))))
@@ -126,11 +133,12 @@ function layout() {
   const roomsRect = $('.rooms').getBoundingClientRect()
   const top = ($('.rooms').hidden || roomsRect.height === 0 ? $('.top') : $('.rooms')).getBoundingClientRect().bottom
   const bottom = $('#stage').clientHeight - cardEl.getBoundingClientRect().top
-  const reframe = active && (zoomed || game || quest.active || guide)
-  stage.frameOffset(reframe && side ? -(cardEl.offsetWidth / 2 + 12) : 0, reframe && !side ? (bottom - top) / 2 : 0)
+  const reframe = active && (zoomed || busy() || guide)
+  const tray = document.querySelector<HTMLElement>('.tray:not([hidden])'), right = tray ? tray.offsetWidth / 2 + 6 : 0 // 搭房间时右边有一列东西，场景往左让
+  stage.frameOffset(reframe ? right - (side ? cardEl.offsetWidth / 2 + 12 : 0) : 0, reframe && !side ? (bottom - top) / 2 : 0)
   $('#app').style.setProperty('--card-height', cardEl.offsetHeight + 'px')
   const hand = $('#held')
-  hand.hidden = quiet || !held || !!game || quest.active || held === current
+  hand.hidden = quiet || !held || busy() || held === current
   if (held) hand.textContent = tr('放回{0}', held.def.zh || held.def.word)
   if (!matchMedia('(min-width: 960px)').matches) { closeSceneDrop(); closeRoomPop(); hideRoomTip() }
   else if (!$('.room-pop').hidden) positionRoomPop()
@@ -147,7 +155,7 @@ async function open(id: string) {
   $('.loading').innerHTML = `<i class="spin"></i>${tr('正在打开「{0}」', esc(zh || title))}`
   try {
     const [p] = await Promise.all([loadScene(id, scenes[id].v), useScene(id)]); if (n !== turn) return
-    closeSheet(); closeSceneDrop(); closePopover(); closeRoomPop(); hideRoomTip(); silence(); quest.stop(); game = guide = null; held = current = null; zoomed = false
+    closeSheet(); closeSceneDrop(); closePopover(); closeRoomPop(); hideRoomTip(); silence(); quest.stop(); play.stop(); game = guide = null; held = current = null; zoomed = false
     pack = p; sceneId = id; if (!shot) localStorage.setItem('ts-scene.last', id)
     const room = pack.rooms?.[0]
     area = room?.id ?? ''
@@ -168,6 +176,7 @@ async function update(ids: string[]) {
   if (!scenes[sceneId] || scenes[sceneId].hidden) { await open(shown()[0][0]); return }
   if (!ids.includes(sceneId)) { renderTabs(); return }
   const n = ++turn, p = await loadScene(sceneId, scenes[sceneId].v); if (n !== turn) return
+  play.refresh()
   const was = new Map(stage.things.map((t) => [t.id, JSON.stringify(t.def)])), before = new Set(stage.things.map(place)), on = new Map(stage.things.map((t) => [place(t), t.on])), cur = current, hand = held
   pack = p; stage.load(visible(pack), true); renderTabs(); renderRooms(); count()
   const find = (t: Thing | null) => t && (stage.things.find((x) => place(x) === place(t)) ?? null)
@@ -344,7 +353,7 @@ function viewButton() {
 function setView(m: 'orbit' | 'walk') {
   if (m === stage.mode) return
   const room = pack.rooms?.find(r => r.id === area)
-  if (!game && !quest.active) { guide = null; zoomed = false; stage.select(null); card(null) }
+  if (!busy()) { guide = null; zoomed = false; stage.select(null); card(null) }
   stage.setMode(m)
   if (room) enterRoom(room)
   viewButton()
@@ -409,6 +418,7 @@ function tap(t: Thing | null, event?: PointerEvent) {
   $('.tip').hidden = true
   if (game) { if (t) answer(t); return }
   if (quest.active) { if (t) quest.tap(t); return }
+  if (play.active) { if (t) play.tap(t); return }
   if (guide) {
     if (t && t === current) speakWord(t.def)
     else if (t) toast(tr('跟学中，关闭词卡可自由探索'))
@@ -434,7 +444,7 @@ function touch(t: Thing | null) {
 function setQuiet(on: boolean) {
   const mine = quiet && !on ? since(quietAt) : []; quietAt = Date.now()
   quiet = on; localStorage.setItem('ts-scene.quiet', on ? 'on' : 'off')
-  if (on) { closePopover(); closeSceneDrop(); closeRoomPop(); hideRoomTip(); $('.toast').hidden = true; if (game) stopPractice(); else if (quest.active) quest.click('stop'); else if (guide) dismiss() }
+  if (on) { closePopover(); closeSceneDrop(); closeRoomPop(); hideRoomTip(); $('.toast').hidden = true; if (game) stopPractice(); else if (quest.active) quest.click('stop'); else if (play.active) play.click('stop'); else if (guide) dismiss() }
   quietButton(); talk?.quiet(); layout()
   const said = mine.filter(e => e.k === 'say' || e.k === 'miss' || e.k === 'chat').length, n = new Set(mine.filter(e => e.w && e.ok !== 0).map(e => e.w)).size
   if (said || n) toast(tr('刚才说了 {0} 句，碰到 {1} 个词', said, n), diary, false, tr('看记录'))
@@ -479,8 +489,9 @@ function card(t: Thing | null, note = '') {
   layout()
 }
 cardEl.onclick = e => {
-  const what = (e.target as HTMLElement).closest<HTMLElement>('[data-do]')?.dataset.do
+  const hit = (e.target as HTMLElement).closest<HTMLElement>('[data-do]'), what = hit?.dataset.do
   if (!what) return
+  if (play.active) return what === 'talk' ? talk?.open() : play.click(what, Number(hit.dataset.i ?? -1))
   if (game) return gameClick(what)
   if (quest.active) return what === 'talk' ? talk?.open() : quest.click(what)
   const t = current; if (!t) return
@@ -528,10 +539,18 @@ const quest = createQuest({
   mark: labels.mark, layout, log: note,
   room: (t) => pack.rooms?.find((r) => r.id === t.item?.room), clear() { putBack(); game = guide = null; stage.select(null); card(null) },
 })
+/* ---------- 玩一玩 ---------- */
+const play = createPlay({
+  stage, scene: () => sceneId, plays: () => pack.plays ?? [], things: words, near: () => shuffle(distinct(inView())), area: () => area, rooms: () => pack.rooms ?? [], goRoom: enterRoom, overview, focus, box, reveal, perform, learn,
+  mark: labels.mark, layout, log: note, clear() { if (quest.active) quest.stop(); putBack(); game = guide = null; stage.select(null); card(null) },
+  bar: (show) => show ? talk?.show() : talk?.close(), listen: async (o) => talk?.listen(o), chat() { if (SERVER) { if (!quiet) setQuiet(true); talk?.topics() } else talk?.open() },
+  ...(DEV ? { make: (l) => agent?.theme(l) } : {}),
+})
+$('#play').onclick = () => play.open()
 function tasksButton() { const k = quest.any(); $('#tasks').hidden = !k; $('#tasks span').textContent = k === 'lessons' ? tr('小课堂') : tr('任务与课堂') }
 /* ---------- 说英语 ---------- */
 talk = createTalk({
-  things: words, area: () => area, rooms: () => pack?.rooms ?? [], current: () => current, held: () => held, rests: (list) => stage.rests(list), box, perform, quest, layout, goRoom(r) { dismiss(); enterRoom(r) }, setView(to) { setView(to); if (to === 'orbit') { dismiss(); overview() } }, scene: () => ({ title: pack?.title ?? '', walk: stage.mode === 'walk', talks: pack?.talks ?? [], missions: pack?.missions ?? [] }), busy: () => !!game || !!guide, quiet: () => quiet, log: note,
+  things: words, area: () => area, rooms: () => pack?.rooms ?? [], current: () => current, held: () => held, rests: (list) => stage.rests(list), box, perform, quest, play, layout, goRoom(r) { dismiss(); enterRoom(r) }, setView(to) { setView(to); if (to === 'orbit') { dismiss(); overview() } }, scene: () => ({ title: pack?.title ?? '', walk: stage.mode === 'walk', talks: pack?.talks ?? [], missions: pack?.missions ?? [] }), busy: () => !!game || !!guide, quiet: () => quiet, log: note,
   present(t, run, closeUp = false, mute = false) {
     const sit = !closeUp && t.def.action?.type === 'sit', far = !!box(t) || !!t.item?.room && t.item.room !== area
     reveal(t); if (t.item?.room) enter(t.item.room); if (!sit && held !== t && (closeUp || far)) focus(t)
@@ -556,8 +575,8 @@ async function share() { try { await (await import('./plaza/share')).shareSheet(
 function diary() { void import('./diary-view').then(m => m.openDiary(w => words().find(t => t.def.word === w)?.id)) }
 
 /* ---------- 一组词先跟学，再用相同物件练听力 ---------- */
-function pool(study: boolean) {
-  putBack()
+/** 这个房间里看得见、没关在柜子里的；能直接点到的够五个，就只用它们 */
+function inView() {
   const items = nearby().filter(t => stage.shown(t) && !t.def.far && !box(t))
   // 优先选当前看得见、能直接点到的物件。全屋视角先按房间缩近再找。
   const visible: Thing[] = []
@@ -566,7 +585,11 @@ function pool(study: boolean) {
     if (p.visible && p.x > 12 && p.x < $('#stage').clientWidth - 12 && p.y > 112 && p.y < $('#stage').clientHeight - 98 && stage.pick(p.x, p.y, 0) === t) visible.push(t)
     if (visible.length >= 18) break
   }
-  const result = sample(distinct(visible).length >= 5 ? visible : items, seen, review, study)
+  return distinct(visible).length >= 5 ? visible : items
+}
+function pool(study: boolean) {
+  putBack()
+  const result = sample(inView(), seen, review, study)
   if (!result.length) toast(tr('这里暂时没有可练习的物件，换个房间试试'))
   return result
 }
@@ -574,7 +597,7 @@ $('#study').onclick = () => {
   const items = pool(true); if (!items.length) return
   guide = { items, index: 0 }; showWord(items[0], true)
 }
-$('#find').onclick = () => startGame(pool(false))
+$('#find').onclick = () => { readySfx(); startGame(pool(false)) }
 function startGame(items: Thing[]) {
   if (!items.length) return
   putBack(); guide = null; current = null
@@ -611,11 +634,12 @@ function answer(t: Thing) {
   if (correct === undefined) return
   remember(g); note({ k: 'find', en: `Find the ${g.target.def.word}.`, ...wordOf(g.target), ok: correct ? 1 : 0, ...(correct ? {} : { say: t.def.word }) })
   if (!correct) {
-    ask(tr('这是 {0}{1}，再试一次', `<b lang="en">${esc(t.def.word)}</b>`, aside(t.def.zh))); speakWord(t.def); return
+    ask(tr('这是 {0}{1}，再试一次', `<b lang="en">${esc(t.def.word)}</b>`, aside(t.def.zh))); sfx('wrong'); speakWord(t.def); return
   }
   labels.mark(null)
   learn(t); stage.flash(t); speak(`Yes! The ${t.def.word}.`)
   const retry = g.retry
+  if (g.last) { sfx(retry.length ? 'win' : 'best'); confetti() } else { sfx('right', g.index); confetti(true) }
   cardEl.className = 'card quest ok'
   cardEl.innerHTML = `<div class="head"><div><p>${g.last ? tr('本轮完成') : tr('找到了')} · ${g.index + 1} / ${g.items.length}</p><h2 lang="en">${esc(t.def.word)}</h2><p><i>${esc(t.def.ipa)}</i>${mean(t.def.zh)}</p></div><button class="round main" data-do="word" aria-label="${tr('听单词')}" title="${tr('听单词')}">${icon('speaker')}${kbd(tr('空格'))}</button><button class="round" data-do="stop" aria-label="${tr('退出练习')}">${icon('close')}</button></div>
     ${g.last ? `<p class="note">${retry.length ? tr('独立找到 {0} 个，还有 {1} 个待复习', g.items.length - retry.length, retry.length) : tr('独立找到 {0} 个，全部一次答对', g.items.length)}</p>` : ''}
@@ -644,7 +668,7 @@ function gameClick(what: string) {
 function go(id: string) {
   const t = stage.things.find(x => x.id === id)
   if (!t) return
-  quest.stop(); game = guide = null
+  quest.stop(); play.stop(); game = guide = null
   showWord(t, true)
 }
 $('#words').onclick = () => {
@@ -739,7 +763,7 @@ $('#tool-highlight').onclick = () => {
 $('#tool-voices').onclick = () => { closePopover(); void voices() }
 $('#tool-keys').onclick = () => { closePopover(); keysSheet() }
 document.querySelector<HTMLElement>('#tool-edit')?.addEventListener('click', () => { closePopover(); if (current) edit(current) })
-$('#tool-add').onclick = () => { closePopover(); if (DEV && !scenes[sceneId].here) agent?.handoff(); else if (!game && !quest.active) add(host) }
+$('#tool-add').onclick = () => { closePopover(); if (DEV && !scenes[sceneId].here) agent?.handoff(); else if (!busy()) add(host) }
 $('#tool-menu').onclick = e => {
   e.stopPropagation()
   const pop = $('.popover')
@@ -794,7 +818,7 @@ $('.sheet').onclick = e => {
   if (el === $('.sheet') || el.closest('[data-close]')) { silence(); closeSheet(); return }
   const d = el.closest('button')?.dataset
   if (!d) return
-  if (d.room) { closeSheet(); const r = pack.rooms?.find(a => a.id === d.room); if (r) { if (!game && !quest.active) dismiss(); enterRoom(r) } return }
+  if (d.room) { closeSheet(); const r = pack.rooms?.find(a => a.id === d.room); if (r && !play.room(r.id)) { if (!busy()) dismiss(); enterRoom(r) } return }
   if (d.scene) { closeSheet(); if (d.scene !== sceneId) open(d.scene); return }
   if (d.back) { closeSheet(); agent?.item({ id: d.back }, 'show'); return }
   if (d.go) { closeSheet(); go(d.go); return }
@@ -825,7 +849,7 @@ const gone = () => { const { objects } = pack, ids = [...new Set(pack.items.filt
 
 $('#held').onclick = () => { putBack(); layout() }
 $('#home').onclick = () => {
-  if (!game && !quest.active) dismiss()
+  if (!busy()) dismiss()
   setView('orbit'); enter(''); stage.reset()
 }
 $('#walk').onclick = () => setView(stage.mode === 'walk' ? 'orbit' : 'walk')
@@ -841,7 +865,8 @@ $('.rooms').onclick = e => {
   const r = pack.rooms?.find(a => a.id === btn.dataset.room)
   if (!r) return
   hideRoomTip(); closeRoomPop()
-  if (!game && !quest.active) dismiss()
+  if (play.room(r.id)) return
+  if (!busy()) dismiss()
   enterRoom(r)
 }
 $('.rooms').addEventListener('pointerover', e => {
@@ -892,7 +917,8 @@ $('.room-pop').onclick = e => {
   const r = pack.rooms?.find(a => a.id === id)
   if (!r) return
   closeRoomPop()
-  if (!game && !quest.active) dismiss()
+  if (play.room(r.id)) return
+  if (!busy()) dismiss()
   enterRoom(r)
 }
 { const j = $('.joy'), k = j.querySelector('i')!, move = (e: PointerEvent) => { const r = j.getBoundingClientRect(), x = (e.clientX - r.left - r.width / 2) / 40, y = (e.clientY - r.top - r.height / 2) / 40, L = Math.max(1, Math.hypot(x, y)); stage.joy = { x: x / L, y: y / L }; k.style.transform = `translate(${x / L * 34}px, ${y / L * 34}px)`; stage.draw() }, end = () => { stage.joy = { x: 0, y: 0 }; k.style.transform = '' }
@@ -918,25 +944,30 @@ function browse(step: 1 | -1) {
 function confirm() {
   const p = pointed && stage.things.includes(pointed) ? pointed : null
   if (quest.active) return quest.confirm(p)
+  if (play.active) return play.confirm(p)
   const t = game!.hinted ? game!.target : p
   if (t) answer(t)
   return !!t
 }
 function run(c: Command) {
   if (c === 'quiet') { setQuiet(!quiet); return }
-  if (quiet && ['detail', 'repeat', 'study', 'find', 'tasks', 'book', 'help'].includes(c)) return
-  const busy = !!game || quest.active, free = !busy && !guide, t = free && !current && pointed && stage.things.includes(pointed) ? pointed : null
+  if (quiet && ['detail', 'repeat', 'study', 'find', 'tasks', 'book', 'help', 'play', 'ways'].includes(c)) return
+  // 一问一答时，1、2、3 是选第几个
+  if (play.active) { const i = ['study', 'find', 'tasks'].indexOf(c); if (i >= 0) { play.choose(i); return } if (['act', 'example', 'detail', 'prev', 'play', 'book'].includes(c)) return }
+  const practising = busy(), free = !practising && !guide, t = free && !current && pointed && stage.things.includes(pointed) ? pointed : null
   const point = () => { if (free && !current) toast(tr('鼠标指着一个物件再按，或者按回车挨个看')) }
   if (c === 'hear') { if (!clickCard('word')) t ? speakWord(t.def) : point() }
   else if (c === 'example') { if (!clickCard('example')) game ? gameClick('example') : quest.active ? quest.click('example') : t ? speak(t.def.example.en) : point() }
   else if (c === 'detail') { if (!clickCard('zh', 'detail') && free) current ? dismiss() : t ? inspect(t) : point() }
   else if (c === 'act') { if (!clickCard('action')) { if (!t) point(); else if (t.def.action) { learn(t); act(t, false); labels.refresh() } else inspect(t) } }
   else if (c === 'repeat') clickCard('repeat')
+  else if (c === 'ways') clickCard('ways')
   else if (c === 'diary') diary()
   else if (c === 'talk') { if (!game && !guide) talk?.open() }
+  else if (c === 'play') { if (free && !quiet) play.open() }
   else if (c === 'hint') clickCard('hint', 'focus')
   // 换下一题后鼠标要再动一下才算指着，免得连按回车把停在鼠标底下的东西当成答案
-  else if (c === 'next') { if (clickCard('advance', 'next', 'again', 'list')) pointed = null; else if (!busy) browse(1); else if (!confirm()) toast(tr('鼠标指着它按回车，或者按 H 看提示')) }
+  else if (c === 'next') { if (clickCard('advance', 'next', 'again', 'list')) pointed = null; else if (!practising) browse(1); else if (!confirm()) toast(tr('鼠标指着它按回车，或者按 H 看提示')) }
   else if (c === 'prev') { if (!clickCard('prev') && free) browse(-1) }
   else if (c === 'view') $('#walk').click()
   else if (c === 'help') keysSheet()
@@ -968,13 +999,15 @@ function sheetButton(e: KeyboardEvent, typing: boolean) {
   const panel = $('.panel'), find = (s: string) => panel.querySelector<HTMLElement>(s), lesson = find('.lesson'), c = commandOf(e)
   if (typing) return c === 'next' && e.key === 'Enter' && (e.target as Element).closest('.wordhead') ? find('#results [data-go]') : null
   if (lesson) return lessonButton(lesson, e)
+  // 搭房间的「怎么搭」：1、2、3 选搭法，M 换难度，回车关上
+  if (find('[data-way]')) { const i = ['study', 'find', 'tasks'].indexOf(c ?? ''); return i >= 0 ? panel.querySelectorAll<HTMLElement>('[data-way]')[i] : c === 'ways' ? document.querySelector<HTMLElement>('.sheet-title [data-hard][aria-selected="false"]') : c === 'next' && e.key === 'Enter' ? $('.dialog [data-close]') : null }
   if (c === 'help' && find('.shortcuts') || c === 'diary' && find('.diary')) return $('.dialog [data-close]')
   return c === 'next' && e.key === 'Enter' ? find('.today, #practice:not([hidden])') : null
 }
 function press(e: KeyboardEvent) {
   const el = e.target as HTMLElement, typing = !!el.closest?.('input, textarea, select'), on = document.activeElement as HTMLElement | null
   if (tabbing && (e.code === 'Space' || e.key === 'Enter') && on?.matches('button, a')) return
-  if ($('.sheet').hidden) { const c = typing ? null : isVoiceKey(e, quiet) ? 'talk' : commandOf(e, stage.mode === 'walk'); if (!c) return; e.preventDefault(); on?.blur(); if (c === 'talk' && !game && !guide && talk?.press()) { spoke = e.code; return } run(c); if (!cardEl.hidden) $('.tip').hidden = true }
+  if ($('.sheet').hidden) { const c = typing ? null : isVoiceKey(e, quiet) ? 'talk' : commandOf(e, stage.mode === 'walk'); if (!c) return; e.preventDefault(); on?.blur(); if (c === 'talk' && play.active && clickCard('read')) return; if (c === 'talk' && !game && !guide && talk?.press()) { spoke = e.code; return } run(c); if (!cardEl.hidden) $('.tip').hidden = true }
   else { const b = sheetButton(e, typing); if (!b) return; e.preventDefault(); b.click() }
 }
 /** 语音键还按着。松开就把这句发出去，按得短就接着直接说 */
@@ -993,6 +1026,7 @@ addEventListener('keydown', e => {
   else if (quiet) setQuiet(false)
   else if (game) stopPractice()
   else if (quest.active) quest.click('stop')
+  else if (play.active) play.click('stop')
   else if (talk?.on && !current) talk.close()
   else dismiss()
 })
@@ -1010,7 +1044,7 @@ const f = stage.things.find((t) => t.id === params.get('focus')); if (f) { if (s
 if (DEV) {
   Object.assign(window, { __stage: stage })
   // 一次只处理一批变化，后来的合并到下一批
-  let queue: string[] = [], busy = false
-  import.meta.hot?.on('ts-scene:content', async ({ scenes: ids }: { scenes: string[] }) => { queue.push(...ids); if (busy) return; busy = true; try { while (queue.length) { const q = [...new Set(queue)]; queue = []; await update(q); agent?.contentChanged(); fillLang() } } catch (e) { console.error(e) } finally { busy = false } })
-  if (!shot) import('./agent').then((m) => m.initAgent({ scene: () => sceneId, scenes: () => scenes, open, show: go, layout: () => { stage.resize(); if (!current && !quest.active && !game) overview() }, home: () => { if (!current && !game && !quest.active) overview() }, near: (id) => { const r = stage.things.find((t) => t.id === id)?.item?.room; return [...new Map(words().filter((t) => !t.def.far && (!r || t.item?.room === r)).map((t) => [t.id, t.def])).entries()] }, label: (id) => pack.objects[id]?.word ?? id })).then((a) => { agent = a; fillLang() })
+  let queue: string[] = [], running = false
+  import.meta.hot?.on('ts-scene:content', async ({ scenes: ids }: { scenes: string[] }) => { queue.push(...ids); if (running) return; running = true; try { while (queue.length) { const q = [...new Set(queue)]; queue = []; await update(q); agent?.contentChanged(); fillLang() } } catch (e) { console.error(e) } finally { running = false } })
+  if (!shot) import('./agent').then((m) => m.initAgent({ scene: () => sceneId, scenes: () => scenes, open, show: go, layout: () => { stage.resize(); if (!current && !busy()) overview() }, home: () => { if (!current && !busy()) overview() }, near: (id) => { const r = stage.things.find((t) => t.id === id)?.item?.room; return [...new Map(words().filter((t) => !t.def.far && (!r || t.item?.room === r)).map((t) => [t.id, t.def])).entries()] }, label: (id) => pack.objects[id]?.word ?? id, ideas: (l) => ideas(l, pack.rooms?.find((r) => r.id === area)?.zh, pack.missions ?? [], pack.talks ?? []) })).then((a) => { agent = a; fillLang() })
 }

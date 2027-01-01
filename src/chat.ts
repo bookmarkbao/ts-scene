@@ -1,5 +1,6 @@
 // 聊天：把说的话送到后台（server/chat.mjs），边收边放声音，边照着指挥场景。聊到哪了只记在这一页，关掉就没有；说过的另外记进学习记录。
 import { tr, lang } from './i18n.ts'
+import { levelNow } from './play'
 import { SERVER, silence, voice } from './speak'
 import { FREE, topicsOf, type Topic } from './topics'
 import type { Mission, Talk } from './types'
@@ -32,6 +33,8 @@ export function createChat(h: ChatHost) {
   /** 一共聊过什么，me 是用户说的 */
   let said: { me: boolean; text: string }[] = []
   const prefs: Prefs = (() => { try { return JSON.parse(localStorage.getItem(KEPT) || '{}') ?? {} } catch { return {} } })()
+  /** 说得多深：自己选过的，没选过就看「玩一玩」里选的阶段 */
+  const depth = (): Depth => prefs.depth ?? ({ kid: 'easy', teen: 'normal', adult: 'deep' } as const)[levelNow() ?? 'teen']
   const keep = () => localStorage.setItem(KEPT, JSON.stringify(prefs))
   const model = () => prefs.model === DEVICE ? undefined : info?.models.find((m) => m.id === prefs.model && m.ready) ?? info?.models.find((m) => m.ready && m.hears)
   /** 能不能聊。刚连不上就歇一会儿，先用这台设备听 */
@@ -54,7 +57,7 @@ export function createChat(h: ChatHost) {
       spoken.push(text); await voice(text, audio ? new Blob([Uint8Array.from(atob(audio), (c) => c.charCodeAt(0))], { type: 'audio/mpeg' }) : null)
     }) }
     try {
-      const r = await fetch('api/chat', { method: 'POST', signal: me.signal, body: JSON.stringify({ ...ask, model: model()?.id, voice: prefs.voice, depth: prefs.depth, lang, said: said.slice(-10), place: { ...h.place(), topic: { title: topic.title, goal: topic.goal, who: topic.who, secret } } }) })
+      const r = await fetch('api/chat', { method: 'POST', signal: me.signal, body: JSON.stringify({ ...ask, model: model()?.id, voice: prefs.voice, depth: depth(), lang, said: said.slice(-10), place: { ...h.place(), topic: { title: topic.title, goal: topic.goal, who: topic.who, secret } } }) })
       if (!r.ok || !r.body || !r.headers.get('content-type')?.includes('event-stream')) throw new Error(String(r.status))
       const reader = r.body.getReader(), dec = new TextDecoder(); let buf = ''
       for (;;) {
@@ -87,7 +90,7 @@ export function createChat(h: ChatHost) {
       const models = info?.models ?? [], voices = info?.voices ?? []
       sheet(`<h3>${tr('聊一聊')}</h3><div class="chatting">${said.length ? `<details class="log" ${shown ? 'open' : ''}><summary>${tr('刚才聊的')}</summary>${said.map((x) => `<p class="${x.me ? 'me' : ''}" lang="en">${esc(x.text)}</p>`).join('')}</details>` : ''}
         ${now ? `<h4>${tr('聊什么')}</h4><div class="menu">${common.map((t) => row(t, tr(t.zh))).join('')}${scene.map((t) => row(t, t.zh)).join('')}${(more ? tasks : tasks.slice(0, 4)).map((t) => row(t, t.zh)).join('')}</div>${!more && tasks.length > 4 ? `<button class="act plain" data-more>${tr('更多主题')}</button>` : ''}
-        <h4>${tr('说得多深')}</h4>${chips('depth', [['easy', tr('简单')], ['normal', tr('平常')], ['deep', tr('深入')]], prefs.depth ?? 'normal')}
+        <h4>${tr('说得多深')}</h4>${chips('depth', [['easy', tr('简单')], ['normal', tr('平常')], ['deep', tr('深入')]], depth())}
         ${voices.length > 1 ? `<h4>${tr('谁的声音')}</h4>${chips('voice', [['', tr('正在用的配音')], ...voices.map((v) => [v.id, v.name] as [string, string])], voices.some((v) => v.id === prefs.voice) ? prefs.voice! : '')}` : ''}` : ''}
         <h4>${tr('用什么聊')}</h4><div class="menu"><button data-model="${DEVICE}" aria-pressed="${!now}"><span><b>${tr('这台设备')}</b><small>${tr('只听指令，断网也能用')}</small></span>${now ? '' : icon('check')}</button>${models.map((m) => `<button data-model="${esc(m.id)}" aria-pressed="${m === now}" ${m.ready ? '' : 'disabled'}><span><b>${esc(m.name)}</b><small>${m.ready ? tr('能聊天，也能指挥场景') : esc(m.note) || tr('没有启动')}</small></span>${m === now ? icon('check') : ''}</button>`).join('')}</div>
         ${models.length ? '' : `<p class="lead below">${esc(info?.error || tr('没有接上聊天模型，只能听指令。'))}</p>`}<p class="lead below">${tr('按住话筒说，松开就发，往上滑取消。点一下是直接说，你来我往，它说话时开口就能打断。')}</p></div>`, true)

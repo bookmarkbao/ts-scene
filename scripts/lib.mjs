@@ -5,7 +5,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { readGlb } from './glb.mjs'
-import { checkObject as verifyObject, checkScene, LESSONS, missionErrors } from './verify.mjs'
+import { checkObject as verifyObject, checkScene, LESSONS, missionErrors, playErrors } from './verify.mjs'
 import { bounds, facing, findSpot, footprint, hit, modelPart, newWord, reshape, round, sizeOf, surfacesOf, toId } from './place.mjs'
 
 export { bounds, facing, findSpot, sizeOf, toId }
@@ -138,6 +138,14 @@ function keepLang(old, list) {
 export function saveMissions(db, id, list, exact = false) {
   const file = path.join(sceneDir(db.root, id), 'missions.json'), errs = missionErrors(list, sceneOf(db, id).objects); if (errs.length) throw new Error(errs.slice(0, 8).join('\n'))
   if (list.length) fs.writeFileSync(file, pretty(exact ? list : keepLang(readMissions(db.root, id), list))); else fs.rmSync(file, { force: true })
+}
+/** 练习主题存在 scene.json 的 plays 里，整份替换；英文没变的句子留着译文 */
+export function savePlays(db, id, list) {
+  const s = sceneOf(db, id), errs = playErrors(list, s.objects); if (errs.length) throw new Error(errs.slice(0, 8).join('\n'))
+  const seen = new Set(s.items.filter((i) => !i.hidden).map((i) => s.objects[i.object]?.word)), old = new Set((s.plays ?? []).map((p) => p.id)); for (const p of list) for (const w of p.words) if (!old.has(p.id) && !seen.has(w)) throw new Error(`「${p.title}」里的「${w}」在场景里是隐藏的，换一个`)
+  const was = new Map(); for (const p of s.plays ?? []) { was.set(p.title, p.lang); for (const a of p.asks ?? []) was.set(a.en, a.lang) }
+  const keep = (o, en) => { const { lang, ...rest } = o, old = lang ?? was.get(en); return old ? { ...rest, lang: old } : rest }
+  s.plays = list.map((p) => keep({ ...p, ...(p.asks ? { asks: p.asks.map((a) => keep(a, a.en)) } : {}) }, p.title)); if (!s.plays.length) delete s.plays; saveScene(db, id)
 }
 export const readMissions = (root, id) => { const f = path.join(sceneDir(root, id), 'missions.json'); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : [] }
 /** 整个文件夹先移到 .agent/trash，能撤销 */

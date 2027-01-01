@@ -5,7 +5,7 @@ import { lang, tk, tr } from './i18n.ts'
 import { SERVER, speak } from './speak'
 import { $, esc, icon, sheet, toast } from './ui'
 
-const NAME: Record<Kind, string> = { say: tk('说'), miss: tk('说'), read: tk('跟读'), tap: tk('动手'), word: tk('看词'), find: tk('找物'), task: tk('任务'), lesson: tk('课堂'), chat: tk('聊天') }
+const NAME: Record<Kind, string> = { say: tk('说'), miss: tk('说'), read: tk('跟读'), tap: tk('动手'), word: tk('看词'), find: tk('找物'), task: tk('任务'), lesson: tk('课堂'), chat: tk('聊天'), play: tk('玩一玩') }
 const FILTER = { all: () => true, mine: (e: Entry) => ['say', 'miss', 'read', 'chat'].includes(e.k), wrong: (e: Entry) => e.ok === 0 }
 const DAY = 86_400_000, midnight = (at: number) => new Date(at).setHours(0, 0, 0, 0)
 function dayName(at: number) {

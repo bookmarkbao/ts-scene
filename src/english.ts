@@ -125,7 +125,7 @@ export function understand(text: string, things: Known[], rooms: string[], it = 
 
 /* ---------- 回答 ---------- */
 export const plural = (word: string) => /s$/i.test(word) && !/(ss|us|is)$/i.test(word)
-const inRoom = (title: string) => /\d$/.test(title) ? `in ${title}` : /balcony|terrace/i.test(title) ? `on the ${title.toLowerCase()}` : /entrance|door/i.test(title) ? `at the ${title.toLowerCase()}` : `in the ${title.toLowerCase()}`
+export const inRoom = (title: string) => /\d$/.test(title) ? `in ${title}` : /balcony|terrace/i.test(title) ? `on the ${title.toLowerCase()}` : /entrance|door/i.test(title) ? `at the ${title.toLowerCase()}` : `in the ${title.toLowerCase()}`
 const be = (word: string) => plural(word) ? 'are' : 'is'
 export const askWhere = (word: string) => `Where ${be(word)} the ${word}?`
 export const whereIs = (word: string, room?: string, box?: string) => box ? `The ${word} ${be(word)} in the ${box}.` : room ? `The ${word} ${be(word)} ${inRoom(room)}.` : `The ${word} ${be(word)} right here.`

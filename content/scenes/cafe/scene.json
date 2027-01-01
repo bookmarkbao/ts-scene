@@ -205,5 +205,164 @@
         }
       }
     }
+  ],
+  "plays": [
+    {
+      "id": "snack",
+      "title": "Snack time",
+      "zh": "点心时间",
+      "level": "kid",
+      "game": "pop",
+      "words": [
+        "cake",
+        "milk",
+        "bread",
+        "mug",
+        "plate"
+      ],
+      "lang": {
+        "ja": {
+          "title": "おやつの時間"
+        },
+        "ko": {
+          "title": "간식 시간"
+        }
+      }
+    },
+    {
+      "id": "need-it",
+      "title": "What do I need?",
+      "zh": "我需要哪一件",
+      "level": "teen",
+      "game": "find",
+      "words": [
+        "menu",
+        "umbrella",
+        "outlet",
+        "coffee machine",
+        "lamp"
+      ],
+      "asks": [
+        {
+          "word": "menu",
+          "en": "Read it and choose your food.",
+          "zh": "看看它，选你想吃的。",
+          "lang": {
+            "ja": {
+              "ask": "これを読んで食べるものを選びます。"
+            },
+            "ko": {
+              "ask": "이걸 읽고 먹을 것을 골라요."
+            }
+          }
+        },
+        {
+          "word": "umbrella",
+          "en": "It is raining outside. Take it with you.",
+          "zh": "外面下雨了，带上它。",
+          "lang": {
+            "ja": {
+              "ask": "外は雨です。持っていって。"
+            },
+            "ko": {
+              "ask": "밖에 비가 와요. 가지고 가세요."
+            }
+          }
+        },
+        {
+          "word": "outlet",
+          "en": "Your phone is dying. Plug in here.",
+          "zh": "手机快没电了，在这里插上。",
+          "lang": {
+            "ja": {
+              "ask": "スマホの電池が切れそう。ここに差して。"
+            },
+            "ko": {
+              "ask": "휴대폰이 꺼지려 해요. 여기에 꽂으세요."
+            }
+          }
+        },
+        {
+          "word": "coffee machine",
+          "en": "It makes your coffee.",
+          "zh": "它给你做咖啡。",
+          "lang": {
+            "ja": {
+              "ask": "コーヒーを作ってくれます。"
+            },
+            "ko": {
+              "ask": "커피를 만들어 줘요."
+            }
+          }
+        },
+        {
+          "word": "lamp",
+          "en": "It is too dark to read. Turn it on.",
+          "zh": "太暗了看不了书，打开它。",
+          "lang": {
+            "ja": {
+              "ask": "暗くて読めません。つけてください。"
+            },
+            "ko": {
+              "ask": "너무 어두워서 읽을 수 없어요. 켜 주세요."
+            }
+          }
+        }
+      ],
+      "lang": {
+        "ja": {
+          "title": "どれが必要？"
+        },
+        "ko": {
+          "title": "무엇이 필요할까"
+        }
+      }
+    },
+    {
+      "id": "cafe-questions",
+      "title": "Look around the café",
+      "zh": "看看咖啡馆",
+      "level": "teen",
+      "game": "ask",
+      "words": [
+        "chair",
+        "laptop",
+        "book",
+        "cake",
+        "mug",
+        "plant"
+      ],
+      "lang": {
+        "ja": {
+          "title": "カフェを見回そう"
+        },
+        "ko": {
+          "title": "카페 둘러보기"
+        }
+      }
+    },
+    {
+      "id": "first-shift",
+      "title": "First day at work",
+      "zh": "第一天上班",
+      "level": "adult",
+      "game": "say",
+      "words": [
+        "coffee machine",
+        "lamp",
+        "laptop",
+        "milk",
+        "plate",
+        "menu"
+      ],
+      "lang": {
+        "ja": {
+          "title": "初出勤"
+        },
+        "ko": {
+          "title": "첫 출근"
+        }
+      }
+    }
   ]
 }

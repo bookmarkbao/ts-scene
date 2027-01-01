@@ -110,16 +110,16 @@ function play(url: string, next: () => void, wait = 7000, done: (() => void) | n
   player.src = url
   player.play().catch(fail)
 }
-function say(text: string, audio?: string) {
-  silence()
-  const system = () => tts(text)
-  const small = () => { const n = turn; void utter(text).then((b) => { if (n !== turn) return; if (!b) return system(); clip = URL.createObjectURL(b); play(clip, system) }) }
-  const own = audio ? () => play(import.meta.env.BASE_URL + audio, small) : small
+function say(text: string, audio?: string, then: (() => void) | null = null) {
+  silence(); const m = turn, end = () => { if (m === turn) { const e = ended; ended = null; e?.() } }; ended = then
+  const system = () => tts(text, end)
+  const small = () => { const n = turn; void utter(text).then((b) => { if (n !== turn) return; if (!b) return system(); clip = URL.createObjectURL(b); play(clip, system, 7000, end) }) }
+  const own = audio ? () => play(import.meta.env.BASE_URL + audio, small, 7000, end) : small
   const pack = packs.get(using), author = sceneVoiceOn() ? theirs : null, key = using || author ? keyOf(text) : ''
   // 没录进去的（钟点、算式这类组合太多）直接往下走，不用去试
-  const net = () => { if (pack) { if (pack.have.has(key.slice(0, 8))) play(`${import.meta.env.BASE_URL}voices/${using}/${key}.mp3?v=${pack.v}`, own); else own() } else if (using) play(`api/dub/sets/${using}/say?t=${encodeURIComponent(text)}`, () => { slow = Date.now(); own() }, miniReady() ? Date.now() - slow < 60_000 ? 1000 : 2500 : 7000); else own() }
+  const net = () => { if (pack) { if (pack.have.has(key.slice(0, 8))) play(`${import.meta.env.BASE_URL}voices/${using}/${key}.mp3?v=${pack.v}`, own, 7000, end); else own() } else if (using) play(`api/dub/sets/${using}/say?t=${encodeURIComponent(text)}`, () => { slow = Date.now(); own() }, miniReady() ? Date.now() - slow < 60_000 ? 1000 : 2500 : 7000, end); else own() }
   const n = turn, mine = !!author?.keys.has(key); if (!mine && !here.get(using)?.keys.has(key)) return net()
-  const local = (next: () => void) => void (mine ? file(`s:${author!.id}/voice/${key}`) : voiceClip(using, key)).then((b) => { if (n !== turn) return; if (!b) return next(); clip = URL.createObjectURL(new Blob([b], { type: 'audio/mpeg' })); play(clip, next) })
+  const local = (next: () => void) => void (mine ? file(`s:${author!.id}/voice/${key}`) : voiceClip(using, key)).then((b) => { if (n !== turn) return; if (!b) return next(); clip = URL.createObjectURL(new Blob([b], { type: 'audio/mpeg' })); play(clip, next, 7000, end) })
   if (!mine && stale.has(using) && navigator.onLine) net(); else local(net)
 }
 /** 聊天时放一句，放完或者被打断了才返回。没有声音就在这台设备上念 */
@@ -139,3 +139,5 @@ let opened = false
 export function unlock() { if (opened || !player.paused) return; opened = true; player.src = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA=='; player.onended = player.onerror = null; player.play().catch(() => { opened = false }) }
 export const speakWord = (def: ObjectDef) => say(def.word, def.audio)
 export const speak = (text: string) => say(text)
+/** 念一个单词，念完或者被打断了才返回：接着要听人说话，别把自己念的录进去 */
+export const speakWordThen = (def: ObjectDef) => new Promise<void>((ok) => { const late = window.setTimeout(ok, 6000); say(def.word, def.audio, () => { clearTimeout(late); ok() }) })

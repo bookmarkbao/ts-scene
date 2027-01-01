@@ -2,8 +2,8 @@
 // 先存在这台设备的浏览器里，断网也记；有后台时再存一份到后台，几台设备合在一起（server/diary.mjs）。
 import { SERVER } from './speak'
 
-/** say 指挥场景 · miss 没听清 · read 跟读 · tap 动手 · word 看单词 · find 听音找物 · task 情景任务 · lesson 小课堂 · chat 聊天 */
-export type Kind = 'say' | 'miss' | 'read' | 'tap' | 'word' | 'find' | 'task' | 'lesson' | 'chat'
+/** say 指挥场景 · miss 没听清 · read 跟读 · tap 动手 · word 看单词 · find 听音找物 · task 情景任务 · lesson 小课堂 · chat 聊天 · play 玩一玩 */
+export type Kind = 'say' | 'miss' | 'read' | 'tap' | 'word' | 'find' | 'task' | 'lesson' | 'chat' | 'play'
 export interface Entry {
   /** 按时间排的编号 */
   id: string; at: number; k: Kind

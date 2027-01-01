@@ -124,6 +124,12 @@ export interface Step { word: string; do?: 'on' | 'off'; say: string; zh: string
 export interface Mission { id: string; title: string; zh: string; steps: Step[]; lang?: Lang<'title'> }
 /** 能聊的主题。goal 说清楚聊什么，who 是对方演谁，都是写给模型看的英文，越短越好 */
 export interface Talk { id: string; title: string; zh: string; goal: string; who?: string; lang?: Lang<'title'> }
+export type Level = 'kid' | 'teen' | 'adult'
+/** pop 点一点 · build 搭房间（没有主题，见 src/puzzle.ts）· find 听音找物 · ask 一问一答 · say 下指令，规则在 src/play-rules.ts */
+export type Game = 'pop' | 'build' | 'find' | 'ask' | 'say'
+/** 练习主题：哪个阶段、怎么玩、用哪些词。asks 是 find 用的谜语，答案是场景里的一件东西 */
+export interface Play { id: string; title: string; zh: string; level: Level; game: Exclude<Game, 'build'>; words: string[]; asks?: Riddle[]; lang?: Lang<'title'> }
+export interface Riddle { word: string; en: string; zh: string; lang?: Lang<'ask'> }
 export interface SceneDef {
   title: string
   zh: string
@@ -136,5 +142,6 @@ export interface SceneDef {
   /** 默认俯视角度 */
   view?: { dir: Vec3; target: Vec3; fit: number }
   talks?: Talk[]
+  plays?: Play[]
   items: SceneItem[]
 }

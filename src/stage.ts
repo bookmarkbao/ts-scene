@@ -3,8 +3,10 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { buildRoom, buildThing, setShine, type Thing } from './build'
 import type { Pack } from './content'
+import { Hand } from './hand'
 import { Light } from './light'
 import { Outline } from './outline'
+import { Spot, type Shot } from './spot'
 import type { Area } from './types'
 import { choose, looks, pitchOf, type Look } from './view'
 
@@ -47,6 +49,14 @@ export class Stage {
   private light = new Light()
   private outline = new Outline()
   private highlightOn = true
+  private spot = new Spot()
+  private hand = new Hand()
+  /** 亮出来的位置：东西还没放，只有一层橙色的影子和描边 */
+  private wanted: Thing[] = []
+  private ghosts = new THREE.Group()
+  private ghostly = new THREE.MeshBasicMaterial({ color: '#ff7a2e', transparent: true, opacity: 0.34, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })
+  /** 正在往下落的：原来多高、什么时候开始 */
+  private falling = new Map<Thing, { y: number; at: number; high: number }>()
   private resizer: ResizeObserver
   private def: Pick<Pack, 'room' | 'rooms' | 'view'> = { room: { w: 5, d: 4, h: 2.6 } }
   private zones: { r: Rect; id?: string }[] = []
@@ -60,9 +70,14 @@ export class Stage {
     this.renderer.shadowMap.enabled = true
     this.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2))
     el.append(this.renderer.domElement)
-    const pm = new THREE.PMREMGenerator(this.renderer); setShine(pm.fromScene(new RoomEnvironment(), 0.04).texture); pm.dispose()
+    const shiny = () => { const pm = new THREE.PMREMGenerator(this.renderer), t = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose(); setShine(t); return t }; let shine = shiny()
+    // 平板显存不够时，系统会把画面收走，画布就停在那里不动了。还回来以后降低清晰度重新画
+    this.renderer.domElement.addEventListener('webglcontextrestored', () => {
+      const old = shine; shine = shiny(); this.scene.traverse((o) => { for (const m of [(o as THREE.Mesh).material].flat() as THREE.MeshStandardMaterial[]) if (m && m.envMap === old) m.envMap = shine })
+      this.renderer.setPixelRatio(1); this.sun.shadow.needsUpdate = true; this.resize(); this.draw()
+    })
     this.scene.background = new THREE.Color('#f0ece6')
-    this.scene.add(this.sky, this.sun, this.sun.target, this.light.group)
+    this.scene.add(this.sky, this.sun, this.sun.target, this.light.group, this.ghosts)
     this.sun.castShadow = true; this.sun.shadow.mapSize.set(2048, 2048); this.sun.shadow.bias = -0.0004; this.sun.shadow.normalBias = 0.02; this.sun.shadow.autoUpdate = false
     const c = this.controls = new OrbitControls(this.camera, this.renderer.domElement)
     c.enableDamping = true; c.dampingFactor = 0.12; c.minPolarAngle = 0.05; c.maxPolarAngle = 1.5; c.minDistance = 0.45
@@ -74,7 +89,7 @@ export class Stage {
 
   /** keep：内容更新时用，不动视角 */
   load(pack: Pack, keep = false) {
-    this.select(null); this.pulse = null; this.light.clear()
+    this.select(null); this.pulse = null; this.light.clear(); this.spot.stop(); this.hand.stop(); this.wanted = []; this.ghosts.clear(); this.falling.clear()
     for (const o of [...this.scene.children]) if (o.userData.world) { this.scene.remove(o); o.traverse((m) => (m as THREE.Mesh).geometry?.dispose()) }
     const world = new THREE.Group(), { w, d } = pack.room; world.userData.world = true; this.def = pack; this.walls = []; this.ceiling = null
     if (!pack.room.shell) { const r = buildRoom(pack); world.add(r.root); this.walls = r.walls; this.ceiling = r.ceiling }
@@ -267,7 +282,12 @@ export class Stage {
   /** 找物件提示：闪几下 */
   flash(t: Thing) { this.pulse = { thing: t, until: performance.now() + 2400 }; this.rebuildHalo(); this.draw() }
   private rebuildHalo() {
-    this.light.hint(this.pulse?.thing ?? null); this.outline.set([]); const t = this.pulse?.thing ?? (this.highlightOn ? this.picked : null); if (!t) return
+    this.light.hint(this.pulse?.thing ?? null); this.outline.set([]); this.ghosts.clear()
+    if (this.wanted.length) {
+      const parts = this.wanted.flatMap((w) => { w.group.updateWorldMatrix(true, true); return w.meshes.filter((m) => m.visible) }); this.outline.set(parts)
+      for (const m of parts) { const g = new THREE.Mesh(m.geometry, this.ghostly); g.matrixAutoUpdate = false; g.matrix.copy(m.matrixWorld); g.raycast = () => {}; this.ghosts.add(g) } return
+    }
+    const t = this.pulse?.thing ?? (this.highlightOn ? this.picked : null); if (!t) return
     t.group.updateWorldMatrix(true, true)
     this.outline.set(t.meshes.filter((m) => m.visible))
   }
@@ -275,13 +295,60 @@ export class Stage {
   setOn(t: Thing, on: boolean) { t.on = on; this.apply(t); this.rebuildHalo(); this.draw() }
   /** 拿起 / 放回：拿起的东西从场景里消失 */
   setHeld(t: Thing, held: boolean) { t.group.visible = !held; this.sun.shadow.needsUpdate = true; if (held) this.select(null); this.draw() }
+  /* ---------- 玩一玩用的：只改显示，不动内容 ---------- */
+  /** 摆给人看的样子：哪些部件、正面朝哪、往前倾多少。平放的倾得多一点 */
+  private show(t: Thing) {
+    const hide = this.mode === 'walk' ? 'over' : 'walk', box = new THREE.Box3().setFromObject(t.group), s = box.getSize(new THREE.Vector3()), face = this.front(t), turn = face !== null && Math.abs(Math.sin(face * RAD)) > 0.7
+    // front 是在场景里的朝向，减掉它自己转的角度才是相对它自己的
+    return [t.meshes.filter((m) => m.userData.show !== hide && (!m.userData.when || (m.userData.when === 'on') === t.on)), t.group, face === null ? 0 : face * RAD - t.group.rotation.y, pitchOf(turn ? [s.z, s.y, s.x] : [s.x, s.y, s.z], 0) > 40 ? 0.95 : 0.3] as const
+  }
+  /* 搭房间：亮出位置、飞过去、跟着手走 */
+  /** 亮出这几件东西原来的位置，空的就是不亮 */
+  want(list: Thing[]) { this.wanted = list; this.rebuildHalo(); this.draw() }
+  /** 先到屏幕上的 mid 给人看清楚，再飞回原来的位置。from 是从哪里出来；hold 是 Infinity 就一直停在中间，等 release */
+  bring(t: Thing, o: { from?: { x: number; y: number }; mid: { x: number; y: number; size: number }; hold: number; high: number }, done: () => void) { this.hold(t); this.hand.fly(o.from ?? null, o.mid, o.hold, o.high, done); this.draw() }
+  /** 跟着手走。size 是画多大，屏幕像素 */
+  carry(t: Thing, x: number, y: number, size: number) { if (this.hand.thing !== t || !this.hand.held) this.hold(t); this.hand.carry(x, y, size); this.draw() }
+  /** 松手：放进 to 的位置，或者退回屏幕上的一点 */
+  release(to: { x: number; y: number } | null, high: number, done: () => void, ms?: number) { this.hand.release(to, high, done, ms); this.draw() }
+  get carrying() { return this.hand.held }
+  /** 不等动画了，马上做完 */
+  landNow() { this.hand.finish(); this.draw() }
+  dropHand() { this.hand.stop(); this.want([]) }
+  private hold(t: Thing) { const [meshes, , , tilt] = this.show(t), c = new THREE.Box3().setFromObject(t.group).getCenter(new THREE.Vector3()), f = this.front(t); this.hand.take(t, meshes, c, f === null ? 0 : f * RAD, tilt) }
+  /** 一件东西在屏幕上的位置和大小，没显示出来的也算 */
+  spotOf(t: Thing) {
+    const s = new THREE.Box3().setFromObject(t.group).getBoundingSphere(new THREE.Sphere()), h = this.el.clientHeight, p = this.project(t), far = this.camera.position.distanceTo(s.center)
+    return { x: p.x, y: p.y, size: Math.min(h, s.radius * 2 / (2 * Math.tan(this.camera.fov * RAD / 2) * Math.max(0.1, far)) * h) }
+  }
+  /** 单词跳出来：飞到屏幕中间转一圈再回去。from 不写就是它自己的位置 */
+  pop(t: Thing, shot: Partial<Shot> = {}) { const at = this.spotOf(t); this.spot.start(...this.show(t), { from: at, to: at, ...shot }); this.draw() }
+  skipPop() { this.spot.skip(); this.draw() }
+  stopPop() { this.spot.stop(); this.draw() }
+  photos(list: Thing[], size: number, paper: string) { const out = list.map((t) => this.spot.photo(this.renderer, ...this.show(t), size, paper)); this.draw(); return out }
+  /** 收起来、摆回去 */
+  put(list: Thing[], on: boolean) { for (const t of list) { this.settle(t); t.group.visible = on } this.sun.shadow.needsUpdate = true; this.rebuildHalo(); this.draw() }
+  /** 从上面 high 米落到原来的位置，弹一下 */
+  drop(t: Thing, high = 0.9) { this.settle(t); t.group.visible = true; if (!matchMedia('(prefers-reduced-motion: reduce)').matches) this.falling.set(t, { y: t.group.position.y, at: performance.now(), high }); this.sun.shadow.needsUpdate = true; this.draw() }
+  private settle(t: Thing) { const f = this.falling.get(t); if (!f) return; t.group.position.y = f.y; t.group.scale.setScalar(1); this.falling.delete(t) }
+  private fall(now: number) {
+    for (const [t, f] of this.falling) {
+      const k = (now - f.at) / 680; if (k >= 1) { this.settle(t); this.sun.shadow.needsUpdate = true; continue }
+      // 先落下来，再压扁弹两下
+      const q = Math.max(0, k), down = Math.min(1, q / 0.42), after = Math.max(0, (q - 0.42) / 0.58), squash = after ? Math.sin(after * Math.PI * 3) * (1 - after) * 0.16 : 0
+      t.group.position.y = f.y + (1 - down * down) * f.high; t.group.scale.set(1 + squash * 0.6, 1 - squash, 1 + squash * 0.6); this.sun.shadow.needsUpdate = true
+    }
+    return this.falling.size > 0
+  }
+
   /** a 是不是在 b 里面（放在 b 顶上的不算） */
   /** 每件东西放在谁上面：正好在它上半截、又落在它的范围里。几件都算就取最小的那件 */
   rests(list: Thing[]) {
     const all = list.map((t) => ({ t, b: new THREE.Box3().setFromObject(t.group) })), area = (b: THREE.Box3) => (b.max.x - b.min.x) * (b.max.z - b.min.z), out = new Map<Thing, Thing>()
     for (const { t, b } of all) {
+      const hangs = (o: Thing) => { for (let k: string | undefined = o.def.home?.on, n = 0; k && n < 5; n++) { if (k === t.id) return true; k = list.find((q) => q.id === k)?.def.home?.on } return false } // 挂在它上面的，不能反过来垫着它
       const x = (b.min.x + b.max.x) / 2, z = (b.min.z + b.max.z) / 2
-      const under = all.filter(({ t: o, b: u }) => o !== t && !o.def.fixed && area(u) > area(b) && x > u.min.x && x < u.max.x && z > u.min.z && z < u.max.z && b.min.y > 0.1 && b.min.y > (u.min.y + u.max.y) / 2 && b.min.y < u.max.y + 0.05).sort((p, q) => area(p.b) - area(q.b))[0]
+      const under = all.filter(({ t: o, b: u }) => o !== t && !o.def.fixed && !hangs(o) && area(u) > area(b) && x > u.min.x && x < u.max.x && z > u.min.z && z < u.max.z && b.min.y > 0.1 && b.min.y > (u.min.y + u.max.y) / 2 && b.min.y < u.max.y + 0.05).sort((p, q) => area(p.b) - area(q.b))[0]
       if (under) out.set(t, under.t)
     }
     return out
@@ -354,6 +421,9 @@ export class Stage {
       if (t.t !== goal) { t.t = Math.abs(goal - t.t) < 0.005 ? goal : t.t + (goal - t.t) * (1 - Math.exp(-dt * 8)); this.pose(t); this.sun.shadow.needsUpdate = true; if (halo) this.rebuildHalo(); again = true }
       for (const p of t.pivots) if (p.spin && (p.with ? this.things.some((o) => o.def.word === p.with && o.on) : t.on)) { p.node.rotation.x += p.spin[0] * dt; p.node.rotation.y += p.spin[1] * dt; p.node.rotation.z += p.spin[2] * dt; if (halo) this.rebuildHalo(); again = true }
     }
+    if (this.falling.size && this.fall(now)) again = true
+    // 柜门正在开，里面的影子跟着挪
+    if (this.wanted.length && this.things.some((t) => t.pivots.length && t.t !== (t.on ? 1 : 0))) this.rebuildHalo()
     if (this.pulse) { if (now > this.pulse.until) { this.pulse = null; this.rebuildHalo() } again = true }
     const c = this.camera
     if (this.mode === 'walk') { if (this.walk(dt)) again = true } else { if (this.controls.update()) again = true; const near = Math.max(0.05, c.position.distanceTo(this.controls.target) * 0.08); if (Math.abs(near - c.near) > near * 0.1) { c.near = near; c.updateProjectionMatrix() } }
@@ -365,12 +435,13 @@ export class Stage {
       m.visible = m.userData.show !== 'walk' && (!m.userData.when || (m.userData.when === 'on') === t.on) && (c.position.x - x - f[0]) * f[2] + (c.position.z - z - f[1]) * f[3] > 0
     }
     if (this.light.update(now, dt)) again = true
-    this.renderer.render(this.scene, c); this.outline.render(this.renderer, c)
+    this.renderer.render(this.scene, c); this.outline.render(this.renderer, c); if (this.spot.busy && this.spot.render(this.renderer, this.el.clientWidth, this.el.clientHeight, now)) again = true
+    if (this.hand.busy && this.hand.render(this.renderer, c, this.el.clientWidth, this.el.clientHeight, now)) again = true
     // 持续旋转的风扇会让场景一直重绘，忽略相机矩阵里的浮点抖动。
     if (c.matrixWorld.elements.some((v, i) => Math.abs(v - this.cameraState.elements[i]) > 1e-5) || !this.projection.equals(c.projectionMatrix)) {
       this.cameraState.copy(c.matrixWorld); this.projection.copy(c.projectionMatrix); this.opts.onCamera?.()
     }
     if (again) this.draw()
   }
-  dispose() { this.resizer.disconnect(); this.controls.dispose(); this.outline.dispose(); this.light.dispose(); this.renderer.dispose(); this.renderer.domElement.remove() }
+  dispose() { this.resizer.disconnect(); this.controls.dispose(); this.outline.dispose(); this.light.dispose(); this.spot.dispose(); this.hand.stop(); this.ghostly.dispose(); this.renderer.dispose(); this.renderer.domElement.remove() }
 }

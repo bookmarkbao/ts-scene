@@ -6,7 +6,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { json, line, own, parse, write } from './common.mjs'
 
-const KINDS = ['say', 'miss', 'read', 'tap', 'word', 'find', 'task', 'lesson', 'chat'], BY = ['voice', 'type', 'try'], SEND = 1000
+const KINDS = ['say', 'miss', 'read', 'tap', 'word', 'find', 'task', 'lesson', 'chat', 'play'], BY = ['voice', 'type', 'try'], SEND = 1000
 /** 只留认识的字段。看不懂的返回 null */
 export function cleanEntry(e) {
   if (!/^[0-9a-z]{13,20}$/.test(e?.id ?? '') || !KINDS.includes(e.k) || !(e.at > 0 && e.at < 1e14)) return null

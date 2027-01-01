@@ -2530,5 +2530,314 @@
         }
       }
     }
+  ],
+  "plays": [
+    {
+      "id": "fruit",
+      "title": "Fruit in the kitchen",
+      "zh": "厨房里的水果",
+      "level": "kid",
+      "game": "pop",
+      "words": [
+        "apple",
+        "banana",
+        "orange",
+        "lemon",
+        "pear",
+        "pineapple"
+      ],
+      "lang": {
+        "ja": {
+          "title": "キッチンのくだもの"
+        },
+        "ko": {
+          "title": "부엌에 있는 과일"
+        }
+      }
+    },
+    {
+      "id": "bath-time",
+      "title": "Bath time",
+      "zh": "洗澡时间",
+      "level": "kid",
+      "game": "find",
+      "words": [
+        "bathtub",
+        "towel",
+        "soap",
+        "toothbrush",
+        "basket"
+      ],
+      "lang": {
+        "ja": {
+          "title": "おふろの時間"
+        },
+        "ko": {
+          "title": "목욕 시간"
+        }
+      }
+    },
+    {
+      "id": "what-for",
+      "title": "What is it for?",
+      "zh": "它是做什么用的",
+      "level": "teen",
+      "game": "find",
+      "words": [
+        "kettle",
+        "toaster",
+        "sponge",
+        "knife",
+        "oven mitt",
+        "trash can"
+      ],
+      "asks": [
+        {
+          "word": "kettle",
+          "en": "You use it to boil water.",
+          "zh": "用它来烧开水。",
+          "lang": {
+            "ja": {
+              "ask": "お湯をわかすときに使います。"
+            },
+            "ko": {
+              "ask": "물을 끓일 때 써요."
+            }
+          }
+        },
+        {
+          "word": "toaster",
+          "en": "It makes your bread warm and crispy.",
+          "zh": "它把面包烤得又热又脆。",
+          "lang": {
+            "ja": {
+              "ask": "パンを温かくカリッとさせます。"
+            },
+            "ko": {
+              "ask": "빵을 따뜻하고 바삭하게 해 줘요."
+            }
+          }
+        },
+        {
+          "word": "sponge",
+          "en": "You wash the dishes with it.",
+          "zh": "用它来洗碗。",
+          "lang": {
+            "ja": {
+              "ask": "これで食器を洗います。"
+            },
+            "ko": {
+              "ask": "이걸로 설거지를 해요."
+            }
+          }
+        },
+        {
+          "word": "knife",
+          "en": "Be careful! You cut things with it.",
+          "zh": "小心！用它来切东西。",
+          "lang": {
+            "ja": {
+              "ask": "気をつけて！物を切るときに使います。"
+            },
+            "ko": {
+              "ask": "조심하세요! 물건을 자를 때 써요."
+            }
+          }
+        },
+        {
+          "word": "oven mitt",
+          "en": "Wear it when you touch something hot.",
+          "zh": "碰很烫的东西时戴上它。",
+          "lang": {
+            "ja": {
+              "ask": "熱いものをさわるときにつけます。"
+            },
+            "ko": {
+              "ask": "뜨거운 것을 만질 때 껴요."
+            }
+          }
+        },
+        {
+          "word": "trash can",
+          "en": "You throw things away in it.",
+          "zh": "不要的东西扔进它里面。",
+          "lang": {
+            "ja": {
+              "ask": "いらないものをここに捨てます。"
+            },
+            "ko": {
+              "ask": "필요 없는 것을 여기에 버려요."
+            }
+          }
+        }
+      ],
+      "lang": {
+        "ja": {
+          "title": "何に使うもの？"
+        },
+        "ko": {
+          "title": "무엇에 쓰는 물건일까"
+        }
+      }
+    },
+    {
+      "id": "my-desk",
+      "title": "On my desk",
+      "zh": "我的书桌",
+      "level": "teen",
+      "game": "ask",
+      "words": [
+        "computer",
+        "desk lamp",
+        "notebook",
+        "pencil",
+        "phone",
+        "headphones"
+      ],
+      "lang": {
+        "ja": {
+          "title": "わたしの机"
+        },
+        "ko": {
+          "title": "내 책상"
+        }
+      }
+    },
+    {
+      "id": "cook-dinner",
+      "title": "Cook dinner",
+      "zh": "动手做晚饭",
+      "level": "adult",
+      "game": "say",
+      "words": [
+        "fridge",
+        "oven",
+        "kettle",
+        "range hood",
+        "knife",
+        "plate",
+        "salt"
+      ],
+      "lang": {
+        "ja": {
+          "title": "夕食を作る"
+        },
+        "ko": {
+          "title": "저녁 만들기"
+        }
+      }
+    },
+    {
+      "id": "before-you-go",
+      "title": "Before you leave home",
+      "zh": "出门之前",
+      "level": "adult",
+      "game": "find",
+      "words": [
+        "coat",
+        "umbrella",
+        "keys",
+        "shoes",
+        "shopping bag"
+      ],
+      "asks": [
+        {
+          "word": "coat",
+          "en": "It is freezing outside, so you had better put this on.",
+          "zh": "外面很冷，最好穿上它。",
+          "lang": {
+            "ja": {
+              "ask": "外はとても寒いから、これを着たほうがいいよ。"
+            },
+            "ko": {
+              "ask": "밖이 몹시 추우니 이걸 입는 게 좋아요."
+            }
+          }
+        },
+        {
+          "word": "umbrella",
+          "en": "The forecast says rain this afternoon, so do not forget it.",
+          "zh": "天气预报说下午有雨，别忘了带。",
+          "lang": {
+            "ja": {
+              "ask": "予報では午後から雨なので、忘れないで。"
+            },
+            "ko": {
+              "ask": "오후에 비가 온다니 잊지 마세요."
+            }
+          }
+        },
+        {
+          "word": "keys",
+          "en": "Without these, you will be locked out tonight.",
+          "zh": "没有它们，你今晚就进不了门。",
+          "lang": {
+            "ja": {
+              "ask": "これがないと、今夜は家に入れません。"
+            },
+            "ko": {
+              "ask": "이게 없으면 오늘 밤 집에 못 들어와요."
+            }
+          }
+        },
+        {
+          "word": "shoes",
+          "en": "You cannot walk out in your slippers, so change into these.",
+          "zh": "不能穿着拖鞋出门，换上它们。",
+          "lang": {
+            "ja": {
+              "ask": "スリッパでは出かけられないので、これにはきかえて。"
+            },
+            "ko": {
+              "ask": "슬리퍼로는 나갈 수 없으니 이걸로 갈아 신으세요."
+            }
+          }
+        },
+        {
+          "word": "shopping bag",
+          "en": "If you stop by the supermarket, take this to carry everything home.",
+          "zh": "要是顺路去超市，带上它装东西回家。",
+          "lang": {
+            "ja": {
+              "ask": "スーパーに寄るなら、荷物を入れるのに持っていって。"
+            },
+            "ko": {
+              "ask": "마트에 들를 거라면 물건 담을 이걸 가져가세요."
+            }
+          }
+        }
+      ],
+      "lang": {
+        "ja": {
+          "title": "出かける前に"
+        },
+        "ko": {
+          "title": "집을 나서기 전에"
+        }
+      }
+    },
+    {
+      "id": "wind-down",
+      "title": "A quiet evening",
+      "zh": "安静的晚上",
+      "level": "adult",
+      "game": "say",
+      "words": [
+        "television",
+        "lamp",
+        "fan",
+        "book",
+        "magazine",
+        "candle"
+      ],
+      "lang": {
+        "ja": {
+          "title": "静かな夜"
+        },
+        "ko": {
+          "title": "조용한 저녁"
+        }
+      }
+    }
   ]
 }

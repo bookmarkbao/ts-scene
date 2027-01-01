@@ -24,6 +24,7 @@ function entries(db, scene, lang) {
   const out = [['title', s.title, s.zh, s.lang?.[lang]?.title]], words = new Set()
   for (const r of s.rooms ?? []) out.push([`room/${r.id}`, r.title, r.zh, r.lang?.[lang]?.title])
   for (const t of s.talks ?? []) out.push([`talk/${t.id}`, t.title, t.zh, t.lang?.[lang]?.title])
+  for (const p of s.plays ?? []) { out.push([`play/${p.id}`, p.title, p.zh, p.lang?.[lang]?.title]); (p.asks ?? []).forEach((a, n) => out.push([`play/${p.id}/${n + 1}`, a.en, a.zh, a.lang?.[lang]?.ask])) }
   for (const i of s.items) { const o = s.objects[i.object]; if (!o || o.fixed || words.has(o.word)) continue; words.add(o.word); out.push([`word/${o.word}`, o.word, o.zh, o.lang?.[lang]?.word], [`example/${o.word}`, o.example.en, o.example.zh, o.lang?.[lang]?.example]) }
   for (const m of readMissions(db.root, scene)) { out.push([`mission/${m.id}`, m.title, m.zh, m.lang?.[lang]?.title]); m.steps.forEach((x, n) => out.push([`mission/${m.id}/${n + 1}/say`, x.say, x.zh, x.lang?.[lang]?.say], [`mission/${m.id}/${n + 1}/done`, x.done, x.doneZh, x.lang?.[lang]?.done])) }
   return out
@@ -41,6 +42,7 @@ export function saveLang(db, scene, lang, texts) {
   if (text.has('title')) { put(s, lang, { title: text.get('title') }); head = true }
   for (const r of s.rooms ?? []) if (text.has(`room/${r.id}`)) { put(r, lang, { title: text.get(`room/${r.id}`) }); head = true }
   for (const t of s.talks ?? []) if (text.has(`talk/${t.id}`)) { put(t, lang, { title: text.get(`talk/${t.id}`) }); head = true }
+  for (const p of s.plays ?? []) { const id = `play/${p.id}`; if (text.has(id)) { put(p, lang, { title: text.get(id) }); head = true } (p.asks ?? []).forEach((a, n) => { if (text.has(`${id}/${n + 1}`)) { put(a, lang, { ask: text.get(`${id}/${n + 1}`) }); head = true } }) }
   // 物件库里同一个单词也带上，以后放进别的场景就不用再译
   for (const [where, objects] of [[sceneDir(db.root, scene), s.objects], [libraryDir(db.root), db.library]]) for (const [id, o] of Object.entries(objects)) {
     const word = text.get(`word/${o.word}`), example = text.get(`example/${o.word}`), same = objects === s.objects || o.example.en === Object.values(s.objects).find((x) => x.word === o.word)?.example.en

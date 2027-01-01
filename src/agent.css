@@ -35,3 +35,5 @@
 @media (min-width: 720px) { .logging { --db: 0px; --dr: 360px; } .drawer { top: 0; left: auto; width: 360px; height: auto; border-radius: 0; box-shadow: -6px 0 26px rgba(80, 58, 42, .1); } .drawer header { padding-top: 16px; } }
 @media (max-width: 480px) { .kinds small { display: none; } .kinds button { padding: 11px 6px; text-align: center; } .agents { grid-template-columns: repeat(3, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .drawer i, .typing span { animation: none; } }
+/* 做练习主题：推荐几个，点了就填进去 */
+.ideas { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 12px; } .ideas button { min-height: 36px; padding: 0 13px; border-radius: 18px; background: var(--tint); color: var(--brand-ink); font-size: 14px; font-weight: 600; }

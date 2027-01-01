@@ -17,7 +17,7 @@ interface Word { object: string; word: string; zh: string; ipa: string; en: stri
 interface Detail { id: string; title: string; zh: string; hidden: boolean; mine: boolean; rooms: string[]; words: Word[]; missions: Mission[]; lines: Omit<Line, 'scenes'>[]; dub: { id: string; name: string; have: number } | null }
 type Tab = 'view' | 'words' | 'tasks' | 'dub'
 
-const KINDS: Record<Kind, string> = { word: '单词', example: '例句', task: '任务', find: '听音找物', action: '动作', lesson: '小课堂', talk: '说英语' }, ACT: Record<string, string> = { toggle: '能开关', open: '能打开', pick: '能拿', do: '能动', sit: '能坐' }
+const KINDS: Record<Kind, string> = { word: '单词', example: '例句', task: '任务', find: '听音找物', action: '动作', lesson: '小课堂', talk: '说英语', play: '玩一玩' }, ACT: Record<string, string> = { toggle: '能开关', open: '能打开', pick: '能拿', do: '能动', sit: '能坐' }
 async function call<T>(method: string, path = '', body?: unknown): Promise<T> {
   let r: Response; try { r = await fetch(`api/scenes${path}`, { method, body: body === undefined ? undefined : body instanceof Blob ? body : JSON.stringify(body) }) } catch { throw new Error('连不上图舌场景，请检查网络') }
   const v = await r.json().catch(() => null); if (!r.ok || !v) throw new Error(v?.error || `没有成功（HTTP ${r.status}）`); return v as T

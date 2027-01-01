@@ -90,6 +90,10 @@ description: 把英语单词或物件加进学习场景。用户说「加单词 
 
 `npm run scene -- "Airport" 机场 [宽] [深]`，然后先加家具，再加物件。家具可在场景文件里手动定位并写 `"pin": true`；移动家具后跑 `npm run layout -- <场景>`，其他物件会重新摆好。
 
+## 给场景做练习主题
+
+用户要「玩一玩」里的主题时，在 `scene.json` 的 `plays` 里加一条（有任务 id 时用 `scene_plays_save`），格式照 `at-home` 的：`level` 是 `kid`、`teen`、`adult`，`game` 是 `pop`（点了就听）、`find`（听着找，可以在 `asks` 里给每个词写一句谜语）、`ask`（一问一答，自动出题）、`say`（看意思说英语）。`words` 写 3 到 12 个同一个房间里真有的单词。写完跑 `npm run check`，再补译文。
+
 ## 给场景写任务
 
 用户要任务时，写 `content/scenes/<场景>/missions.json`（有任务 id 时用 `scene_missions_save`），格式照 `at-home` 的。每个任务 4 到 8 步，每步一个场景里真有的单词：

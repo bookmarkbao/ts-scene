@@ -73,3 +73,14 @@ test('直接调起时只给场景工具：没有命令行，不联网，不碰�
   const a = RUNNERS.claude.args(r, text), at = (k) => a[a.indexOf(k) + 1]; assert.equal(at('-p'), text); assert.equal(at('--tools'), ''); assert.ok(a.includes('--strict-mcp-config')); assert.ok(at('--allowedTools').split(',').every((x) => x.startsWith('mcp__ts-scene__')))
   const c = RUNNERS.codex.args(r, text), all = c.join(' '); assert.equal(c.at(-1), text); for (const x of ['--ignore-user-config', '--sandbox read-only', '--disable shell_tool', '--disable unified_exec', 'web_search="disabled"', 'approval_policy="never"']) assert.ok(all.includes(x), x); assert.ok(!/dangerously|scene_model_import"/.test(all))
 })
+
+/* ---------- 练习主题 ---------- */
+test('让 Agent 做练习主题：词要场景里有、不能说出答案、原来的不动，译文补齐才算完成', async () => {
+  const r = root(), before = load(r).scenes.cafe.plays, t = createTask(r, { kind: 'play', scene: 'cafe', level: 'teen', brief: '点单' }), call = (n, a) => callTool({ root: r, client: 'tester' }, n, { task: t.id, ...a })
+  assert.throws(() => createTask(r, { kind: 'play', scene: 'cafe' }), /先选给谁练/); assert.match(prompt(r, t), /进阶（初中）[\s\S]*点单[\s\S]*scene_plays_save/); assert.match((await call('scene_task_read')).text, /单词：[\s\S]*已经有的主题/)
+  const words = [...new Set(Object.values(load(r).scenes.cafe.objects).filter((o) => !o.fixed).map((o) => o.word))].slice(0, 3), play = (more) => ({ plays: [{ id: 'new-one', title: 'New one', zh: '新主题', level: 'teen', game: 'find', words, ...more }] })
+  await assert.rejects(call('scene_done', { message: 'x' }), /还没做主题/); await assert.rejects(call('scene_plays_save', play({ words: ['zzz', 'yyy', 'xxx'] })), /场景里没有/); await assert.rejects(call('scene_plays_save', play({ level: 'kid' })), /要是 teen/); await assert.rejects(call('scene_plays_save', play({ id: before[0].id })), /原来就有/)
+  await assert.rejects(call('scene_plays_save', play({ asks: [{ word: words[0], en: `This is the ${words[0]}.`, zh: 'x' }] })), /说出来了/); await assert.rejects(call('scene_item', { object: 'table', action: 'hide' }), /只做练习主题/)
+  await call('scene_plays_save', play({ asks: [{ word: words[0], en: 'You need this every day.', zh: '每天都要用。' }] })); assert.deepEqual(load(r).scenes.cafe.plays.slice(0, -1), before); await assert.rejects(call('scene_done', { message: 'x' }), /还缺译文/)
+  translate(r, 'cafe'); await call('scene_done', { message: '好了' }); assert.equal(readTask(r, t.id).state, 'done'); assert.deepEqual(check(load(r)), [])
+})

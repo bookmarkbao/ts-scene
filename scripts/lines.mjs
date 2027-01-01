@@ -2,8 +2,9 @@
 import { lessonLines } from '../src/lesson-text.ts'
 import { roomIs, TALK, thisIs, whereIs } from '../src/english.ts'
 import { keyOf, spoken } from '../src/key.ts'
+import { addLine, END, itIs, makeOrders, READY, several, whatIs } from '../src/play-rules.ts'
 
-/** packs：[场景编号, { zh, items, objects, missions }] */
+/** packs：[场景编号, { zh, items, objects, missions, plays }] */
 export function listLines(packs) {
   const found = new Map()
   for (const [scene, pack] of packs) {
@@ -34,6 +35,13 @@ export function listLines(packs) {
     }
     for (const r of rooms.values()) add('talk', roomIs(r.title), `这是${r.zh}。`)
     for (const [k, en] of Object.entries(TALK)) add('talk', en, { lost: '没听清，请再说一遍。', hello: '你好，很高兴认识你。', thanks: '不客气。', what: '先点一件东西，再问我。', empty: '你手里没有东西。', up: '你已经站着了。', walk: '你走进来了，四处看看。', above: '从上面看，全在这里。' }[k])
+    // 玩一玩，见 src/play.ts。有几个、在哪里的线索跟着房间变，用到时现配
+    for (const d of defs) {
+      const { word, zh, action: a } = d; add('play', addLine('kid', word), `把${zh}放进来。`); add('play', itIs(word), `这是${zh}。`); add('play', `Where ${several(word) ? 'are' : 'is'} the ${word}?`, `${zh}在哪里？`)
+      for (const on of a ? [false, true] : []) for (const o of makeOrders([{ word, type: a.type, label: a.label, on, n: 1 }], 3)) if (o.ask !== 'where') add('play', o.en, `指令 · ${zh}`)
+    }
+    for (const p of pack.plays ?? []) for (const q of p.asks ?? []) add('play', q.en, q.zh)
+    for (const [en, zh] of [['Tap and listen.', '点一点，听一听。'], ['Try again.', '再试一次。'], [READY, '你的房间搭好了！'], [whatIs('bed'), '这是什么？'], [whatIs('socks'), '这些是什么？'], ['Right here.', '就在这儿。'], [END[0], '继续加油！'], [END[1], '做得好！'], [END[2], '太完美了，你真棒！']]) add('play', en, zh)
     const lessons = new Set(defs.map((d) => d.lesson).filter(Boolean))
     for (const id of lessons) for (const [en, zh] of lessonLines(id)) add('lesson', en, zh)
     if (lessons.size) { add('lesson', 'Try again.', '再试一次。'); add('lesson', 'Well done!', '做对了。') }

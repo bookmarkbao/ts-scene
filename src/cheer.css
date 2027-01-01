@@ -1,0 +1,25 @@
+/* 单词跳出来、夸一句、礼花。背后的光是画在画布里的（spot.ts），这里只有字 */
+.cheer { position: fixed; z-index: 1; inset: 0 var(--dr) var(--db) 0; color: #fff; text-align: center; cursor: pointer; transition: opacity .24s, transform .24s; }
+.cheer > div { position: absolute; left: 0; right: 0; top: 65%; padding: 0 16px; }
+.cheer h2 { position: relative; display: inline-block; padding: 0 .12em; font-size: var(--size, 56px); font-weight: 900; line-height: 1.12; letter-spacing: .01em; text-shadow: 0 3px 0 #b33c00, 0 6px 22px rgba(255, 110, 20, .9); animation: slam .5s cubic-bezier(.2, 1.5, .4, 1) .16s both; }
+.cheer h2::after { content: attr(data-text); position: absolute; top: 0; left: 0; right: 0; padding: inherit; color: transparent; text-shadow: none; background: linear-gradient(105deg, transparent 42%, rgba(255, 236, 190, .95) 50%, transparent 58%) 150% 0 / 260% 100% no-repeat; -webkit-background-clip: text; background-clip: text; animation: sheen .9s ease-in-out .62s both; }
+.cheer div p { margin-top: 2px; font-size: 18px; opacity: .92; animation: lift .35s ease-out .34s both; } .cheer div i { margin-right: 9px; font-style: normal; opacity: .78; }
+.cheer .praise { position: absolute; top: max(13%, calc(var(--tt) + 20px)); left: 0; right: 0; font-size: 34px; font-weight: 900; font-style: italic; color: #ffd872; text-shadow: 0 2px 0 #8a4300, 0 4px 18px rgba(0, 0, 0, .4); animation: slam .45s cubic-bezier(.2, 1.5, .4, 1) .05s both; }
+.plus { display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; padding: 4px 13px 4px 10px; border-radius: 99px; background: rgba(255, 196, 60, .22); color: #ffd872; font-size: 17px; font-weight: 800; } .cheer .plus { animation: lift .35s ease-out .5s both; } .plus svg { width: 18px; height: 18px; stroke: none; }
+.cheer.away { opacity: 0; transform: scale(1.05); pointer-events: none; }
+@keyframes slam { from { transform: scale(2.3); opacity: 0; } } @keyframes lift { from { transform: translateY(14px); opacity: 0; } } @keyframes sheen { to { background-position: -110% 0; } }
+/* 安静地给人看一个单词 */
+.told { position: fixed; z-index: 1; display: grid; justify-items: center; max-width: 76vw; padding: 9px 22px 11px; border-radius: 22px; background: var(--glass-strong); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: var(--glass-lift); transform: translateX(-50%); text-align: center; pointer-events: none; transition: opacity .2s; animation: told .24s ease-out both; }
+.told b { font-size: 34px; font-weight: 800; line-height: 1.15; } .told span { color: var(--soft); font-size: 15px; } .told i { margin-right: 8px; font-style: normal; } .told.away { opacity: 0; } @keyframes told { from { opacity: 0; transform: translate(-50%, 10px); } }
+/* 单词跳出来时别的先让开 */
+.top, .rooms, .tools, .card, .talk, .tray, #labels { transition: opacity .2s ease, transform .24s cubic-bezier(.22, 1, .36, 1); }
+.cheering .top, .cheering .rooms, .cheering .tools, .cheering .card, .cheering .talk, .cheering .tray, .cheering #labels { opacity: 0; pointer-events: none; }
+.praised { position: fixed; z-index: 1; left: calc((100% - var(--dr)) / 2); top: 24%; display: grid; justify-items: center; transform: translateX(-50%); pointer-events: none; white-space: nowrap; animation: float 1.5s ease-out both; }
+.praised b { font-size: 40px; font-weight: 900; font-style: italic; line-height: 1.1; color: var(--brand); text-shadow: 0 0 1px #fff, 0 2px 0 #fff, 0 -2px 0 #fff, 2px 0 0 #fff, -2px 0 0 #fff, 0 6px 20px rgba(66, 44, 30, .35); animation: slam .4s cubic-bezier(.2, 1.5, .4, 1) both; } .praised .plus { background: rgba(47, 38, 32, .84); }
+@keyframes float { 70% { opacity: 1; transform: translate(-50%, 0); } to { opacity: 0; transform: translate(-50%, -34px); } }
+.confetti { position: fixed; z-index: 2; inset: 0; overflow: hidden; pointer-events: none; }
+.confetti i { position: absolute; width: 9px; height: 15px; border-radius: 2px; opacity: 0; animation: shoot var(--d) cubic-bezier(.12, .78, .4, 1) var(--t) both; } .confetti .bit { width: 8px; height: 11px; animation-name: bit; }
+@keyframes shoot { 0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.1, .8, .3, 1); } 42% { opacity: 1; transform: translate(calc(var(--x) * .8), var(--y)) rotate(calc(var(--r) * .5)); animation-timing-function: cubic-bezier(.45, .05, .8, .6); } 90% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), 18vh) rotate(var(--r)); } }
+@keyframes bit { from { opacity: 1; transform: scale(.4); } 70% { opacity: 1; } to { opacity: 0; transform: translate(var(--x), calc(var(--y) + 70px)) rotate(var(--r)); } }
+.stars { display: inline-flex; gap: 4px; color: #e3dacf; } .stars svg { width: 1em; height: 1em; stroke: none; } .stars .on { color: #ffb300; } .stars i { display: grid; }
+@media (prefers-reduced-motion: reduce) { .told, .cheer *, .cheer h2::after, .praised, .praised b { animation: none !important; } }

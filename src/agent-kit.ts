@@ -5,7 +5,7 @@ import cursor from './logos/cursor.svg'
 import workbuddy from './logos/workbuddy.svg'
 import { copyText, esc, icon, sheet, toast, $ } from './ui'
 
-export type TaskKind = 'words' | 'edit' | 'new' | 'remodel' | 'lang'
+export type TaskKind = 'words' | 'edit' | 'new' | 'remodel' | 'lang' | 'play'
 export interface Log { at: number; kind: 'info' | 'say' | 'ok' | 'warn' | 'shot' | 'done'; text: string; img?: string; object?: string }
 export interface Task { id: string; kind: TaskKind; scene: string | null; zh: string; brief?: string; pics?: string[]; words: { word: string; state: 'todo' | 'doing' | 'placed' | 'failed'; object?: string; as?: string; note?: string }[]; state: 'waiting' | 'done' | 'cancelled'; client: string | null; message: string; log: Log[]; createdAt: number; touchedAt: number; finishedAt?: number; run?: { pid: number; by: string; ended?: boolean } }
 /** running：由页面直接调起的 Agent 还在跑；canRun：这台电脑能直接调起哪个，空的就是不能 */

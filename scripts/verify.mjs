@@ -50,12 +50,25 @@ export function missionErrors(list, objects) {
   }
   return errs
 }
+const LEVELS = ['kid', 'teen', 'adult'], GAMES = ['pop', 'find', 'ask', 'say']
+/** 练习主题：阶段、玩法要对，用到的单词场景里要有 */
+export function playErrors(list, objects) {
+  if (!Array.isArray(list)) return ['要是练习主题的数组']
+  const errs = [], ids = new Set(), words = new Set(Object.values(objects).filter((o) => !o.fixed).map((o) => o.word))
+  for (const p of list) {
+    const e = (t) => errs.push(`「${p.title ?? p.id}」${t}`); if (!p.id || !p.title || !p.zh) e('缺少 id / title / zh'); if (ids.has(p.id)) e('id 重复'); ids.add(p.id)
+    if (!LEVELS.includes(p.level)) e(`level 只能是 ${LEVELS.join('、')}`); if (!GAMES.includes(p.game)) e(`game 只能是 ${GAMES.join('、')}`); if (!(p.words?.length >= 3 && p.words.length <= 12)) { e('words 要 3 到 12 个'); continue }
+    for (const w of p.words) if (!words.has(w)) e(`场景里没有「${w}」`); for (const a of p.asks ?? []) { if (!a.en || !a.zh) e('asks 缺少 en / zh'); if (!p.words.includes(a.word)) e(`asks 的答案「${a.word}」不在 words 里`) } if (p.asks?.length && p.game !== 'find') e('asks 只有 find 用得上')
+  }
+  return errs
+}
 /** 场景的布置：房间、窗户，物件有没有超出去、叠在一起 */
 export function checkScene(s) {
   const errs = [], e = (m) => errs.push(m), seen = new Set(), fs2 = []
   if (!s.title || !s.zh || !s.room?.w || !s.room?.d) { e('缺少 title / zh / room'); return errs }
   const m = s.room, own = !m.shell; if (own && !(m.w >= 2.5 && m.w <= 9 && m.d >= 2.5 && m.d <= 9 && m.h >= 2.2 && m.h <= 4)) e('房间的 w、d 要在 2.5 到 9 米，h 在 2.2 到 4 米'); if (own && !['wood', 'tile'].includes(m.floor)) e('room.floor 只能是 wood、tile'); for (const k of ['wall', 'wainscot']) if (own && !/^#[0-9a-f]{6}$/i.test(m[k] ?? '')) e(`room.${k} 要是 #rrggbb`)
   for (const n of m.windows ?? []) if (!['left', 'back'].includes(n.wall) || ![n.at, n.w, n.h, n.y].every((v) => v > 0) || n.at - n.w / 2 < 0 || n.at + n.w / 2 > (n.wall === 'back' ? m.w : m.d) || n.y + n.h > m.h) e('窗户要在墙的范围内（wall、at、w、h、y）')
+  if (s.plays) for (const m of playErrors(s.plays, s.objects)) e(`plays：${m}`)
   for (const it of s.items) {
     const d = s.objects[it.object]; if (!d) { e(`物件 ${it.object} 不存在`); continue }
     if (seen.has(it.object) && !it.pin) e(`${it.object} 重复了`); seen.add(it.object); if (d.fixed || d.far) continue

@@ -12,7 +12,7 @@ import { clone, Offline, speak, status } from './speech.mjs'
 import { keyOf, spoken } from './text.mjs'
 import { unzip, zip } from './zip.mjs'
 
-export const KINDS = { word: '单词', example: '例句', task: '任务', find: '听音找物', action: '动作', lesson: '小课堂', other: '现配的' }
+export const KINDS = { word: '单词', example: '例句', task: '任务', find: '听音找物', action: '动作', lesson: '小课堂', talk: '说英语', play: '玩一玩', other: '现配的' }
 const LIMIT = { text: 300, sets: 50, pack: 300_000_000, voice: 12_000_000 }, WORKERS = 2, FOLDER = '配音包'
 const read = (f, none) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')) } catch (e) { if (e.code !== 'ENOENT') console.error('[dub]', f, e); return none } }
 const base64 = (v) => typeof v === 'string' && v ? Buffer.from(v, 'base64') : null

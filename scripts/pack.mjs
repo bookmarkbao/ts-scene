@@ -11,6 +11,7 @@ import { listLines } from './lines.mjs'
 import { LICENSE as MOUTH_LICENSE, mouthList, mouthPack } from './mouth.mjs'
 import { createPacks } from './packs.mjs'
 import { plazaFiles } from './plaza.mjs'
+import { sfxList, sound } from './sfx.mjs'
 import { assemble } from './share.mjs'
 
 /** dev：开发时多带一份「有旧模型可以换回」的名单 */
@@ -81,6 +82,11 @@ export const scenesPlugin = (root) => ({
       if (!req.originalUrl.startsWith('/plaza/')) return next(); const url = decodeURIComponent(req.url.split('?')[0]).slice(1), f = plazaFiles(root).find(([n]) => n === url); if (!f) { res.statusCode = 404; return res.end() }
       res.setHeader('Content-Type', TYPES[path.extname(url)] ?? 'application/octet-stream'); res.end(f[1])
     })
+    // 自己放的音效
+    server.middlewares.use('/sfx', (req, res) => {
+      const url = req.url.split('?')[0], b = url === '/index.json' ? JSON.stringify(sfxList(root)) : url.endsWith('.mp3') ? sound(root, url.slice(1, -4)) : null
+      if (!b) { res.statusCode = 404; return res.end() } res.setHeader('Content-Type', url.endsWith('.mp3') ? 'audio/mpeg' : 'application/json'); res.end(b)
+    })
     // 离线发音
     server.middlewares.use('/mouth', (req, res) => {
       const url = req.url.split('?')[0], b = url === '/index.json' ? JSON.stringify(mouthList(root)) : url === '/en.pack' ? mouthPack(root) : url === '/LICENSE.txt' ? MOUTH_LICENSE(root) : null
@@ -108,6 +114,7 @@ export const scenesPlugin = (root) => ({
     for (const [f, source] of plazaFiles(root)) this.emitFile({ type: 'asset', fileName: `plaza/${f}`, source })
     this.emitFile({ type: 'asset', fileName: 'ear/index.json', source: JSON.stringify(earList(root)) }); if (earList(root).length) { this.emitFile({ type: 'asset', fileName: 'ear/en.pack', source: earPack(root) }); this.emitFile({ type: 'asset', fileName: 'ear/LICENSE.txt', source: LICENSE(root) }) }
     this.emitFile({ type: 'asset', fileName: 'mouth/index.json', source: JSON.stringify(mouthList(root)) }); if (mouthList(root).length) { this.emitFile({ type: 'asset', fileName: 'mouth/en.pack', source: mouthPack(root) }); this.emitFile({ type: 'asset', fileName: 'mouth/LICENSE.txt', source: MOUTH_LICENSE(root) }) }
+    this.emitFile({ type: 'asset', fileName: 'sfx/index.json', source: JSON.stringify(sfxList(root)) }); for (const c of Object.keys(sfxList(root))) this.emitFile({ type: 'asset', fileName: `sfx/${c}.mp3`, source: sound(root, c) })
     for (const { id } of list) for (const f of fs.readdirSync(path.join(voicesDir(root), id))) if (f.endsWith('.mp3')) this.emitFile({ type: 'asset', fileName: `voices/${id}/${f}`, source: fs.readFileSync(path.join(voicesDir(root), id, f)) })
     this.emitFile({ type: 'asset', fileName: 'scenes/lines.json', source: JSON.stringify(sceneLines(root)) })
     this.emitFile({ type: 'asset', fileName: 'scenes/index.json', source: JSON.stringify(Object.fromEntries(Object.entries(catalog(root, (id) => v[id])).filter(([id]) => v[id]))) })

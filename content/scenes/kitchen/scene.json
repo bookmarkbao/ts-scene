@@ -172,5 +172,142 @@
         }
       }
     }
+  ],
+  "plays": [
+    {
+      "id": "breakfast",
+      "title": "What is for breakfast?",
+      "zh": "早饭吃什么",
+      "level": "kid",
+      "game": "pop",
+      "words": [
+        "apple",
+        "banana",
+        "milk",
+        "bread",
+        "plate",
+        "mug"
+      ],
+      "lang": {
+        "ja": {
+          "title": "朝ごはんは何？"
+        },
+        "ko": {
+          "title": "아침은 뭐 먹지"
+        }
+      }
+    },
+    {
+      "id": "which-one",
+      "title": "Which one is it?",
+      "zh": "猜猜是哪一件",
+      "level": "teen",
+      "game": "find",
+      "words": [
+        "fridge",
+        "kettle",
+        "clock",
+        "knife",
+        "toaster"
+      ],
+      "asks": [
+        {
+          "word": "fridge",
+          "en": "It is cold inside. Your food stays fresh.",
+          "zh": "里面很冷，吃的能保鲜。",
+          "lang": {
+            "ja": {
+              "ask": "中は冷たくて、食べ物が新鮮なままです。"
+            },
+            "ko": {
+              "ask": "안이 차가워서 음식이 신선해요."
+            }
+          }
+        },
+        {
+          "word": "kettle",
+          "en": "You want some tea, so you boil water in it.",
+          "zh": "想喝茶，就用它烧水。",
+          "lang": {
+            "ja": {
+              "ask": "お茶が飲みたいとき、これでお湯をわかします。"
+            },
+            "ko": {
+              "ask": "차를 마시고 싶을 때 여기에 물을 끓여요."
+            }
+          }
+        },
+        {
+          "word": "clock",
+          "en": "Look at it to know the time.",
+          "zh": "看看它就知道几点了。",
+          "lang": {
+            "ja": {
+              "ask": "見れば時間がわかります。"
+            },
+            "ko": {
+              "ask": "보면 몇 시인지 알 수 있어요."
+            }
+          }
+        },
+        {
+          "word": "knife",
+          "en": "You cut the bread with it.",
+          "zh": "用它来切面包。",
+          "lang": {
+            "ja": {
+              "ask": "これでパンを切ります。"
+            },
+            "ko": {
+              "ask": "이걸로 빵을 잘라요."
+            }
+          }
+        },
+        {
+          "word": "toaster",
+          "en": "Put some bread in and wait two minutes.",
+          "zh": "放进面包，等两分钟。",
+          "lang": {
+            "ja": {
+              "ask": "パンを入れて2分待ちます。"
+            },
+            "ko": {
+              "ask": "빵을 넣고 2분 기다려요."
+            }
+          }
+        }
+      ],
+      "lang": {
+        "ja": {
+          "title": "どれのことかな"
+        },
+        "ko": {
+          "title": "어느 것일까"
+        }
+      }
+    },
+    {
+      "id": "make-breakfast",
+      "title": "Make breakfast",
+      "zh": "动手做早饭",
+      "level": "adult",
+      "game": "say",
+      "words": [
+        "fridge",
+        "kettle",
+        "milk",
+        "bread",
+        "knife",
+        "apple"
+      ],
+      "lang": {
+        "ja": {
+          "title": "朝ごはんを作る"
+        },
+        "ko": {
+          "title": "아침 만들기"
+        }
+      }
+    }
   ]
 }

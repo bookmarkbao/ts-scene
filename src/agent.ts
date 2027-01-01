@@ -3,10 +3,10 @@ import './agent.css'
 import { agentsRow, copyConnect, getInfo, HINT, keepScroll, logRows, manual, post, status, wordRow, type Info, type TaskKind as Kind } from './agent-kit'
 import type { Thing } from './build'
 import type { Entry } from './content'
-import type { ObjectDef, SceneItem } from './types'
+import type { Level, ObjectDef, SceneItem } from './types'
 import { $, closeSheet, copyText, esc, icon, sheet, toast } from './ui'
 
-export interface Host { scene(): string; scenes(): Record<string, Entry>; open(id: string): unknown; show(object: string): void; layout(): void; home(): void; label(object: string): string; /** 同一个房间里的东西 */ near(object: string): [string, ObjectDef][] }
+export interface Host { scene(): string; scenes(): Record<string, Entry>; open(id: string): unknown; show(object: string): void; layout(): void; home(): void; label(object: string): string; /** 同一个房间里的东西 */ near(object: string): [string, ObjectDef][]; /** 推荐几个练习主题 */ ideas(level: Level): string[] }
 
 const KINDS: [Kind, string, string][] = [['words', '加物件', '放进现在的场景'], ['edit', '改这个场景', '说一句想怎么改']]
 const ago = (at: number) => { const s = Math.round((Date.now() - at) / 1000); return s < 60 ? '刚刚' : s < 3600 ? `${Math.round(s / 60)} 分钟前` : s < 86400 ? `${Math.round(s / 3600)} 小时前` : `${Math.round(s / 86400)} 天前` }
@@ -20,7 +20,7 @@ export async function initAgent(host: Host) {
   /* ---------- 交给 Agent ---------- */
   function handoff(kind: Kind = 'words', object = '') {
     if (info.task?.state === 'waiting' && info.task.client) { drawer(true); toast('上一批还在做，等它做完，或先结束等待'); return }
-    const scene = host.scenes()[host.scene()], draft: Record<Kind, string> = { words: info.todo.filter((t) => !t.scene || t.scene === host.scene()).map((t) => t.word).join('、'), edit: '', new: '', remodel: '', lang: '' }
+    const scene = host.scenes()[host.scene()], draft: Record<Kind, string> = { words: info.todo.filter((t) => !t.scene || t.scene === host.scene()).map((t) => t.word).join('、'), edit: '', new: '', remodel: '', lang: '', play: '' }
     const picked = new Set(object ? [object] : []), redo = kind === 'remodel', near = redo ? host.near(object) : []; let extra = '', saved: Record<string, boolean> = {}; try { saved = JSON.parse(localStorage.getItem('ts-scene.handoff2') || '{}') } catch { /* 用默认 */ }
     const on: Record<string, boolean> = { action: true, check: true, art: true, detail: false, web: true, ...saved, ...(redo ? { detail: true, check: true } : {}) }
     const shapes = Array.from({ length: 13 }, (_, i) => { const x = i * 34 + 17, h = 16 + Math.round(Math.abs(Math.sin(i * 1.9)) * 20), y = 52 - h, hot = [3, 4, 9].includes(i) ? ' class="hot"' : ''; return i % 3 === 0 ? `<g${hot}><path d="M${x - 10} ${y + 5}l10-5 10 5-10 5z"/><path d="M${x - 10} ${y + 5}v${h - 10}l10 5V${y + 10}z" opacity=".75"/><path d="M${x + 10} ${y + 5}v${h - 10}l-10 5V${y + 10}z" opacity=".5"/></g>` : i % 3 === 1 ? `<g${hot}><path d="M${x - 9} ${y + 4}v${h - 8}a9 4 0 0 0 18 0V${y + 4}z" opacity=".65"/><ellipse cx="${x}" cy="${y + 4}" rx="9" ry="4"/></g>` : `<circle${hot} cx="${x}" cy="42" r="9" opacity=".8"/>` }).join('')
@@ -63,6 +63,25 @@ export async function initAgent(host: Host) {
       }
     }
     fields(); if (matchMedia('(min-width: 720px)').matches) field().focus()
+  }
+
+  /* ---------- 做练习主题 ---------- */
+  const LEVELS: [Level, string][] = [['kid', '启蒙'], ['teen', '进阶'], ['adult', '口语']]
+  async function theme(level: Level) {
+    info = { ...info, ...(await getInfo()) }; if (info.task?.state === 'waiting' && info.task.client) { drawer(true); toast('上一批还在做，等它做完，或先结束等待'); return }
+    const scene = host.scenes()[host.scene()], ideas = host.ideas(level); let now = level
+    sheet(`<h3>给「${esc(scene.zh)}」做一个练习主题</h3><p class="lead">只用场景里已经有的东西。做好了马上出现在「玩一玩」里。</p><div class="seg" role="tablist">${LEVELS.map(([l, zh]) => `<button role="tab" data-level="${l}" aria-selected="${l === level}">${zh}</button>`).join('')}</div>
+    ${ideas.length ? `<h4>可以试试</h4><div class="ideas">${ideas.map((x) => `<button data-idea="${esc(x)}">${esc(x)}</button>`).join('')}</div>` : ''}<div class="fields"><label>想练什么（不写就由 Agent 挑 2 到 3 个）<textarea name="brief" rows="2" placeholder="早上起床到出门要用的东西"></textarea></label></div>
+    <div class="go"><button data-close>取消</button>${info.canRun ? `<button class="act" data-now>${icon('play')}直接做</button>` : ''}<button class="act ${info.canRun ? 'plain' : ''}" data-copy>${icon('copy')}复制给 Agent</button></div>`)
+    const text = $<HTMLTextAreaElement>('[name=brief]')
+    $('.panel').onclick = async (e) => {
+      const el = (e.target as HTMLElement).closest<HTMLElement>('button'); if (!el) return
+      if (el.dataset.level) { now = el.dataset.level as Level; $('.panel').querySelectorAll<HTMLElement>('[data-level]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.level === now))); return }
+      if (el.dataset.idea) { text.value = el.dataset.idea; return } const run = el.hasAttribute('data-now'); if (!run && !el.hasAttribute('data-copy')) return
+      el.setAttribute('disabled', ''); const r = await post<Info>('start', { kind: 'play', scene: host.scene(), level: now, brief: text.value.trim(), options: {} }); el.removeAttribute('disabled'); if (!r) return
+      info = { ...info, task: r.task, prompt: r.prompt }; closeSheet(); drawer(true)
+      if (run) { const x = await post<Info>('run', { id: info.task!.id }); if (x) { info = { ...info, ...x }; render() } } else if (await copyText(r.prompt)) toast('已复制，粘贴给 Agent'); else manual(r.prompt)
+    }
   }
 
   /* ---------- 导入模型、换模型 ---------- */
@@ -123,7 +142,7 @@ export async function initAgent(host: Host) {
 
   if (info.task?.state !== 'waiting') shut = true // 旧任务的日志不自己弹出来，从更多菜单查看
   render(); if (!box.hidden) host.layout(); follow()
-  return { logs: () => drawer(true), hasLogs: () => !!info.task, handoff: async () => { info = { ...info, ...(await getInfo()) }; handoff() }, item, swap, tune, contentChanged: follow,
+  return { logs: () => drawer(true), hasLogs: () => !!info.task, handoff: async () => { info = { ...info, ...(await getInfo()) }; handoff() }, item, swap, tune, theme, contentChanged: follow,
     /** 这个场景缺译文：交给 Agent 补 */
     async fill(scene: string, lang: string) { const r = await post<Info & { made: boolean }>('lang', { scene, lang }); if (r?.made) { info = { ...info, ...r }; shut = false; render(); host.layout() } } }
 }

@@ -35,6 +35,8 @@ export interface TalkHost {
   present(t: Thing, run: () => string, closeUp?: boolean, mute?: boolean): void
   /** 正在做情景任务时，说到的东西就当作点了它 */
   quest: { readonly active: boolean; tap(t: Thing): void }
+  /** 在玩一玩里，说的话都交给它 */
+  play: { readonly active: boolean; said(text: string, by: Entry['by']): void }
   /** 跟学、听音找物时不能用 */
   busy(): boolean
   /** 专注模式：只留话筒，不出现文字 */
@@ -50,7 +52,7 @@ export const TALK_BAR = () => `<form class="talk" hidden autocomplete="off">
 
 export function createTalk(h: TalkHost) {
   const bar = $<HTMLFormElement>('.talk'), input = bar.querySelector('input')!, go = bar.querySelector<HTMLButtonElement>('[data-talk=go]')!, said = bar.querySelector<HTMLElement>('.said')!, tries = bar.querySelector<HTMLElement>('.tries')!
-  let on = false, offer: Offer | null = null, have = false, reading = false
+  let on = false, /** 正在替搭房间听的是第几次，0 就是没有 */ solo = 0, offer: Offer | null = null, have = false, reading = false
   const known = (t: Thing): Known => ({ word: t.def.word, aliases: t.def.aliases, type: t.def.action?.type, label: t.def.action?.label })
   const isOn = (t: Thing) => t.def.action?.type === 'pick' ? h.held() === t : t.on
   /** 离得近的在前：打开着词卡的、这个房间的、别处的 */
@@ -68,9 +70,9 @@ export function createTalk(h: TalkHost) {
   }
   const state = (s: '' | 'hear' | 'think' | 'say') => { bar.dataset.state = s; draw() }
   function show() {
-    const yes = (on || h.quiet()) && !h.busy(); if (bar.hidden === yes) { bar.hidden = !yes; $('#app').classList.toggle('talking', yes); if (!yes) cancelHear() }
-    if (yes) { const list = h.quest.active || h.quiet() ? [] : suggest(); tries.hidden = !list.length; tries.innerHTML = list.map((s) => `<button type="button" lang="en" data-try="${esc(s)}">${esc(s)}</button>`).join('') }
-    document.documentElement.style.setProperty('--talk', yes ? `${bar.offsetHeight + 10}px` : '0px')
+    const yes = (on || solo || h.quiet()) && !h.busy(); bar.classList.toggle('solo', solo > 0); if (bar.hidden === yes) { bar.hidden = !yes; $('#app').classList.toggle('talking', yes); if (!yes) cancelHear() }
+    if (yes) { const list = h.quest.active || h.play.active || h.quiet() ? [] : suggest(); tries.hidden = !list.length; tries.innerHTML = list.map((s) => `<button type="button" lang="en" data-try="${esc(s)}">${esc(s)}</button>`).join('') }
+    document.documentElement.style.setProperty('--talk', yes && !solo ? `${bar.offsetHeight + 10}px` : '0px')
   }
   /** 试着说的几句：打开着词卡就说它，不然挑这个房间里的 */
   let kept = { key: '', list: [] as string[] }
@@ -88,6 +90,7 @@ export function createTalk(h: TalkHost) {
 
   /** 照着一句话做，记下说了什么、场景怎么回答 */
   function obey(text: string, by: Entry['by']) {
+    if (h.play.active) { reply(text); h.play.said(text, by); show(); h.layout(); return }
     let good = true, word: Thing | null = null, answer = ''
     const present = (t: Thing, run: () => string, close?: boolean) => { word = t; h.present(t, () => answer = run(), close) }
     const note = () => h.log({ k: 'say', en: tidy(text), say: answer, ok: good ? 1 : 0, by, ...(word ? { w: word.def.word, zh: word.def.zh } : {}) })
@@ -229,6 +232,13 @@ export function createTalk(h: TalkHost) {
     if (away) drop(); else if (long && send) { once = 1; finish() } draw()
   }
 
+  /** 给「搭房间」用：听一句，只出现那个带声波的胶囊，听完就收起来。没下载语音识别就先请他下载，用不了返回 undefined；取消了是 null */
+  async function hearOne(o: { thinking: () => void }): Promise<Heard | null | undefined> { 
+    if (!await ready()) return undefined
+    const me = solo = ++turn; said.hidden = true; state('hear'); show(); h.layout()
+    try { return await hear({ level, held, thinking: () => { state('think'); o.thinking() } }) } finally { if (solo === me) { solo = 0; if (me === turn) state(''); show(); h.layout() } }
+  }
+
   /** 跟读词卡上的例句，或者只念单词 */
   async function read(t: Thing, card: HTMLElement) {
     if (hearing()) { finish(); return }
@@ -266,7 +276,9 @@ export function createTalk(h: TalkHost) {
     get on() { return on && !bar.hidden },
     /** 打开输入条。装好了语音识别就直接开始听 */
     open() { if (h.quiet()) return void listen(); if (!on) { on = true; said.hidden = true; show(); h.layout() } if (have) void listen(); else if (matchMedia('(pointer: fine)').matches) input.focus() },
-    close, read, sync: show,
+    /** 只把输入条亮出来，不开始听：别把自己念的题录进去 */
+    show() { if (!on) { on = true; said.hidden = true; show(); h.layout() } },
+    close, read, sync: show, listen: hearOne,
     redraw: draw,
     /** 键盘上的语音键：按下、松开，和按话筒一样 */
     press: () => { if (h.quiet() ? voice() : have) { if (hearing() && bar.dataset.state !== 'say') { finish(); return true } if (bar.dataset.state === 'think') return true; if (!h.quiet() && !on) { on = true; said.hidden = true; show(); h.layout() } return press(0) } return false },

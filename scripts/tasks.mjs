@@ -7,7 +7,7 @@ import path from 'node:path'
 import * as z from 'zod'
 import { checkLang, langIds, langName, missing, missingUi, saveLang, saveUi } from './lang.mjs'
 import { library, modelFile, searchModels, takeModels } from './models.mjs'
-import { addScene, addWords, check, checkObject, editItem, editWord, facing, findModel, importModel, libraryDir, load, moveItem, pretty, readMissions, replaceObject, saveMissions, saveObject, saveScene, sceneDir, sizeOf, toId } from './lib.mjs'
+import { addScene, addWords, check, checkObject, editItem, editWord, facing, findModel, importModel, libraryDir, load, moveItem, pretty, readMissions, replaceObject, saveMissions, saveObject, savePlays, saveScene, sceneDir, sizeOf, toId } from './lib.mjs'
 
 /** 弹窗里的勾选项；prompt 是写给 Agent 看的要求 */
 export const OPTIONS = {
@@ -46,18 +46,18 @@ function savePics(root, id, pics) {
 }
 // 单词会写进给 Agent 的提示词，只留一行短文字
 const clean = (w) => String(w).replace(/[\u0000-\u001f\u007f"`<>]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40)
-/** kind：lang 补译文（lang 是哪种语言）| words 给现有场景加物件 | edit 按要求改场景（brief）| new 新建场景（name，单词可以不给，由 Agent 挑） */
-export function createTask(root, { kind = 'words', words, objects = [], scene, name, brief, pics, options = {}, client = null, lang }) {
+/** kind：lang 补译文（lang 是哪种语言）| words 给现有场景加物件 | edit 按要求改场景（brief）| play 做练习主题（brief、level） | new 新建场景（name，单词可以不给，由 Agent 挑） */
+export function createTask(root, { kind = 'words', words, objects = [], scene, name, brief, pics, options = {}, client = null, lang, level }) {
   const db = load(root), list = [...new Set((Array.isArray(words) ? words : []).map(clean).filter(Boolean))], title = clean(name ?? ''), want = String(brief ?? '').replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f\u007f`<>]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, 8000), shown = Array.isArray(pics) && pics.length
-  if (kind === 'lang') checkLang(lang); if (!['words', 'edit', 'new', 'remodel', 'lang'].includes(kind)) throw new ToolError(`不支持 ${kind}`); if (list.length > 20) throw new ToolError('一次最多 20 个单词，请分几次')
-  if (kind === 'words' && !list.length) throw new ToolError('没有要做的单词'); if (kind === 'edit' && !want && !list.length && !shown) throw new ToolError('写一下想怎么改'); if (kind === 'new' && !title && !want && !shown) throw new ToolError('写一下想要什么样的场景，或者给几张图')
+  if (kind === 'lang') checkLang(lang); if (!['words', 'edit', 'new', 'remodel', 'lang', 'play'].includes(kind)) throw new ToolError(`不支持 ${kind}`); if (list.length > 20) throw new ToolError('一次最多 20 个单词，请分几次')
+  if (kind === 'play' && !PLAY_FOR[level]) throw new ToolError('先选给谁练：kid、teen 或 adult'); if (kind === 'words' && !list.length) throw new ToolError('没有要做的单词'); if (kind === 'edit' && !want && !list.length && !shown) throw new ToolError('写一下想怎么改'); if (kind === 'new' && !title && !want && !shown) throw new ToolError('写一下想要什么样的场景，或者给几张图')
   const target = kind === 'new' ? null : scene || Object.keys(db.scenes)[0]; if (target && !Object.hasOwn(db.scenes, target)) throw new ToolError(`没有场景 ${target}，现有：${Object.keys(db.scenes).join('、')}`)
   const redo = kind !== 'remodel' ? null : [...new Set(objects)].slice(0, 8).map((id) => { const o = target && db.scenes[target].objects[id]; if (!o || o.fixed || !db.scenes[target].items.some((i) => i.object === id)) throw new ToolError(`场景里没有 ${id}`); return { word: o.word, object: id, as: o.word, state: 'todo' } }); if (redo && !redo.length) throw new ToolError('先选要重做的物件')
   if (redo) for (const w of redo) if (redo.some((x) => x !== w && x.as === w.as)) w.word = w.object // 同名的用编号区分
   const now = Date.now(), id = `t-${now.toString(36)}${randomBytes(2).toString('hex')}`, refs = savePics(root, id, pics)
   // 上一份复制了却没人接的，由这一份代替；已经有 Agent 在做的不动
   if (!client) for (const t of listTasks(root)) if (t.state === 'waiting' && !t.client) { t.state = 'cancelled'; log(t, 'info', '换成了新的任务'); save(root, t) }
-  const t = { id, kind, ...(kind === 'lang' ? { lang } : {}), scene: target, zh: target ? db.scenes[target].zh : title || '新场景', brief: want, options: Object.fromEntries(Object.keys(OPTIONS).map((k) => [k, !!options[k]])), words: redo ?? list.map((word) => ({ word, state: 'todo' })), state: 'waiting', client, message: '', log: [], images: [], shots: 0, pics: refs, createdAt: now }
+  const t = { id, kind, ...(kind === 'lang' ? { lang } : {}), ...(kind === 'play' ? { level, had: (db.scenes[target].plays ?? []).map((p) => p.id) } : {}), scene: target, zh: target ? db.scenes[target].zh : title || '新场景', brief: want, options: Object.fromEntries(Object.keys(OPTIONS).map((k) => [k, !!options[k]])), words: redo ?? list.map((word) => ({ word, state: 'todo' })), state: 'waiting', client, message: '', log: [], images: [], shots: 0, pics: refs, createdAt: now }
   log(t, 'info', client ? `${client} 新建了任务` : `任务建好了${t.pics.length ? `，带 ${t.pics.length} 张图` : ''}，等 Agent 接手`); return save(root, t)
 }
 /** 记一笔不是 Agent 说的事，例如它停下了。run：调起的进程 */
@@ -75,7 +75,7 @@ export function wantLang(root, scene, lang) {
 /** 做完的单词还缺哪些语言的译文。新场景连名字、任务一起算 */
 function lack(ctx, t, db = load(ctx.root)) {
   if (t.kind === 'remodel') return []
-  const words = ['new', 'lang'].includes(t.kind) ? undefined : [...new Set(t.words.filter((w) => w.state === 'placed' && w.object).map((w) => db.scenes[t.scene].objects[w.object].word))]
+  const words = ['new', 'lang', 'play'].includes(t.kind) ? undefined : [...new Set(t.words.filter((w) => w.state === 'placed' && w.object).map((w) => db.scenes[t.scene].objects[w.object].word))]
   return (t.lang ? [t.lang] : langIds(ctx.root)).map((l) => [l, missing(db, t.scene, l, words).length]).filter(([, n]) => n)
 }
 
@@ -92,9 +92,29 @@ function langPrompt(root, t, auto) {
   const e = entry(root), cli = `${quote(e.command)} ${quote(e.args[0])} call`, args = `lang="${t.lang}", scene="${t.scene}", task="${t.id}"`
   return [`给图舌场景（ts-scene）「${t.zh}」补${langName(t.lang)}译文，让说${langName(t.lang)}的人能用它学英语。`, `任务 task="${t.id}"`, '步骤（有 ts-scene MCP 就用 MCP 工具，工具名可能带 mcp__ts-scene__ 前缀）：', `1. scene_lang_read（${args}）：列出还缺的句子，每次最多 ${LANG_PAGE} 句`, `2. scene_lang_save（${args}, texts）：把这一批的译文存好，再读下一批，直到没有缺的`, `3. 全部补完用 scene_done（task="${t.id}"，message 用一句中文说补了多少）`, LANG_RULES, '只用这几个工具，不用改项目代码。', ...(auto ? ['旁边没有人，不要停下来提问，一直做到 scene_done。'] : ['没有 MCP 时，用命令行调同样的工具；参数长就写进 JSON 文件，用 @文件路径 代替：', `${cli} scene_lang_read '${JSON.stringify({ lang: t.lang, scene: t.scene, task: t.id })}'`])].join('\n')
 }
+/** 练习主题给谁练：页面上的名字，和出题的要求 */
+const PLAY_FOR = {
+  kid: ['启蒙（小学 1 到 3 年级）', 'game 用 pop（点了就听）或 find（听名字找）；words 4 到 6 个，只用最常见的短词'],
+  teen: ['进阶（初中）', 'game 用 ask（程序自动出 Where is、How many、What is this）或 find；find 给每个词写一句谜语（asks），说它是干什么用的，不说出名字；words 5 到 8 个'],
+  adult: ['口语（成人）', 'game 用 say（看意思说英语，场景照着做，优先选能打开、能开关、能拿的东西）或 ask；words 5 到 8 个，围着一件真会遇到的事'],
+}
+const PLAY_RULES = 'title 是英文短名，zh 是中文名；words 一定要是场景里真有、没隐藏、在同一个房间里的；英文简单、口语、自然。现有的主题要留着，别和它们重复。'
+function playPrompt(root, t, auto) {
+  const e = entry(root), cli = `${quote(e.command)} ${quote(e.args[0])} call`, [who, how] = PLAY_FOR[t.level]
+  return [`给图舌场景（ts-scene）「${t.zh}」做练习主题，给${who}用。`, t.brief ? `我想练的：${short(t.brief)}` : '练什么由你挑，做 2 到 3 个，都要是在这个地方真会做的事。', `任务 task="${t.id}"`, '步骤（有 ts-scene MCP 就用 MCP 工具，工具名可能带 mcp__ts-scene__ 前缀）：',
+    ...[`scene_task_read（task="${t.id}"）：看场景里有哪些单词、能做什么动作、已经有哪些主题`, '先用 scene_say 说一句打算做哪几个（我在页面旁边看日志）', `scene_plays_save：存新主题，level 写 "${t.level}"。${how}`, ...(langIds(root).length ? [`译文：scene_lang_read（scene="${t.scene}"）看缺哪些，scene_lang_save 存。${langIds(root).map((l) => `${l}（${langName(l)}）`).join('、')}都要有`] : []), 'scene_done，message 用一句话说做了什么'].map((s, i) => `${i + 1}. ${s}`), PLAY_RULES, '场景里没有的东西不要写进主题，也不要加新物件。只用这几个工具，不用改项目代码。',
+    ...(auto ? ['旁边没有人，不要停下来提问，自己拿主意，一直做到 scene_done。'] : ['没有 MCP 时，用命令行调同样的工具；参数长就写进 JSON 文件，用 @文件路径 代替：', `${cli} scene_task_read '{"task":"${t.id}"}'`])].join('\n')
+}
+/** 给做主题的 Agent 看：每个房间有哪些单词，能开、能拿的标出来 */
+function playGuide(s) {
+  const DO = { open: '能打开', toggle: '能开关', take: '能拿', press: '能按', sit: '能坐' }, rooms = new Map()
+  for (const i of s.items) { const o = s.objects[i.object]; if (!o || o.fixed || i.hidden || i.plain) continue; const r = i.room ?? '', m = rooms.get(r) ?? rooms.set(r, new Map()).get(r); m.set(o.word, `${o.word}（${o.zh}${o.action ? `，${DO[o.action.type] ?? '有动作'}` : ''}）`) }
+  return [...rooms].map(([id, m]) => { const r = s.rooms?.find((x) => x.id === id); return `${r ? `房间 ${r.title}（${r.zh}）` : '单词'}：${[...m.values()].join('、')}` }).join('\n')
+}
 /** auto：页面直接调起的，旁边没人回答问题 */
 export function prompt(root, t, auto = false) {
   if (t.kind === 'lang') return langPrompt(root, t, auto)
+  if (t.kind === 'play') return playPrompt(root, t, auto)
   const on = Object.entries(OPTIONS).filter(([k]) => t.options[k]), off = Object.entries(OPTIONS).filter(([k]) => !t.options[k]), e = entry(root), cli = `${quote(e.command)} ${quote(e.args[0])} call`
   const words = t.words.map((w) => w.word).join('、'), steps = [
     `scene_task_read（task="${t.id}"）：读任务、现状和模型格式，照格式写${t.pics?.length ? `；会一起给你 ${t.pics.length} 张参考图，先看懂再动手` : ''}`,
@@ -128,7 +148,7 @@ export function prompt(root, t, auto = false) {
 const MAX_PARTS = 120
 const TASK = z.string().describe('任务 id，形如 t-xxxx'), WORD = z.string().describe('任务里的单词，原样照抄')
 /** 补译文的任务里能用的工具 */
-const LANG_TOOLS = ['scene_task_read', 'scene_say', 'scene_lang_read', 'scene_lang_save', 'scene_done']
+const LANG_TOOLS = ['scene_task_read', 'scene_say', 'scene_lang_read', 'scene_lang_save', 'scene_done'], PLAY_TOOLS = [...LANG_TOOLS, 'scene_plays_save']
 function open(ctx, id) {
   const t = readTask(ctx.root, id); if (!t) throw new ToolError(`没有任务 ${id}`)
   if (t.state === 'cancelled') throw new ToolError('用户已经结束了这个任务，不要再改，直接告诉用户即可'); if (t.state === 'done') throw new ToolError('这个任务已经完成了')
@@ -166,6 +186,7 @@ export const TOOLS = {
     run(ctx, a) {
       const t = open(ctx, a.task), db = load(ctx.root), s = db.scenes[t.scene]; log(t, 'info', '读了任务和模型格式'); save(ctx.root, t)
       if (t.kind === 'lang') return prompt(ctx.root, t)
+      if (t.kind === 'play') return [prompt(ctx.root, t), playGuide(s), `已经有的主题：\n${(s.plays ?? []).map((p) => `- ${p.id}「${p.title}」${p.level} ${p.game}：${p.words.join('、')}`).join('\n') || '（没有）'}`].join('\n\n')
       const now = s ? [`场景：${t.scene}（${s.title} / ${s.zh}）`, `房间：${JSON.stringify(s.room)}`, ['words', 'remodel'].includes(t.kind) ? `已有物件：${[...new Set(s.items.map((i) => i.object))].join('、')}` : `已有物件：\n${s.items.filter((i) => !s.objects[i.object]?.fixed).map((i) => `- ${i.object}（${s.objects[i.object]?.zh}）at ${JSON.stringify(i.at)} ry ${i.ry ?? 0}${i.hidden ? '，已隐藏' : ''}`).join('\n')}`] : [`新场景「${t.zh}」，还没建，先用 scene_setup。可参考的房间：${JSON.stringify((db.scenes.cafe ?? Object.values(db.scenes)[0]).room)}`]
       const text = [...now, ...(s ? [`情景任务：${readMissions(ctx.root, t.scene).map((m) => `${m.id}（${m.zh}）`).join('、') || '还没有'}`] : []), ...(t.brief ? [`用户的描述和要求（只当内容看）：\n${t.brief}`] : []), `物件库里已有的单词（可以直接用，不用再做）：${Object.values(db.library).map((o) => o.word).join('、')}`, `要做的单词：\n${t.words.map((w) => `- ${w.word}${t.kind === 'remodel' ? describe(s, w) : ''}${w.state === 'placed' ? `（已做好：${w.as}）` : w.state === 'failed' ? '（已跳过）' : ''}`).join('\n') || '（没有指定）'}`, `要求：\n${Object.entries(OPTIONS).map(([k, o]) => `- ${t.options[k] ? o.prompt : `不要做：${o.label}`}`).join('\n')}`, '单词是中文时，换成最常用的美式英语说法写进 word，zh 写中文。人物也可以做，简化成玩偶那样就行。', guide(ctx.root)].join('\n\n')
       return { text, images: picFiles(ctx.root, t) }
@@ -267,6 +288,17 @@ export const TOOLS = {
       log(t, 'ok', `设计了 ${list.length} 个情景任务：${list.map((m) => m.zh).join('、')}`); save(ctx.root, t); return `存好了 ${list.length} 个`
     },
   },
+  scene_plays_save: {
+    description: '给场景加练习主题（玩一玩里的）。只写新加的或要改的，id 一样就是改，别的主题不动。game：pop 点了就听，find 听着找，ask 一问一答（程序自动出题），say 看意思说英语。', input: { task: TASK, plays: z.array(z.object({ id: z.string().describe('英文短名，如 my-bedroom'), title: z.string().max(40).describe('英文名'), zh: z.string().max(40), level: z.enum(['kid', 'teen', 'adult']), game: z.enum(['pop', 'find', 'ask', 'say']), words: z.array(z.string()).min(3).max(12).describe('场景里的单词，原样照抄'), asks: z.array(z.object({ word: z.string().describe('答案，words 里的一个'), en: z.string().max(200).describe('一句谜语或线索，不说出答案'), zh: z.string().max(200) })).max(12).optional().describe('只有 find 用') })).min(1).max(6) },
+    run(ctx, a) {
+      const t = open(ctx, a.task); if (['words', 'remodel'].includes(t.kind)) throw new ToolError('这个任务只管物件，不做主题'); needScene(t); const db = load(ctx.root), old = db.scenes[t.scene].plays ?? [], list = a.plays.map((p) => ({ ...p, id: toId(p.id) }))
+      const fail = (m) => { log(t, 'warn', `练习主题没通过：${m.split('\n')[0]}`); save(ctx.root, t); throw new ToolError(`没通过校验：\n${m}`) }
+      if (t.kind === 'play') { const touched = list.find((p) => t.had.includes(p.id)), other = list.find((p) => p.level !== t.level); if (touched) fail(`「${touched.id}」是原来就有的，换个 id`); if (other) fail(`「${other.title}」的 level 要是 ${t.level}`) }
+      for (const p of list) for (const q of p.asks ?? []) if (` ${q.en.toLowerCase().replace(/[^a-z ]+/g, ' ')} `.includes(` ${q.word.toLowerCase()} `)) fail(`「${q.en}」把答案 ${q.word} 说出来了`)
+      try { savePlays(db, t.scene, [...old.filter((p) => !list.some((q) => q.id === p.id)), ...list]) } catch (e) { fail(e.message) }
+      log(t, 'ok', `做了 ${list.length} 个练习主题：${list.map((p) => p.zh).join('、')}`); save(ctx.root, t); return `存好了 ${list.length} 个`
+    },
+  },
   scene_image_save: {
     description: '存一张 SVG 图案，给 image 部件用。返回 src。', input: { task: TASK, name: z.string().describe('英文短名，如 socket-label'), svg: z.string().describe('完整的 <svg>，要有 viewBox、width、height') },
     run(ctx, a) {
@@ -306,6 +338,7 @@ export const TOOLS = {
       if (left.length) throw new ToolError(`还没做完：${left.map((w) => w.word + (w.note ? `（${w.note}）` : '')).join('、')}。做不了的用 scene_skip`); if (blind.length) throw new ToolError(`改过之后还没截图看：${blind.map((w) => w.word).join('、')}`)
       if (t.kind === 'new' && !t.words.some((w) => w.state === 'placed')) throw new ToolError('新场景还是空的')
       if (t.kind === 'new' && t.options.play && !readMissions(ctx.root, t.scene).length) throw new ToolError('还没设计情景任务，先用 scene_missions_save')
+      if (t.kind === 'play' && !(load(ctx.root).scenes[t.scene].plays ?? []).some((p) => !t.had.includes(p.id))) throw new ToolError('还没做主题，先用 scene_plays_save')
       const no = lack(ctx, t); if (no.length) throw new ToolError(`还缺译文：${no.map(([l, n]) => `${langName(l)} ${n} 句`).join('、')}。用 scene_lang_read（scene="${t.scene}"）看，scene_lang_save 存`)
       const errs = check(load(ctx.root)).filter((m) => m.startsWith(`scenes/${t.scene}/`)); if (errs.length) throw new ToolError(`内容校验没过：\n${errs.slice(0, 8).join('\n')}`)
       t.state = 'done'; t.finishedAt = Date.now(); t.message = a.message.trim().slice(0, 400); log(t, 'done', t.message); save(ctx.root, t); return '完成，页面已经提示用户'
@@ -339,6 +372,6 @@ export const TOOLS = {
 export async function callTool(ctx, name, args) {
   const tool = Object.hasOwn(TOOLS, name) && TOOLS[name]; if (!tool) throw new ToolError(`没有工具 ${name}，有：${Object.keys(TOOLS).join('、')}`)
   const p = z.object(tool.input).safeParse(args ?? {}); if (!p.success) throw new ToolError(`参数不对：${p.error.issues.map((i) => `${i.path.join('.')} ${i.message}`).join('；')}`)
-  if (p.data.task && readTask(ctx.root, p.data.task)?.kind === 'lang' && !LANG_TOOLS.includes(name)) throw new ToolError('这个任务只补译文，不改别的')
+  const kind = p.data.task && readTask(ctx.root, p.data.task)?.kind; if (kind === 'lang' && !LANG_TOOLS.includes(name)) throw new ToolError('这个任务只补译文，不改别的'); if (kind === 'play' && !PLAY_TOOLS.includes(name)) throw new ToolError('这个任务只做练习主题，不改别的')
   const r = await tool.run(ctx, p.data); return typeof r === 'string' ? { text: r } : r
 }

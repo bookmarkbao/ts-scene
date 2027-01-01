@@ -30,11 +30,13 @@ export const OBJECT = z.object({
   }),
 })
 const zones = list(four, 200)
+/** 练习主题，见 src/play-rules.ts */
+export const PLAYS = list(z.object({ id: key, title: name, zh: name, level: z.enum(['kid', 'teen', 'adult']), game: z.enum(['pop', 'find', 'ask', 'say']), words: list(name, 12), ...opt({ asks: list(z.object({ word: name, en: say, zh: say, lang: lang('ask').optional() }), 12), lang: lang('title') }) }), 60)
 export const SCENE = z.object({
   title: text(40).min(1), zh: text(40).min(1),
   room: z.object({ w: small, d: small, h: small, ...opt({ floor: z.enum(['wood', 'tile']), wall: color, wainscot: color, shell: flag, sun: small, zones, walls: list(z.tuple([small, small, small, small, small]), 200), windows: list(z.object({ wall: z.enum(['left', 'back']), at: small, w: small, h: small, y: small }), 40) }) }),
   items: list(z.object({ object: key, at: vec, ...opt({ ry: small, pin: flag, hidden: flag, room: key, plain: flag }) }), 3000),
-  ...opt({ lang: lang('title'), rooms: list(z.object({ id: key, title: name, zh: name, center: pair, size: small, walk: four, zones, lang: lang('title').optional() }), 40), view: z.object({ dir: vec, target: vec, fit: small }), talks: list(z.object({ id: key, title: name, zh: name, goal: text(900), ...opt({ who: say, lang: lang('title') }) }), 40) }),
+  ...opt({ lang: lang('title'), rooms: list(z.object({ id: key, title: name, zh: name, center: pair, size: small, walk: four, zones, lang: lang('title').optional() }), 40), view: z.object({ dir: vec, target: vec, fit: small }), talks: list(z.object({ id: key, title: name, zh: name, goal: text(900), ...opt({ who: say, lang: lang('title') }) }), 40), plays: PLAYS }),
 })
 export const MISSIONS = list(z.object({ id: key, title: name, zh: name, lang: lang('title').optional(), steps: list(z.object({ word: name, do: z.enum(['on', 'off']).optional(), say, zh: say, done: say, doneZh: say, lang: lang('say', 'done').optional() }), 40) }), 300)
 
